@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antoni Kuzak – free sax practice materials</title>
+<meta name="description" content="Free sheet music and backing tracks for jazz improvisation exercises for alto sax, every exercise in all 12 keys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B7%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Free sax practice materials – Antoni Kuzak">
+<meta property="og:description" content="Sheet music (PDF) and backing tracks for jazz improvisation exercises for alto sax.">
+<style>
+  /* VOICE: a practice notebook – black ink on white paper, hand-drawn lines, one accent colour per exercise
+     IDEA: a page torn from the same doodle world as the reels
+     TYPE: Petaluma Script for headings and buttons, system sans for text */
+  @font-face { font-family: "Petaluma Script"; src: url("fonts/PetalumaScript.otf"); font-display: swap; }
+  :root { --ink: #161616; --paper: #fff; --grey: #6b6b6b; --pink: #e58aa0; --yellow: #e8d152; --blue: #7899e9; --green: #a6d989; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1, h2, .btn, .hand { font-family: "Petaluma Script", "Comic Sans MS", cursive; font-weight: normal; }
+  h1 { font-size: clamp(34px, 7vw, 48px); line-height: 1.05; margin: 0 0 10px; }
+  .lead { font-size: 17px; margin: 0 0 14px; max-width: 60ch; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .social a { color: var(--ink); font-size: 15px; }
+  .line { height: 0; border-top: 2.5px solid var(--ink); border-radius: 40% 60% 50% 50% / 100% 100% 0 0; margin: 6px 0 26px; transform: rotate(-.4deg); }
+  .card { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: start;
+          border: 2.5px solid var(--ink); border-radius: 22px 8px 20px 10px; padding: 16px; margin-bottom: 26px;
+          box-shadow: 4px 5px 0 var(--accent, var(--pink)); scroll-margin-top: 20px; }
+  .card.hl { animation: hl 1.6s ease-out 1; }
+  @keyframes hl { from { box-shadow: 4px 5px 0 var(--accent), 0 0 0 8px var(--accent); } }
+  .poster { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
+  h2 { font-size: 30px; line-height: 1.1; margin: 0 0 4px; }
+  .prog { font-family: "Petaluma Script", cursive; font-size: 21px; margin: 0 0 4px; }
+  .meta { color: var(--grey); font-size: 14px; margin: 0 0 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px;
+         font-size: 21px; color: var(--ink); text-decoration: none; background: var(--paper);
+         border: 2.5px solid var(--ink); border-radius: 20px 6px 18px 7px; }
+  .btn:hover, .btn:focus-visible { background: var(--accent, var(--pink)); outline: none; }
+  .btn small { font-family: -apple-system, sans-serif; font-size: 12px; color: var(--grey); }
+  audio { width: 100%; height: 40px; }
+  .note { font-size: 13px; color: var(--grey); margin-top: 6px; }
+  footer a { color: var(--ink); }
+  footer { font-size: 13px; color: var(--grey); border-top: 1.5px solid var(--ink); padding-top: 12px; margin-top: 10px; }
+  .empty { color: var(--grey); }
+  @media (max-width: 560px) {
+    .card { grid-template-columns: 1fr; }
+    .poster { max-width: 200px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Free sax practice materials</h1>
+  <p class="lead">Sheet music and backing tracks for my jazz improvisation exercises for alto sax. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <div class="social hand">
+    <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
+    <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
+  </div>
+  <div class="line"></div>
+  <main id="lista"><p class="empty">Loading exercises…</p></main>
+  <footer>
+    Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
+  </footer>
+</div>
+<script>
+{
+  const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lista = document.getElementById("lista");
+
+  const karta = (c, i) => {
+    const btns = [];
+    if (c.pdf) btns.push(`<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`);
+    if (c.mp3) btns.push(`<a class="btn" href="${esc(c.mp3)}" download>Backing track <small>MP3</small></a>`);
+    if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
+    return `<section class="card" id="${esc(c.id)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
+      ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : "<div></div>"}
+      <div>
+        <h2>${esc(c.title)}</h2>
+        ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
+        <p class="meta">${esc(c.details)}</p>
+        <div class="btns">${btns.join("")}</div>
+        ${c.mp3 ? `<audio controls preload="none" src="${esc(c.mp3)}"></audio><p class="note">Listen here or download the MP3.</p>` : ""}
+      </div>
+    </section>`;
+  };
+
+  const pokazHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); }
+  };
+
+  fetch("cwiczenia.json", { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      const ex = (d.exercises || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
+      pokazHash();
+    })
+    .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
+
+  addEventListener("hashchange", pokazHash);
+}
+</script>
+</body>
+</html>

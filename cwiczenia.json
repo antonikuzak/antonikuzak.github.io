@@ -15,6 +15,20 @@
       "ireal_file": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-ireal-pro.html"
     },
     {
+      "nr": 2,
+      "id": "minor-ii-v-i",
+      "title": "Minor II-V-I",
+      "progression": "iiø7 → V7♭9 → i-6",
+      "details": "One pattern through all 12 keys · alto sax (E♭) · 238 BPM",
+      "date": "2026-11-27",
+      "publish": "2026-11-27T22:56:00+01:00",
+      "poster": "cwiczenia/minor-ii-v-i/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/minor-ii-v-i/minor-ii-v-i-sheet-music-eb.pdf", "Bb": "cwiczenia/minor-ii-v-i/minor-ii-v-i-sheet-music-bb.pdf", "Tpt": "cwiczenia/minor-ii-v-i/minor-ii-v-i-sheet-music-tpt.pdf", "C": "cwiczenia/minor-ii-v-i/minor-ii-v-i-sheet-music-c.pdf"},
+      "audio": "cwiczenia/minor-ii-v-i/minor-ii-v-i-backing-track.m4a",
+      "ireal": "irealb://II%2DV%2DI%20in%2012%20Minor%20Keys=Exercise==Medium%20Swing=C%2D==1r34LbKcu7%7CQyX9%2D7b5XyX5b7%2DGZL%20lcKQXy6%2DC%7CQyX9b7G%7CQyQ%7CC7bD44T%5ByX5b7QKcl%20lcKQyX6%2DbB%7CQyXb97F%7CQyX5b7%2DC%7CZL%20LZF%2DyX6%2DFQyX6%2Db9XyQX9b7bE%7CQyX5b7%2DBbZL%20lcKQyX6%2DbE%7CyQ%7CAb7bB%7CQC%7CQyXZD%23%2D7G%7CZL%20lcKQyX6%2D%23%7CCQyX9b7%23G%7CQyX5b%23%2D7b5L%20lcK%20lcKQyQ%7CF%23%7CQyX9b7%23F%7CQyX57b%2D%23CZL%20lcKQyX6%2DB%2D6XyX9b7%23A%7CQyX7b5XyQyX5b7%2DBZL%20lcKyQX6%2DE%7CQyX9b7B%7CQ%7CE7b9%2D%23FZLD%7CQyXKcl%20LZL%20lcKQyX6%2DD%7CQXy9b7A%7CQyX5b7%2DEZA%2D7b5QyX6%2D7b9XyQ%7CG%2D6XyQKcl%20%20Z%20=Jazz%2DLatin=238=30",
+      "ireal_file": "cwiczenia/minor-ii-v-i/minor-ii-v-i-ireal-pro.html"
+    },
+    {
       "nr": 3,
       "id": "maj6",
       "title": "Maj6 – Major Workout",

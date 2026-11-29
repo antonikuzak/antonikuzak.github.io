@@ -45,6 +45,11 @@
   footer a { color: var(--ink); }
   footer { font-size: 13px; color: var(--grey); border-top: 1.5px solid var(--ink); padding-top: 12px; margin-top: 10px; }
   .empty { color: var(--grey); }
+  select.szukaj { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2.5 L10 10 L18 2' fill='none' stroke='%23161616' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 11px; }
+  .btn.off { color: var(--grey); border-style: dashed; cursor: default; }
+  .btn.off:hover { background: var(--paper); }
+  .podglad { display: block; width: fit-content; font-size: 13px; margin: 0 0 6px; padding: 1px 8px; border: 1.5px dashed var(--ink); border-radius: 10px; }
   .szukaj { display: block; width: 100%; font: inherit; font-size: 17px; min-height: 48px; padding: 10px 14px; margin: 0 0 22px;
             color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 18px 6px 16px 8px; }
   .szukaj:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
@@ -66,6 +71,8 @@
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
   </div>
   <div class="line"></div>
+  <label for="instrument" class="hand" style="font-size:20px">My instrument</label>
+  <select id="instrument" class="szukaj"></select>
   <label for="szukaj" class="hand" style="font-size:20px">Find an exercise</label>
   <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" placeholder="Number or name, e.g. 1 or Maj6">
   <main id="lista"><p class="empty">Loading exercises…</p></main>
@@ -78,14 +85,38 @@
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
-  const STROJE = [["C", "concert pitch"], ["Bb", "tenor & soprano sax, trumpet, clarinet"], ["Eb", "alto & bari sax"]];
+  // instrument -> pliki z nutami do wyboru (pierwszy dostępny); klucze pdf: C, Bb, Eb, Tpt (trąbka, niższy rejestr)
+  const INSTRUMENTY = [
+    ["alto", "Alto sax (E♭)", ["Eb"]],
+    ["tenor", "Tenor sax (B♭)", ["Bb"]],
+    ["trumpet", "Trumpet (B♭)", ["Tpt", "Bb"]],
+    ["soprano", "Soprano sax (B♭)", ["Bb"]],
+    ["bari", "Baritone sax (E♭)", ["Eb"]],
+    ["clarinet", "Clarinet (B♭)", ["Bb"]],
+    ["c", "C instruments – piano, guitar, flute, violin…", ["C"]],
+  ];
+  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet" };
+  const wybor = document.getElementById("instrument");
+  wybor.innerHTML = INSTRUMENTY.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
+  try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) wybor.value = z; } catch (e) {}
+  const podglad = new URLSearchParams(location.search).has("preview");
+  let cwiczenia = [];
+
+  const nuty = c => {
+    if (!c.pdf) return "";
+    if (typeof c.pdf === "string") return `<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`;
+    const [, nazwa, klucze] = INSTRUMENTY.find(i => i[0] === wybor.value) || INSTRUMENTY[0];
+    const k = klucze.find(k => c.pdf[k]);
+    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>Sheet music <small>PDF · ${STROJ[k]}</small></a>`;
+    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${STROJ[k] || esc(k)}</a>`).join(", ");
+    return `<span class="btn off">Sheet music <small>not yet for ${esc(nazwa.replace(/ \(.*/, ""))}</small></span>`
+      + `<p class="note" style="flex-basis:100%;margin:0">Available now: ${inne}</p>`;
+  };
 
   const karta = (c, i) => {
     const btns = [];
-    // pdf: jeden plik (tekst) albo nuty w kilku strojach {"C": …, "Bb": …, "Eb": …}
-    if (typeof c.pdf === "string") btns.push(`<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`);
-    else if (c.pdf) for (const [k, opis] of STROJE) if (c.pdf[k])
-      btns.push(`<a class="btn" href="${esc(c.pdf[k])}" download>Sheet music ${k.replace("b", "♭")} <small>${opis}</small></a>`);
+    // pdf: jeden plik (tekst) albo nuty w kilku strojach {"C": …, "Bb": …, "Eb": …, "Tpt": …} – wg wybranego instrumentu
+    if (c.pdf) btns.push(`<span class="nuty" style="display:contents">${nuty(c)}</span>`);
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
@@ -94,7 +125,7 @@
     return `<section class="card" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : "<div></div>"}
       <div>
-        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}
+        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${c.publish && Date.parse(c.publish) > Date.now() ? `<span class="podglad">preview – goes live ${esc(new Date(c.publish).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}</span>` : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
@@ -116,13 +147,17 @@
     .then(d => {
       // „publish” = chwila publikacji rolki; wcześniej ćwiczenia nie widać na stronie
       const teraz = Date.now();
-      const ex = (d.exercises || []).filter(c => !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const ex = cwiczenia = (d.exercises || []).filter(c => podglad || !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => String(b.date).localeCompare(String(a.date)));
       lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
       pokazHash();
     })
     .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
 
   addEventListener("hashchange", pokazHash);
+  wybor.addEventListener("change", () => {
+    try { localStorage.setItem("instrument", wybor.value); } catch (e) {}
+    for (const c of cwiczenia) { const s = document.getElementById(c.id)?.querySelector(".nuty"); if (s) s.innerHTML = nuty(c); }
+  });
 
   const pole = document.getElementById("szukaj");
   const filtruj = () => {

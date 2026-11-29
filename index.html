@@ -110,7 +110,9 @@
   fetch("cwiczenia.json", { cache: "no-cache" })
     .then(r => r.json())
     .then(d => {
-      const ex = (d.exercises || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      // „publish” = chwila publikacji rolki; wcześniej ćwiczenia nie widać na stronie
+      const teraz = Date.now();
+      const ex = (d.exercises || []).filter(c => !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => String(b.date).localeCompare(String(a.date)));
       lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
       pokazHash();
     })

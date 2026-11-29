@@ -24,12 +24,25 @@
   .social { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
   .social a { color: var(--ink); font-size: 15px; }
   .line { height: 0; border-top: 2.5px solid var(--ink); border-radius: 40% 60% 50% 50% / 100% 100% 0 0; margin: 6px 0 26px; transform: rotate(-.4deg); }
-  .card { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: start;
+  /* karta: miniatura | nagłówek (numer, tytuł, progresja, tempo) / materiały; na telefonie materiały pod spodem na całą szerokość */
+  .card { display: grid; grid-template-columns: 170px 1fr; grid-template-areas: "mini head" "mini body"; column-gap: 20px;
+          align-items: start;
           border: 2.5px solid var(--ink); border-radius: 22px 8px 20px 10px; padding: 16px; margin-bottom: 26px;
           box-shadow: 4px 5px 0 var(--accent, var(--pink)); scroll-margin-top: 20px; }
   .card.hl { animation: hl 1.6s ease-out 1; }
   @keyframes hl { from { box-shadow: 4px 5px 0 var(--accent), 0 0 0 8px var(--accent); } }
-  .poster { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
+  .poster { grid-area: mini; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
+  .head { grid-area: head; } .body { grid-area: body; }
+  /* nuty: wybór instrumentu tuż obok przycisku pobierania (wspólny dla wszystkich kart) */
+  .nuty { margin: 0 0 14px; }
+  .nuty .hand { display: block; font-size: 19px; margin: 0 0 4px; }
+  /* lista + Download i Backing track + iReal: dwie równe kolumny, wszystko kończy się w tym samym miejscu */
+  .body .pdfrow, .body .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .body .btns { margin-bottom: 12px; }
+  .pdfrow select { width: 100%; margin: 0; min-height: 46px; font-size: 16px; }
+  .body .btn { justify-content: center; text-align: center; flex-wrap: wrap; column-gap: 8px; row-gap: 0; line-height: 1.15; }
+  .pdfrow .note { grid-column: 1 / -1; }
+  .body .btn, .pdfrow select { min-height: 54px; }
   h2 { font-size: 30px; line-height: 1.1; margin: 0 0 4px; }
   .prog { font-family: "Petaluma Script", cursive; font-size: 21px; margin: 0 0 4px; }
   .meta { color: var(--grey); font-size: 14px; margin: 0 0 14px; }
@@ -56,8 +69,12 @@
   .nr { display: inline-block; font-family: "Petaluma Script", cursive; font-size: 17px; padding: 0 10px; margin-bottom: 6px;
         border: 2px solid var(--ink); border-radius: 14px 5px 12px 6px; background: var(--accent, var(--pink)); }
   @media (max-width: 560px) {
-    .card { grid-template-columns: 1fr; }
-    .poster { max-width: 200px; }
+    .card { grid-template-columns: 84px 1fr; grid-template-areas: "mini head" "body body"; column-gap: 14px; padding: 14px; }
+    .head h2 { font-size: 25px; }
+    .head .prog { font-size: 18px; }
+    .head .meta { margin-bottom: 12px; }
+    .body { padding-top: 4px; }
+    .body .pdfrow, .body .btns { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } }
 </style>
@@ -65,14 +82,12 @@
 <body>
 <div class="wrap">
   <h1>Free sax practice materials</h1>
-  <p class="lead">Sheet music (in C, B♭ and E♭) and backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <p class="lead">Sheet music for sax, trumpet, clarinet and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
   </div>
   <div class="line"></div>
-  <label for="instrument" class="hand" style="font-size:20px">My instrument</label>
-  <select id="instrument" class="szukaj"></select>
   <label for="szukaj" class="hand" style="font-size:20px">Find an exercise</label>
   <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" placeholder="Number or name, e.g. 1 or Maj6">
   <main id="lista"><p class="empty">Loading exercises…</p></main>
@@ -96,42 +111,50 @@
     ["c", "C instruments – piano, guitar, flute, violin…", ["C"]],
   ];
   const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet" };
-  const wybor = document.getElementById("instrument");
-  wybor.innerHTML = INSTRUMENTY.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
-  try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) wybor.value = z; } catch (e) {}
+  // wybrany instrument – jeden dla całej strony (każda karta ma swoją listę, zmiana w jednej zmienia wszystkie)
+  let instrument = INSTRUMENTY[0][0];
+  try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) instrument = z; } catch (e) {}
+  const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="My instrument">`
+    + INSTRUMENTY.map(([k, n]) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(n)}</option>`).join("") + "</select>";
   const podglad = new URLSearchParams(location.search).has("preview");
   let cwiczenia = [];
 
+  // przycisk pobierania nut dla wybranego instrumentu
+  const przycisk = c => {
+    const [, nazwa, klucze] = INSTRUMENTY.find(i => i[0] === instrument) || INSTRUMENTY[0];
+    const k = klucze.find(k => c.pdf[k]);
+    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>Download <small>PDF · ${STROJ[k]}</small></a>`;
+    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${STROJ[k] || esc(k)}</a>`).join(", ");
+    return `<span class="btn off">Not yet <small>for ${esc(nazwa.replace(/ \(.*/, ""))}</small></span>`
+      + `<p class="note" style="flex-basis:100%;margin:0">Available now: ${inne}</p>`;
+  };
   const nuty = c => {
     if (!c.pdf) return "";
-    if (typeof c.pdf === "string") return `<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`;
-    const [, nazwa, klucze] = INSTRUMENTY.find(i => i[0] === wybor.value) || INSTRUMENTY[0];
-    const k = klucze.find(k => c.pdf[k]);
-    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>Sheet music <small>PDF · ${STROJ[k]}</small></a>`;
-    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${STROJ[k] || esc(k)}</a>`).join(", ");
-    return `<span class="btn off">Sheet music <small>not yet for ${esc(nazwa.replace(/ \(.*/, ""))}</small></span>`
-      + `<p class="note" style="flex-basis:100%;margin:0">Available now: ${inne}</p>`;
+    if (typeof c.pdf === "string") return `<div class="nuty"><a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a></div>`;
+    return `<div class="nuty"><label class="hand" for="instr-${esc(c.id)}">Sheet music for my instrument</label>`
+      + `<div class="pdfrow">${lista_instr(c.id)}<span class="pobierz" style="display:contents">${przycisk(c)}</span></div></div>`;
   };
 
   const karta = (c, i) => {
     const btns = [];
-    // pdf: jeden plik (tekst) albo nuty w kilku strojach {"C": …, "Bb": …, "Eb": …, "Tpt": …} – wg wybranego instrumentu
-    if (c.pdf) btns.push(`<span class="nuty" style="display:contents">${nuty(c)}</span>`);
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
-    const ireal = c.ireal_file ? `<p class="note">No luck opening the app? <a href="${esc(c.ireal_file)}">Download the iReal Pro chart file</a> (iOS: Share → iReal Pro, Mac: drag it onto the iReal Pro icon).</p>` : "";
+    const ireal = c.ireal_file ? `<p class="note">Chart won't open? <a href="${esc(c.ireal_file)}">Download the chart file</a> (iOS: Share → iReal Pro).</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
     return `<section class="card" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
-      ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : "<div></div>"}
-      <div>
+      ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : ""}
+      <div class="head">
         ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${c.publish && Date.parse(c.publish) > Date.now() ? `<span class="podglad">preview – goes live ${esc(new Date(c.publish).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}</span>` : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
+      </div>
+      <div class="body">
+        ${nuty(c)}
         <div class="btns">${btns.join("")}</div>
         ${ireal}
-        ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio><p class="note">Listen here or download the backing track.</p>` : ""}
+        ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio>` : ""}
       </div>
     </section>`;
   };
@@ -154,9 +177,16 @@
     .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
 
   addEventListener("hashchange", pokazHash);
-  wybor.addEventListener("change", () => {
-    try { localStorage.setItem("instrument", wybor.value); } catch (e) {}
-    for (const c of cwiczenia) { const s = document.getElementById(c.id)?.querySelector(".nuty"); if (s) s.innerHTML = nuty(c); }
+  lista.addEventListener("change", e => {
+    if (!e.target.classList.contains("instr")) return;
+    instrument = e.target.value;
+    try { localStorage.setItem("instrument", instrument); } catch (err) {}
+    for (const c of cwiczenia) {
+      const k = document.getElementById(c.id);
+      if (!k || !c.pdf || typeof c.pdf === "string") continue;
+      const sel = k.querySelector(".instr"); if (sel) sel.value = instrument;
+      const p = k.querySelector(".pobierz"); if (p) p.innerHTML = przycisk(c);
+    }
   });
 
   const pole = document.getElementById("szukaj");

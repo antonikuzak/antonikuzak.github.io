@@ -31,7 +31,15 @@
           box-shadow: 4px 5px 0 var(--accent, var(--pink)); scroll-margin-top: 20px; }
   .card.hl { animation: hl 1.6s ease-out 1; }
   @keyframes hl { from { box-shadow: 4px 5px 0 var(--accent), 0 0 0 8px var(--accent); } }
-  .poster { grid-area: mini; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
+  /* miniatura z linkiem do rolki: ikonka ▶ na środku */
+  .card > .poster, .card > .rolka { grid-area: mini; }
+  .rolka { position: relative; display: block; }
+  .rolka::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%);
+    border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; box-shadow: 2px 3px 0 var(--accent, var(--pink));
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23161616'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
+  .rolka:hover::after, .rolka:focus-visible::after { background-color: var(--accent, var(--pink)); }
+  .reel { display: inline-block; font-family: "Petaluma Script", cursive; font-size: 19px; color: var(--ink); margin: -6px 0 14px; }
+  .poster { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
   .head { grid-area: head; } .body { grid-area: body; }
   /* nuty: wybór instrumentu tuż obok przycisku pobierania (wspólny dla wszystkich kart) */
   .nuty { margin: 0 0 14px; }
@@ -73,6 +81,8 @@
     .head h2 { font-size: 25px; }
     .head .prog { font-size: 18px; }
     .head .meta { margin-bottom: 12px; }
+    .rolka::after { width: 32px; height: 32px; background-size: 14px; }
+    .reel { font-size: 17px; margin: -4px 0 10px; }
     .body { padding-top: 4px; }
     .body .pdfrow, .body .btns { grid-template-columns: 1fr; }
   }
@@ -143,12 +153,15 @@
     const ireal = c.ireal_file ? `<p class="note">Chart won't open? <a href="${esc(c.ireal_file)}">Download the chart file</a> (iOS: Share → iReal Pro).</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
     return `<section class="card" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
-      ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : ""}
+      ${c.poster ? (c.reel
+        ? `<a class="rolka" href="${esc(c.reel)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
+        : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">`) : ""}
       <div class="head">
         ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${c.publish && Date.parse(c.publish) > Date.now() ? `<span class="podglad">preview – goes live ${esc(new Date(c.publish).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}</span>` : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
+        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : ""}
       </div>
       <div class="body">
         ${nuty(c)}

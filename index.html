@@ -40,7 +40,8 @@
   .btn:hover, .btn:focus-visible { background: var(--accent, var(--pink)); outline: none; }
   .btn small { font-family: -apple-system, sans-serif; font-size: 12px; color: var(--grey); }
   audio { width: 100%; height: 40px; }
-  .note { font-size: 13px; color: var(--grey); margin-top: 6px; }
+  .note { font-size: 13px; color: var(--grey); margin: 6px 0 10px; }
+  .note a { color: var(--ink); }
   footer a { color: var(--ink); }
   footer { font-size: 13px; color: var(--grey); border-top: 1.5px solid var(--ink); padding-top: 12px; margin-top: 10px; }
   .empty { color: var(--grey); }
@@ -77,6 +78,7 @@
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
+    const ireal = c.ireal_file ? `<p class="note">No luck opening the app? <a href="${esc(c.ireal_file)}">Download the iReal Pro chart file</a> (iOS: Share → iReal Pro, Mac: drag it onto the iReal Pro icon).</p>` : "";
     return `<section class="card" id="${esc(c.id)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : "<div></div>"}
       <div>
@@ -84,6 +86,7 @@
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
         <div class="btns">${btns.join("")}</div>
+        ${ireal}
         ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio><p class="note">Listen here or download the backing track.</p>` : ""}
       </div>
     </section>`;

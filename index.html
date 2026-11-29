@@ -60,7 +60,7 @@
 <body>
 <div class="wrap">
   <h1>Free sax practice materials</h1>
-  <p class="lead">Sheet music and backing tracks for my jazz improvisation exercises for alto sax. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <p class="lead">Sheet music (in C, B♭ and E♭) and backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
@@ -78,10 +78,14 @@
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
+  const STROJE = [["C", "concert pitch"], ["Bb", "tenor & soprano sax, trumpet, clarinet"], ["Eb", "alto & bari sax"]];
 
   const karta = (c, i) => {
     const btns = [];
-    if (c.pdf) btns.push(`<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`);
+    // pdf: jeden plik (tekst) albo nuty w kilku strojach {"C": …, "Bb": …, "Eb": …}
+    if (typeof c.pdf === "string") btns.push(`<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`);
+    else if (c.pdf) for (const [k, opis] of STROJE) if (c.pdf[k])
+      btns.push(`<a class="btn" href="${esc(c.pdf[k])}" download>Sheet music ${k.replace("b", "♭")} <small>${opis}</small></a>`);
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);

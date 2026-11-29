@@ -1,6 +1,20 @@
 {
   "exercises": [
     {
+      "nr": 1,
+      "id": "pentatonic-shape-1",
+      "title": "Pentatonic Shape 1",
+      "progression": "-7 chords through the cycle of fourths",
+      "details": "One pattern through all 12 keys · alto sax (E♭) · 140 BPM",
+      "date": "2026-11-27",
+      "publish": "2026-11-27T02:07:00+01:00",
+      "poster": "cwiczenia/pentatonic-shape-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-sheet-music-eb.pdf", "Bb": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-sheet-music-tpt.pdf", "C": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-sheet-music-c.pdf"},
+      "audio": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-backing-track.m4a",
+      "ireal": "irealb://Minor%207=Exercise==Bossa%20Nova=C=11=1r34LbKcu7cKQyX%2D7XyQL%20lcKQyX7%2DbBZLl%20cKQyX7%2DFZL%20lcKZEb%2D7C44T%5BQyX7%2DAb%2D7XcKQyX7%2DbGZL%20lcQKyX7%2DbDZL%20lcKQyl%20LZB%7CZL%20lcKQyXZE%2D7X%20lcKQyX7%2DDZL%20lKcQyX7%2DAZL%20lcKQyLZG%2D7L%20lcKl%20%20Z%20=Jazz%2DEven%208ths=0=30",
+      "ireal_file": "cwiczenia/pentatonic-shape-1/pentatonic-shape-1-ireal-pro.html"
+    },
+    {
       "nr": 3,
       "id": "maj6",
       "title": "Maj6 – Major Workout",

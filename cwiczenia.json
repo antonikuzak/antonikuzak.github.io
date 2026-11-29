@@ -23,7 +23,7 @@
       "date": "2026-11-30",
       "publish": "2026-11-30T03:00:00+01:00",
       "poster": "cwiczenia/maj6/poster.jpg",
-      "pdf": {"Eb": "cwiczenia/maj6/maj6-sheet-music.pdf"},
+      "pdf": {"Eb": "cwiczenia/maj6/maj6-sheet-music-eb.pdf", "Bb": "cwiczenia/maj6/maj6-sheet-music-bb.pdf", "Tpt": "cwiczenia/maj6/maj6-sheet-music-tpt.pdf", "C": "cwiczenia/maj6/maj6-sheet-music-c.pdf"},
       "audio": "cwiczenia/maj6/maj6-backing-track.m4a",
       "ireal": "irealb://Maj6=Exercise==Medium%20Swing=C=10=1r34LbKcu7%7C%2C7A%2C6%20A7%2C7%2DbEZL7bB%206bDl%2C%7C7bA%2C7Gs%20%2C7%2DDZL%20sAb7C44T%5BC%206El7%2CLZE7bBs%207%2DFZL7C%20%2CEbl%7C%2C7bB%2C7As%20%2C7%2D%2CB7%2C%7CB%206DlbAZL7%23%2D7%20sGl%7C%2C7bD%2C7Cs%207%2DZGL7D%206Fl%7C%2C7C%2C7Bb6%20EbFZL7%23s%207%2Dbb7%2CD7%206bAl%7C%2C7bE%2C7Ds%20%2C%2C7%2DAZL7E%206Gl%7C%2CF7LZBDs%207%2D%2C7%23F%2C7%2C%7ClA%2DCZL7G%206bBl%7C%2C7%2CF7Es%207%2DBZL7%23F%2067%20sF7E%2C7bE%7ClB6%20G%237LZC%23%2D7%20sF%237%2CG7%5D%20=Latin%2DCuba%3A%20Son%20Montuno%202%E2%80%933=200=3",
       "ireal_file": "cwiczenia/maj6/maj6-ireal-pro.html"

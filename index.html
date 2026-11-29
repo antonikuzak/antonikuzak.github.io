@@ -74,7 +74,8 @@
   const karta = (c, i) => {
     const btns = [];
     if (c.pdf) btns.push(`<a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a>`);
-    if (c.mp3) btns.push(`<a class="btn" href="${esc(c.mp3)}" download>Backing track <small>MP3</small></a>`);
+    const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
+    if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
     return `<section class="card" id="${esc(c.id)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">` : "<div></div>"}
@@ -83,7 +84,7 @@
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
         <div class="btns">${btns.join("")}</div>
-        ${c.mp3 ? `<audio controls preload="none" src="${esc(c.mp3)}"></audio><p class="note">Listen here or download the MP3.</p>` : ""}
+        ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio><p class="note">Listen here or download the backing track.</p>` : ""}
       </div>
     </section>`;
   };

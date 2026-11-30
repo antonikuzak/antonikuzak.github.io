@@ -92,7 +92,7 @@
 <body>
 <div class="wrap">
   <h1>Free sax practice materials</h1>
-  <p class="lead">Sheet music for sax, trumpet, clarinet and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <p class="lead">Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
@@ -110,7 +110,8 @@
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
-  // instrument -> pliki z nutami do wyboru (pierwszy dostępny); klucze pdf: C, Bb, Eb, Tpt (trąbka, niższy rejestr)
+  // instrument -> pliki z nutami do wyboru (pierwszy dostępny); klucze pdf: C, Bb, Eb, Tpt (trąbka, niższy rejestr),
+  // Bass (klucz basowy – kontrabas, gitara basowa; od 30.11.2026)
   const INSTRUMENTY = [
     ["alto", "Alto sax (E♭)", ["Eb"]],
     ["tenor", "Tenor sax (B♭)", ["Bb"]],
@@ -119,8 +120,9 @@
     ["bari", "Baritone sax (E♭)", ["Eb"]],
     ["clarinet", "Clarinet (B♭)", ["Bb"]],
     ["c", "C instruments – piano, guitar, flute, violin…", ["C"]],
+    ["bass", "Bass – double bass, bass guitar (bass clef)", ["Bass"]],
   ];
-  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet" };
+  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet", Bass: "C bass clef" };
   // wybrany instrument – jeden dla całej strony (każda karta ma swoją listę, zmiana w jednej zmienia wszystkie)
   let instrument = INSTRUMENTY[0][0];
   try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) instrument = z; } catch (e) {}

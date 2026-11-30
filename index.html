@@ -219,7 +219,33 @@
     } else if (brak) brak.remove();
   };
   pole.addEventListener("input", filtruj);
+
+  // Licznik GoatCounter (panel: antonikuzak.goatcounter.com): wejścia na stronę liczy sam skrypt,
+  // a tu – kliknięcia w materiały jako zdarzenia „<id>/<co>”, np. maj6/pdf-eb, maj6/podklad, maj6/odsluch.
+  // Własne wejścia: raz w każdej przeglądarce otworzyć https://antonikuzak.github.io/#toggle-goatcounter
+  const zlicz = (c, co, opis) => {
+    try { window.goatcounter?.count?.({ path: `${c.id}/${co}`, title: `${c.title} · ${opis}`, event: true }); } catch (e) {}
+  };
+  const cwiczenie = el => { const k = el.closest(".card"); return k && cwiczenia.find(c => c.id === k.id); };
+  lista.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
+    const h = a.getAttribute("href");
+    const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
+    if (pdf) zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim());
+    else if (h === c.audio) zlicz(c, "podklad", "backing track (download)");
+    else if (h === c.ireal) zlicz(c, "ireal", "iReal Pro (app)");
+    else if (h === c.ireal_file) zlicz(c, "ireal-plik", "iReal Pro (file)");
+    else if (h === c.reel) zlicz(c, "rolka", "reel on Instagram");
+  });
+  // odsłuch podkładu na stronie – raz na ćwiczenie
+  const sluchane = new Set();
+  lista.addEventListener("play", e => {
+    if (e.target.tagName !== "AUDIO") return;
+    const c = cwiczenie(e.target); if (!c || sluchane.has(c.id)) return;
+    sluchane.add(c.id); zlicz(c, "odsluch", "backing track (played on page)");
+  }, true);
 }
 </script>
+<script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

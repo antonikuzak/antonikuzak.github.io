@@ -59,6 +59,20 @@
       "audio": "cwiczenia/altered-dominant7-workout-1/altered-dominant7-workout-1-backing-track.m4a",
       "ireal": "irealb://Dominant%207alt%20Practice=Composer%20Unknown==Medium%20Swing=C=5=1r34LbKcu77bEZL7altXyXtla7bBZL%20lcKyQXtla7FZL%20lcKQyQKcl%20C44T%5BXtla7QKcl%20lcKQyXtla7bDZLl%20cKQyXtla7bA%7CZL%20LZGbyXtlaZL%20lc%20LZB7la7AZL%20lcKQyXtal7EZL%20lcKQyXtlatXyQKlcKQyD7altXyQKcl%20LZG7altXyQKcl%20%20%5D%20=Latin%2DBrazil%3A%20Bossa%20Electric=140=3",
       "ireal_file": "cwiczenia/altered-dominant7-workout-1/altered-dominant7-workout-1-ireal-pro.html"
+    },
+    {
+      "nr": 5,
+      "id": "dominant-7-cycle-1",
+      "title": "Dominant 7 (Cycle 1)",
+      "progression": "7 chords through the cycle of fourths",
+      "details": "One pattern through all 12 keys · alto sax (E♭) · 286 BPM",
+      "date": "2026-12-02",
+      "publish": "2026-12-02T03:00:00+01:00",
+      "poster": "cwiczenia/dominant-7-cycle-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-backing-track.m4a",
+      "ireal": "irealb://Dominant%207%20Workout=Exercise==Medium%20Swing=C==1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20Z%20=Jazz%2DLatin=286=0",
+      "ireal_file": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-ireal-pro.html"
     }
   ]
 }

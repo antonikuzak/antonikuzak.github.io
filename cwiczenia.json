@@ -74,6 +74,20 @@
       "audio": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-backing-track.m4a",
       "ireal": "irealb://Dominant%207%20Workout=Exercise==Medium%20Swing=C==1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20Z%20=Jazz%2DLatin=286=0",
       "ireal_file": "cwiczenia/dominant-7-cycle-1/dominant-7-cycle-1-ireal-pro.html"
+    },
+    {
+      "nr": 6,
+      "id": "major-blues-lick-dominant-7",
+      "title": "Major Blues Lick (Dominant 7)",
+      "progression": "7 chords through the cycle of fourths",
+      "details": "One lick through all 12 keys · tenor sax (B♭) · iReal 108 BPM, double time",
+      "date": "2026-12-03",
+      "publish": "2026-12-03T03:00:00+01:00",
+      "poster": "cwiczenia/major-blues-lick-dominant-7/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-sheet-music-eb.pdf", "Bb": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-sheet-music-tpt.pdf", "C": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-sheet-music-c.pdf", "Bass": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-backing-track.m4a",
+      "ireal": "irealb://Dominant%207%20Fast=Exercise==Medium%20Swing=C=3=1r34LbKcu7QyX7b7XyQ%7C7bD%7CQyX7bA%7CQyXb7E%7CQyX7bB%7CQyX7FXyQ%7CGC44T%5B%7CB7XyQ%7CE7XyQ%7CA7XyQ%7CD7XyQ%7CG7XyQZ%20=Pop%2DRnB=108=3",
+      "ireal_file": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-ireal-pro.html"
     }
   ]
 }

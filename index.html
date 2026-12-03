@@ -86,7 +86,34 @@
     .body { padding-top: 4px; }
     .body .pdfrow, .body .btns { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } }
+  /* wsparcie (donate): okienko z boku po kliknięciu w materiały – pobieranie idzie normalnie, nic nie zasłania środka,
+     samo znika po kilku sekundach (pauza, gdy kursor/palec na nim albo karta w tle) */
+  .wsparcie { position: fixed; right: 18px; bottom: 18px; z-index: 10; width: 330px; padding: 14px 16px 16px;
+    background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px 7px 18px 9px;
+    box-shadow: 4px 5px 0 var(--accent, var(--pink)); visibility: hidden; opacity: 0;
+    transform: translateX(calc(100% + 40px)) rotate(1.5deg);
+    transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), opacity .25s, visibility 0s .4s; }
+  .wsparcie.widac { visibility: visible; opacity: 1; transform: rotate(-.6deg); transition-delay: 0s; }
+  .wsparcie .tytul { font-size: 22px; line-height: 1.15; margin: 0 26px 4px 0; }
+  .wsparcie p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+  .wsparcie .btn { width: 100%; justify-content: center; font-size: 21px; min-height: 48px; }
+  .wsparcie .zamknij { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; padding: 0; cursor: pointer;
+    font: 26px/1 "Petaluma Script", cursive; color: var(--ink); background: none; border: 0; border-radius: 50%; }
+  .wsparcie .zamknij:hover, .wsparcie .zamknij:focus-visible { background: var(--accent, var(--pink)); outline: none; }
+  /* kreska pod spodem kurczy się – widać, że okienko zniknie samo */
+  .wsparcie .czas { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 0; border-top: 2px solid var(--ink);
+    border-radius: 50%; transform-origin: left; opacity: .35; }
+  .wsparcie.widac .czas { animation: czas var(--czas, 12s) linear forwards; }
+  .wsparcie.pauza .czas { animation-play-state: paused; }
+  @keyframes czas { to { transform: scaleX(0); } }
+  @media (max-width: 560px) {
+    .wsparcie { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 12px 14px 14px;
+      transform: translateY(calc(100% + 40px)); }
+    .wsparcie.widac { transform: none; }
+    .wsparcie .tytul { font-size: 20px; }
+    .wsparcie p { font-size: 14px; margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } .wsparcie { transition: opacity .2s, visibility 0s .2s; transform: none !important; } .wsparcie.widac .czas { animation: none; } }
 </style>
 </head>
 <body>
@@ -96,6 +123,7 @@
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
+    <a class="wspieraj" href="#" target="_blank" rel="noopener" hidden>☕ Support my work</a>
   </div>
   <div class="line"></div>
   <label for="szukaj" class="hand" style="font-size:20px">Find an exercise</label>
@@ -105,8 +133,17 @@
     Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
   </footer>
 </div>
+<aside class="wsparcie" id="wsparcie" aria-label="Support my work">
+  <button class="zamknij" type="button" aria-label="Close">×</button>
+  <p class="hand tytul" aria-live="polite"></p>
+  <p>All materials here are free. If they help your practice, you can buy me a coffee – it keeps new exercises coming.</p>
+  <a class="btn wspieraj" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  <span class="czas" aria-hidden="true"></span>
+</aside>
 <script>
 {
+  // Link do wsparcia (donate). Pusty = bez okienka i bez linku w nagłówku.
+  const WSPARCIE = "";
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
@@ -233,12 +270,58 @@
     const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
     const h = a.getAttribute("href");
     const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
-    if (pdf) zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim());
-    else if (h === c.audio) zlicz(c, "podklad", "backing track (download)");
-    else if (h === c.ireal) zlicz(c, "ireal", "iReal Pro (app)");
-    else if (h === c.ireal_file) zlicz(c, "ireal-plik", "iReal Pro (file)");
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); wsparcie(a, "Sheet music on its way 🎷"); }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); wsparcie(a, "Backing track on its way 🎧"); }
+    else if (h === c.ireal) { zlicz(c, "ireal", "iReal Pro (app)"); wsparcie(a, "Opening the chart in iReal Pro…"); }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); wsparcie(a, "Chart file on its way 🎶"); }
     else if (h === c.reel) zlicz(c, "rolka", "reel on Instagram");
   });
+
+  // Wsparcie (donate): okienko z boku przy każdym pobraniu. Nie blokuje pobierania (bez preventDefault), nie zabiera
+  // fokusu, znika samo po 12 s (pauza pod kursorem / palcem i gdy strona w tle – np. otwarty iReal Pro).
+  // Po kliknięciu „Buy me a coffee” – 30 dni bez okienka (zostaje link w nagłówku). Licznik: wsparcie/pokaz, wsparcie/klik.
+  const okno = document.getElementById("wsparcie");
+  const tytul = okno.querySelector(".tytul");
+  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000;
+  let zostalo = 0, start = 0, minutnik = 0, ostatnie = null;
+  const ukryj = () => { clearTimeout(minutnik); okno.classList.remove("widac", "pauza"); };
+  const odliczaj = () => { clearTimeout(minutnik); start = Date.now(); minutnik = setTimeout(ukryj, zostalo); okno.classList.remove("pauza"); };
+  const wstrzymaj = () => {
+    if (!okno.classList.contains("widac") || okno.classList.contains("pauza")) return;
+    clearTimeout(minutnik); zostalo = Math.max(2000, zostalo - (Date.now() - start)); okno.classList.add("pauza");
+  };
+  const wznow = () => { if (okno.classList.contains("widac") && okno.classList.contains("pauza") && !okno.matches(":hover, :focus-within")) odliczaj(); };
+  const wsparcie = (a, napis) => {
+    if (!WSPARCIE) return;
+    try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return; } catch (e) {}
+    const k = a.closest(".card");
+    okno.style.setProperty("--accent", k ? getComputedStyle(k).getPropertyValue("--accent") : "");
+    tytul.textContent = napis;
+    ostatnie = k && cwiczenia.find(c => c.id === k.id);
+    zostalo = CZAS;
+    // od nowa: kreska czasu startuje od pełnej długości
+    okno.classList.remove("widac"); void okno.offsetWidth; okno.classList.add("widac");
+    odliczaj();
+    if (ostatnie) zlicz(ostatnie, "wsparcie-pokaz", "donate box shown");
+  };
+  okno.querySelector(".zamknij").addEventListener("click", ukryj);
+  addEventListener("keydown", e => { if (e.key === "Escape") ukryj(); });
+  okno.addEventListener("pointerenter", wstrzymaj);
+  okno.addEventListener("pointerleave", wznow);
+  okno.addEventListener("focusin", wstrzymaj);
+  okno.addEventListener("focusout", () => setTimeout(wznow));
+  document.addEventListener("visibilitychange", () => document.hidden ? wstrzymaj() : wznow());
+  for (const a of document.querySelectorAll(".wspieraj")) {
+    if (!WSPARCIE) continue;
+    a.href = WSPARCIE; a.hidden = false;
+    a.addEventListener("click", () => {
+      try { localStorage.setItem("wsparcie-klik", String(Date.now())); } catch (e) {}
+      const zOkna = !!a.closest(".wsparcie");
+      try { window.goatcounter?.count?.({ path: zOkna ? `${ostatnie?.id || "strona"}/wsparcie-klik` : "naglowek/wsparcie-klik",
+        title: zOkna ? `Donate click (box${ostatnie ? " · " + ostatnie.title : ""})` : "Donate click (header)", event: true }); } catch (e) {}
+      if (zOkna) setTimeout(ukryj, 300);
+    });
+  }
   // odsłuch podkładu na stronie – raz na ćwiczenie
   const sluchane = new Set();
   lista.addEventListener("play", e => {

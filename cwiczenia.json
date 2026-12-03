@@ -89,6 +89,20 @@
       "audio": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-backing-track.m4a",
       "ireal": "irealb://Dominant%207%20Fast=Exercise==Medium%20Swing=C=3=1r34LbKcu7QyX7b7XyQ%7C7bD%7CQyX7bA%7CQyXb7E%7CQyX7bB%7CQyX7FXyQ%7CGC44T%5B%7CB7XyQ%7CE7XyQ%7CA7XyQ%7CD7XyQ%7CG7XyQZ%20=Pop%2DRnB=108=3",
       "ireal_file": "cwiczenia/major-blues-lick-dominant-7/major-blues-lick-dominant-7-ireal-pro.html"
+    },
+    {
+      "nr": 7,
+      "id": "major-6-9-afro-pentatonic",
+      "title": "Major 6/9 Afro Pentatonic",
+      "progression": "6/9 chords through the cycle of fifths",
+      "details": "Minor pentatonic from the 6th · Afro 12/8 · alto sax (E♭) · iReal 150 BPM",
+      "date": "2026-12-04",
+      "publish": "2026-12-04T23:00:00+01:00",
+      "poster": "cwiczenia/major-6-9-afro-pentatonic/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-sheet-music-eb.pdf", "Bb": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-sheet-music-tpt.pdf", "C": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-sheet-music-c.pdf", "Bass": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-backing-track.m4a",
+      "ireal": "irealb://Major6=Exercise==Afro=C=5=1r34LbKcu7lcKQyXyQKcZL%20lcKQyX96FZLl%20cKQyX%2C96bBZL%20lC69%2CX96bE%5BlcKQy9XyQKZL%20lcKQyX96AZLl%20cKQyX%2C96DZL%20lcE69%2CX6GZL%20cKQyX9XyQKL%20lcKQyX96bDZLl%20cKQyX96%23FZL%20lcZAb696BZL%20l%20%20%5D%20==150=30",
+      "ireal_file": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-ireal-pro.html"
     }
   ]
 }

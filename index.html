@@ -96,6 +96,7 @@
   .wsparcie.widac { visibility: visible; opacity: 1; transform: rotate(-.6deg); transition-delay: 0s; }
   .wsparcie .tytul { font-size: 22px; line-height: 1.15; margin: 0 26px 4px 0; }
   .wsparcie p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+  .wsparcie-btns { display: grid; gap: 8px; }
   .wsparcie .btn { width: 100%; justify-content: center; font-size: 21px; min-height: 48px; }
   .wsparcie .zamknij { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; padding: 0; cursor: pointer;
     font: 26px/1 "Petaluma Script", cursive; color: var(--ink); background: none; border: 0; border-radius: 50%; }
@@ -137,13 +138,27 @@
   <button class="zamknij" type="button" aria-label="Close">×</button>
   <p class="hand tytul" aria-live="polite"></p>
   <p>All materials here are free. If they help your practice, you can buy me a coffee – it keeps new exercises coming.</p>
-  <a class="btn wspieraj" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  <div class="wsparcie-btns"></div>
   <span class="czas" aria-hidden="true"></span>
 </aside>
 <script>
 {
-  // Link do wsparcia (donate). Pusty = bez okienka i bez linku w nagłówku.
+  // Wsparcie (donate): Ko-fi dla wszystkich (USD: karta, Apple/Google Pay, PayPal, Venmo) + linki Stripe pokazywane
+  // tylko przy języku przeglądarki: pl → BLIK (PLN), pt-BR / pt → Pix (BRL). Pusty link = bez przycisku;
+  // bez żadnego linku dla danej osoby – bez okienka i bez linku w nagłówku.
   const WSPARCIE = "";
+  const LINKI_LOKALNE = {
+    pl: ["https://donate.stripe.com/4gMdRa4gX2xIeZq91HfAc00", "Wesprzyj BLIK-iem"],
+    br: ["", "Apoiar com Pix"],
+  };
+  const jezyk = (() => {
+    for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])) {
+      const j = String(l).toLowerCase();
+      if (j.startsWith("pl")) return "pl";
+      if (j === "pt-br" || j === "pt") return "br";
+    }
+    return "";
+  })();
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
@@ -292,7 +307,7 @@
   };
   const wznow = () => { if (okno.classList.contains("widac") && okno.classList.contains("pauza") && !okno.matches(":hover, :focus-within")) odliczaj(); };
   const wsparcie = (a, napis) => {
-    if (!WSPARCIE) return;
+    if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return;
     try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return; } catch (e) {}
     const k = a.closest(".card");
     okno.style.setProperty("--accent", k ? getComputedStyle(k).getPropertyValue("--accent") : "");
@@ -311,17 +326,22 @@
   okno.addEventListener("focusin", wstrzymaj);
   okno.addEventListener("focusout", () => setTimeout(wznow));
   document.addEventListener("visibilitychange", () => document.hidden ? wstrzymaj() : wznow());
-  for (const a of document.querySelectorAll(".wspieraj")) {
-    if (!WSPARCIE) continue;
-    a.href = WSPARCIE; a.hidden = false;
-    a.addEventListener("click", () => {
-      try { localStorage.setItem("wsparcie-klik", String(Date.now())); } catch (e) {}
-      const zOkna = !!a.closest(".wsparcie");
-      try { window.goatcounter?.count?.({ path: zOkna ? `${ostatnie?.id || "strona"}/wsparcie-klik` : "naglowek/wsparcie-klik",
-        title: zOkna ? `Donate click (box${ostatnie ? " · " + ostatnie.title : ""})` : "Donate click (header)", event: true }); } catch (e) {}
-      if (zOkna) setTimeout(ukryj, 300);
-    });
-  }
+  // przyciski w okienku: najpierw lokalny (BLIK / Pix – wg języka przeglądarki), potem Ko-fi; w nagłówku – Ko-fi
+  // (bez Ko-fi – lokalny). Zdarzenia licznika: <id>/wsparcie-klik-<co>, naglowek/wsparcie-klik-<co>.
+  const lok = LINKI_LOKALNE[jezyk] || [];
+  const linki = [...(lok[0] ? [{ co: jezyk, url: lok[0], napis: lok[1] }] : []), ...(WSPARCIE ? [{ co: "kofi", url: WSPARCIE, napis: "☕ Buy me a coffee" }] : [])];
+  okno.querySelector(".wsparcie-btns").innerHTML = linki.map(l =>
+    `<a class="btn wspieraj" data-co="${esc(l.co)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.napis)}</a>`).join("");
+  const naglowek = document.querySelector(".social .wspieraj");
+  if (linki.length) { const l = linki.find(l => l.co === "kofi") || linki[0]; naglowek.href = l.url; naglowek.dataset.co = l.co; naglowek.hidden = false; }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.wspieraj"); if (!a) return;
+    try { localStorage.setItem("wsparcie-klik", String(Date.now())); } catch (err) {}
+    const zOkna = !!a.closest(".wsparcie"), co = a.dataset.co || "";
+    try { window.goatcounter?.count?.({ path: `${zOkna ? ostatnie?.id || "strona" : "naglowek"}/wsparcie-klik-${co}`,
+      title: `Donate click · ${co} (${zOkna ? "box" + (ostatnie ? " · " + ostatnie.title : "") : "header"})`, event: true }); } catch (err) {}
+    if (zOkna) setTimeout(ukryj, 300);
+  });
   // odsłuch podkładu na stronie – raz na ćwiczenie
   const sluchane = new Set();
   lista.addEventListener("play", e => {

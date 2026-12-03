@@ -237,7 +237,7 @@
     .then(d => {
       // „publish” = chwila publikacji rolki; wcześniej ćwiczenia nie widać na stronie
       const teraz = Date.now();
-      const ex = cwiczenia = (d.exercises || []).filter(c => podglad || !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.nr || 0) - (a.nr || 0));
+      const ex = cwiczenia = (d.exercises || []).filter(c => podglad || !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze), daty bez znaczenia
       lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
       pokazHash();
     })

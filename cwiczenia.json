@@ -104,6 +104,20 @@
       "audio": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-backing-track.m4a",
       "ireal": "irealb://Major6=Exercise==Afro=C=5=1r34LbKcu7lcKQyXyQKcZL%20lcKQyX96FZLl%20cKQyX%2C96bBZL%20lC69%2CX96bE%5BlcKQy9XyQKZL%20lcKQyX96AZLl%20cKQyX%2C96DZL%20lcE69%2CX6GZL%20cKQyX9XyQKL%20lcKQyX96bDZLl%20cKQyX96%23FZL%20lcZAb696BZL%20l%20%20%5D%20==150=30",
       "ireal_file": "cwiczenia/major-6-9-afro-pentatonic/major-6-9-afro-pentatonic-ireal-pro.html"
+    },
+    {
+      "nr": 8,
+      "id": "minor-11-triad-pairs",
+      "title": "Minor 11 (Triad Pairs)",
+      "progression": "Minor 11 chords moving in minor 3rds",
+      "details": "Minor triad on the root + major triad on the ♭7 · up-tempo swing · alto sax (E♭) · iReal 188 BPM",
+      "date": "2026-12-05",
+      "publish": "2026-12-05T03:00:00+01:00",
+      "poster": "cwiczenia/minor-11-triad-pairs/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-sheet-music-eb.pdf", "Bb": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-sheet-music-bb.pdf", "Tpt": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-sheet-music-tpt.pdf", "C": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-sheet-music-c.pdf", "Bass": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-backing-track.m4a",
+      "ireal": "irealb://Minor%2011%20%28minor%203rd%29=Kuzak%20Antoni==Medium%20Swing=C=6=1r34LbKcu7X11%2DA%2D11XyKQyX11%2D%23FZL%20lcQKyX11%2DbEZL%20lcKQcl%20LZC44T%5BBZL%20l%20LZ%7CD11%2DGZL%20lcKQyX1%2D1EZL%20lcKQyX11%2DbXyQKclcKQylcKQyyQKclAZL%20lcKQyX11%2DFLZ%20lcKQyX11%2DDZL%20b%2D11XX11%2Db%20LZB%2D11XyQKcl%20%20Z%20=Jazz%2DUp%20Tempo%20Swing%202=188=3",
+      "ireal_file": "cwiczenia/minor-11-triad-pairs/minor-11-triad-pairs-ireal-pro.html"
     }
   ]
 }

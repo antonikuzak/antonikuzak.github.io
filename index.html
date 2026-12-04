@@ -107,6 +107,14 @@
   .wsparcie.widac .czas { animation: czas var(--czas, 12s) linear forwards; }
   .wsparcie.pauza .czas { animation-play-state: paused; }
   @keyframes czas { to { transform: scaleX(0); } }
+  /* telefon / przeglądarka Instagrama: plik otwiera się dopiero po kilku sekundach – odliczanie + „Open now” */
+  .wsparcie .otwieram { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0;
+    font-size: 14px; color: var(--grey); }
+  .wsparcie .otwieram[hidden] { display: none; }
+  .wsparcie .otwieram b { color: var(--ink); font-weight: 600; }
+  .wsparcie .teraz { min-height: 40px; padding: 2px 10px; cursor: pointer; font: 20px/1 "Petaluma Script", cursive;
+    color: var(--ink); background: none; border: 0; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; }
+  .wsparcie .teraz:hover, .wsparcie .teraz:focus-visible { background: var(--accent, var(--pink)); outline: none; }
   @media (max-width: 560px) {
     .wsparcie { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 12px 14px 14px;
       transform: translateY(calc(100% + 40px)); }
@@ -139,6 +147,7 @@
   <p class="hand tytul" aria-live="polite"></p>
   <p>All materials here are free. If they help your practice, you can buy me a coffee – it keeps new exercises coming.</p>
   <div class="wsparcie-btns"></div>
+  <p class="otwieram" hidden><span>Opening <span class="co"></span> in <b class="sek">3</b>…</span><button class="teraz" type="button">Open now</button></p>
   <span class="czas" aria-hidden="true"></span>
 </aside>
 <script>
@@ -283,13 +292,19 @@
   const cwiczenie = el => { const k = el.closest(".card"); return k && cwiczenia.find(c => c.id === k.id); };
   lista.addEventListener("click", e => {
     const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
+    if (a === przepusc) { przepusc = null; return; }  // kliknięcie po odliczaniu – już policzone, pobieranie normalnie
+    if (czekam) { const b = czekam.a; anuluj(); if (b === a) { e.preventDefault(); otworz(b); return; } }
     const h = a.getAttribute("href");
     const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
-    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); wsparcie(a, "Sheet music on its way 🎷", "pdf"); }
-    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); wsparcie(a, "Backing track on its way 🎧", "podklad"); }
+    let rodzaj = "";
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); if (wsparcie(a, "Sheet music on its way 🎷", "pdf")) rodzaj = "pdf"; }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); if (wsparcie(a, "Backing track on its way 🎧", "podklad")) rodzaj = "podklad"; }
     else if (h === c.ireal) { zlicz(c, "ireal", "iReal Pro (app)"); wsparcie(a, "Opening the chart in iReal Pro…", "ireal"); }
-    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); wsparcie(a, "Chart file on its way 🎶", "ireal"); }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); if (wsparcie(a, "Chart file on its way 🎶", "ireal")) rodzaj = "ireal"; }
     else if (h === c.reel) zlicz(c, "rolka", "reel on Instagram");
+    // telefon / przeglądarka w aplikacji: plik zasłoniłby stronę od razu – najpierw okienko, plik sam po ZWLOKA s
+    // (aplikacja iReal Pro – bez zwłoki: strona zostaje pod spodem)
+    if (rodzaj && ZASLANIA && /^https?:$/.test(a.protocol)) { e.preventDefault(); odliczanie(a, rodzaj); }
   });
 
   // Wsparcie (donate): okienko z boku przy każdym pobraniu. Nie blokuje pobierania (bez preventDefault), nie zabiera
@@ -299,20 +314,50 @@
   // okienko da się przeczytać. Dopóki okienko nie było na ekranie WIDZIANE ms, czeka w sessionStorage („wsparcie-czeka”)
   // i pokazuje się od nowa (pełne 12 s, tytuł „Enjoy…”) po powrocie na stronę: wstecz z PDF-a (pageshow / bfcache albo
   // ponowne wczytanie), powrót z aplikacji iReal Pro, z innej karty. Licznik: <id>/wsparcie-powrot.
+  // Zwłoka (od 4.12.2026, test użytkownika 02:29: okienko było na ekranie 0,15 s, X zamyka całą przeglądarkę Instagrama,
+  // więc powrotu nie ma): na telefonie i w przeglądarkach aplikacji (ZASLANIA) PDF / podkład / plik iReala otwiera się
+  // dopiero po ZWLOKA s („Opening … in 3…” + „Open now”). × / Esc = otwórz od razu; klik we wsparcie = bez otwierania
+  // (przycisk w karcie zadziała potem od razu – 30 dni ciszy). Odliczanie stoi, gdy strona w tle.
+  // Licznik „pokaz” / „powrot” – dopiero po WIDZIANE ms na widocznej stronie (albo gdy ktoś zamknął okienko / kliknął
+  // wsparcie wcześniej); do 4.12.2026 liczony od razu, także gdy PDF zasłonił okienko po ułamku sekundy.
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul");
-  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000, WIDZIANE = 5000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
+  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000, WIDZIANE = 2000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
+  const ZWLOKA = 3;
+  const ZASLANIA = matchMedia("(pointer: coarse)").matches
+    || /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|Bytedance|TikTok|Barcelona/i.test(navigator.userAgent);
   const POWROT = { pdf: "Enjoy the sheet music 🎷", podklad: "Enjoy the backing track 🎧", ireal: "Enjoy the chart 🎶" };
-  let zostalo = 0, start = 0, minutnik = 0, widz = 0, ostatnie = null;
+  const CO = { pdf: "your sheet music", podklad: "the backing track", ireal: "the chart" };
+  let zostalo = 0, start = 0, minutnik = 0, widz = 0, ostatnie = null, doPoliczenia = null, czekam = null, przepusc = null;
+  const otwieram = okno.querySelector(".otwieram"), sek = otwieram.querySelector(".sek");
+  const policz = () => {
+    const p = doPoliczenia; doPoliczenia = null;
+    if (p) zlicz(p.c, p.powrot ? "wsparcie-powrot" : "wsparcie-pokaz", p.powrot ? "donate box shown again (back on page)" : "donate box shown");
+  };
+  // odliczanie do otwarcia pliku (tylko ZASLANIA)
+  const anuluj = () => { if (czekam) clearInterval(czekam.t); czekam = null; otwieram.hidden = true; };
+  const otworz = a => {
+    anuluj();
+    if (!a.isConnected) { location.href = a.href; return; }
+    przepusc = a; a.click();
+  };
+  const odliczanie = (a, rodzaj) => {
+    anuluj();
+    let s = ZWLOKA;
+    otwieram.querySelector(".co").textContent = CO[rodzaj] || CO.pdf;
+    sek.textContent = s; otwieram.hidden = false;
+    czekam = { a, t: setInterval(() => { if (document.hidden) return; if (--s > 0) sek.textContent = s; else otworz(a); }, 1000) };
+  };
+  otwieram.querySelector(".teraz").addEventListener("click", () => { if (czekam) otworz(czekam.a); });
   const czeka = () => {
     try { const z = JSON.parse(sessionStorage.getItem(CZEKA) || "null"); if (z && Date.now() - z.t < WAZNE) return z; } catch (e) {}
     zdejmij(); return null;
   };
   const zdejmij = () => { clearTimeout(widz); try { sessionStorage.removeItem(CZEKA); } catch (e) {} };
   // okienko na widocznej stronie przez WIDZIANE ms = przeczytane, nie wraca
-  const patrz = () => { clearTimeout(widz); if (!document.hidden && okno.classList.contains("widac")) widz = setTimeout(zdejmij, WIDZIANE); };
+  const patrz = () => { clearTimeout(widz); if (!document.hidden && okno.classList.contains("widac")) widz = setTimeout(() => { zdejmij(); policz(); }, WIDZIANE); };
   const ukryj = () => { clearTimeout(minutnik); okno.classList.remove("widac", "pauza"); };
-  const zamknij = () => { ukryj(); zdejmij(); };
+  const zamknij = () => { policz(); ukryj(); zdejmij(); if (czekam) otworz(czekam.a); };
   const odliczaj = () => { clearTimeout(minutnik); start = Date.now(); minutnik = setTimeout(ukryj, zostalo); okno.classList.remove("pauza"); };
   const wstrzymaj = () => {
     if (!okno.classList.contains("widac") || okno.classList.contains("pauza")) return;
@@ -328,17 +373,20 @@
     okno.classList.remove("widac", "pauza"); void okno.offsetWidth; okno.classList.add("widac");
     odliczaj();
     try { sessionStorage.setItem(CZEKA, JSON.stringify({ id: c ? c.id : "", akcent: akcent || "", rodzaj, t: Date.now() })); } catch (e) {}
+    doPoliczenia = c ? { c, powrot } : null;
     patrz();
-    if (c) zlicz(c, powrot ? "wsparcie-powrot" : "wsparcie-pokaz", powrot ? "donate box shown again (back on page)" : "donate box shown");
   };
+  // true = okienko pokazane
   const wsparcie = (a, napis, rodzaj) => {
-    if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return;
-    try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return; } catch (e) {}
+    if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return false;
+    try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return false; } catch (e) {}
     const k = a.closest(".card");
     pokaz(napis, k ? getComputedStyle(k).getPropertyValue("--accent") : "", k && cwiczenia.find(c => c.id === k.id), rodzaj, false);
+    return true;
   };
   // powrót na stronę: okienko, którego nikt nie zdążył przeczytać, pokazuje się od nowa
   const wPowrocie = () => {
+    if (czekam) { wznow(); patrz(); return; }  // w trakcie odliczania – po prostu dalej
     const z = czeka(); if (!z) return wznow();
     // pageshow i visibilitychange przychodzą razem – drugi raz nic nie robi
     if (okno.classList.contains("widac") && !okno.classList.contains("pauza") && Date.now() - z.t < 1500) return;
@@ -369,6 +417,7 @@
     const a = e.target.closest("a.wspieraj"); if (!a) return;
     try { localStorage.setItem("wsparcie-klik", String(Date.now())); } catch (err) {}
     const zOkna = !!a.closest(".wsparcie"), co = a.dataset.co || "";
+    if (zOkna) { policz(); anuluj(); }
     try { window.goatcounter?.count?.({ path: `${zOkna ? ostatnie?.id || "strona" : "naglowek"}/wsparcie-klik-${co}`,
       title: `Donate click · ${co} (${zOkna ? "box" + (ostatnie ? " · " + ostatnie.title : "") : "header"})`, event: true }); } catch (err) {}
     zdejmij(); if (zOkna) setTimeout(ukryj, 300);

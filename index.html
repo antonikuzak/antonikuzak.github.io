@@ -232,7 +232,7 @@
     if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); }
   };
 
-  fetch("cwiczenia.json", { cache: "no-cache" })
+  const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })
     .then(r => r.json())
     .then(d => {
       // „publish” = chwila publikacji rolki; wcześniej ćwiczenia nie widać na stronie
@@ -285,47 +285,78 @@
     const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
     const h = a.getAttribute("href");
     const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
-    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); wsparcie(a, "Sheet music on its way 🎷"); }
-    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); wsparcie(a, "Backing track on its way 🎧"); }
-    else if (h === c.ireal) { zlicz(c, "ireal", "iReal Pro (app)"); wsparcie(a, "Opening the chart in iReal Pro…"); }
-    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); wsparcie(a, "Chart file on its way 🎶"); }
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); wsparcie(a, "Sheet music on its way 🎷", "pdf"); }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); wsparcie(a, "Backing track on its way 🎧", "podklad"); }
+    else if (h === c.ireal) { zlicz(c, "ireal", "iReal Pro (app)"); wsparcie(a, "Opening the chart in iReal Pro…", "ireal"); }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); wsparcie(a, "Chart file on its way 🎶", "ireal"); }
     else if (h === c.reel) zlicz(c, "rolka", "reel on Instagram");
   });
 
   // Wsparcie (donate): okienko z boku przy każdym pobraniu. Nie blokuje pobierania (bez preventDefault), nie zabiera
   // fokusu, znika samo po 12 s (pauza pod kursorem / palcem i gdy strona w tle – np. otwarty iReal Pro).
   // Po kliknięciu „Buy me a coffee” – 30 dni bez okienka (zostaje link w nagłówku). Licznik: wsparcie/pokaz, wsparcie/klik.
+  // Powrót (od 4.12.2026): w przeglądarce Instagrama / FB PDF otwiera się w tym samym oknie i zasłania stronę, zanim
+  // okienko da się przeczytać. Dopóki okienko nie było na ekranie WIDZIANE ms, czeka w sessionStorage („wsparcie-czeka”)
+  // i pokazuje się od nowa (pełne 12 s, tytuł „Enjoy…”) po powrocie na stronę: wstecz z PDF-a (pageshow / bfcache albo
+  // ponowne wczytanie), powrót z aplikacji iReal Pro, z innej karty. Licznik: <id>/wsparcie-powrot.
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul");
-  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000;
-  let zostalo = 0, start = 0, minutnik = 0, ostatnie = null;
+  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000, WIDZIANE = 5000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
+  const POWROT = { pdf: "Enjoy the sheet music 🎷", podklad: "Enjoy the backing track 🎧", ireal: "Enjoy the chart 🎶" };
+  let zostalo = 0, start = 0, minutnik = 0, widz = 0, ostatnie = null;
+  const czeka = () => {
+    try { const z = JSON.parse(sessionStorage.getItem(CZEKA) || "null"); if (z && Date.now() - z.t < WAZNE) return z; } catch (e) {}
+    zdejmij(); return null;
+  };
+  const zdejmij = () => { clearTimeout(widz); try { sessionStorage.removeItem(CZEKA); } catch (e) {} };
+  // okienko na widocznej stronie przez WIDZIANE ms = przeczytane, nie wraca
+  const patrz = () => { clearTimeout(widz); if (!document.hidden && okno.classList.contains("widac")) widz = setTimeout(zdejmij, WIDZIANE); };
   const ukryj = () => { clearTimeout(minutnik); okno.classList.remove("widac", "pauza"); };
+  const zamknij = () => { ukryj(); zdejmij(); };
   const odliczaj = () => { clearTimeout(minutnik); start = Date.now(); minutnik = setTimeout(ukryj, zostalo); okno.classList.remove("pauza"); };
   const wstrzymaj = () => {
     if (!okno.classList.contains("widac") || okno.classList.contains("pauza")) return;
     clearTimeout(minutnik); zostalo = Math.max(2000, zostalo - (Date.now() - start)); okno.classList.add("pauza");
   };
   const wznow = () => { if (okno.classList.contains("widac") && okno.classList.contains("pauza") && !okno.matches(":hover, :focus-within")) odliczaj(); };
-  const wsparcie = (a, napis) => {
+  const pokaz = (napis, akcent, c, rodzaj, powrot) => {
+    okno.style.setProperty("--accent", akcent || "");
+    tytul.textContent = napis;
+    ostatnie = c || null;
+    zostalo = CZAS;
+    // od nowa: kreska czasu startuje od pełnej długości
+    okno.classList.remove("widac", "pauza"); void okno.offsetWidth; okno.classList.add("widac");
+    odliczaj();
+    try { sessionStorage.setItem(CZEKA, JSON.stringify({ id: c ? c.id : "", akcent: akcent || "", rodzaj, t: Date.now() })); } catch (e) {}
+    patrz();
+    if (c) zlicz(c, powrot ? "wsparcie-powrot" : "wsparcie-pokaz", powrot ? "donate box shown again (back on page)" : "donate box shown");
+  };
+  const wsparcie = (a, napis, rodzaj) => {
     if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return;
     try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return; } catch (e) {}
     const k = a.closest(".card");
-    okno.style.setProperty("--accent", k ? getComputedStyle(k).getPropertyValue("--accent") : "");
-    tytul.textContent = napis;
-    ostatnie = k && cwiczenia.find(c => c.id === k.id);
-    zostalo = CZAS;
-    // od nowa: kreska czasu startuje od pełnej długości
-    okno.classList.remove("widac"); void okno.offsetWidth; okno.classList.add("widac");
-    odliczaj();
-    if (ostatnie) zlicz(ostatnie, "wsparcie-pokaz", "donate box shown");
+    pokaz(napis, k ? getComputedStyle(k).getPropertyValue("--accent") : "", k && cwiczenia.find(c => c.id === k.id), rodzaj, false);
   };
-  okno.querySelector(".zamknij").addEventListener("click", ukryj);
-  addEventListener("keydown", e => { if (e.key === "Escape") ukryj(); });
+  // powrót na stronę: okienko, którego nikt nie zdążył przeczytać, pokazuje się od nowa
+  const wPowrocie = () => {
+    const z = czeka(); if (!z) return wznow();
+    // pageshow i visibilitychange przychodzą razem – drugi raz nic nie robi
+    if (okno.classList.contains("widac") && !okno.classList.contains("pauza") && Date.now() - z.t < 1500) return;
+    pokaz(POWROT[z.rodzaj] || POWROT.pdf, z.akcent, cwiczenia.find(c => c.id === z.id), z.rodzaj, true);
+  };
+  const wTle = () => { clearTimeout(widz); wstrzymaj(); };
+  okno.querySelector(".zamknij").addEventListener("click", zamknij);
+  addEventListener("keydown", e => { if (e.key === "Escape" && okno.classList.contains("widac")) zamknij(); });
   okno.addEventListener("pointerenter", wstrzymaj);
   okno.addEventListener("pointerleave", wznow);
   okno.addEventListener("focusin", wstrzymaj);
   okno.addEventListener("focusout", () => setTimeout(wznow));
-  document.addEventListener("visibilitychange", () => document.hidden ? wstrzymaj() : wznow());
+  document.addEventListener("visibilitychange", () => document.hidden ? wTle() : wPowrocie());
+  addEventListener("pagehide", wTle);
+  addEventListener("pageshow", e => { if (e.persisted) wPowrocie(); });
+  // strona wczytana od nowa przy „wstecz” (bez bfcache) – po załadowaniu ćwiczeń; zwykłe wejście czyści stare „czeka”
+  const nawigacja = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+  zaladowane.then(() => { if (nawigacja === "back_forward") wPowrocie(); else zdejmij(); });
   // przyciski w okienku: najpierw lokalny (BLIK / Pix – wg języka przeglądarki), potem Ko-fi; w nagłówku – Ko-fi
   // (bez Ko-fi – lokalny). Zdarzenia licznika: <id>/wsparcie-klik-<co>, naglowek/wsparcie-klik-<co>.
   const lok = LINKI_LOKALNE[jezyk] || [];
@@ -340,7 +371,7 @@
     const zOkna = !!a.closest(".wsparcie"), co = a.dataset.co || "";
     try { window.goatcounter?.count?.({ path: `${zOkna ? ostatnie?.id || "strona" : "naglowek"}/wsparcie-klik-${co}`,
       title: `Donate click · ${co} (${zOkna ? "box" + (ostatnie ? " · " + ostatnie.title : "") : "header"})`, event: true }); } catch (err) {}
-    if (zOkna) setTimeout(ukryj, 300);
+    zdejmij(); if (zOkna) setTimeout(ukryj, 300);
   });
   // odsłuch podkładu na stronie – raz na ćwiczenie
   const sluchane = new Set();

@@ -309,7 +309,8 @@
 
   // Wsparcie (donate): okienko z boku przy każdym pobraniu. Nie blokuje pobierania (bez preventDefault), nie zabiera
   // fokusu, znika samo po 12 s (pauza pod kursorem / palcem i gdy strona w tle – np. otwarty iReal Pro).
-  // Po kliknięciu „Buy me a coffee” – 30 dni bez okienka (zostaje link w nagłówku). Licznik: wsparcie/pokaz, wsparcie/klik.
+  // Pokazuje się przy KAŻDYM pobraniu – także po kliknięciu we wsparcie (do 5.12.2026 było wtedy 30 dni ciszy;
+  // decyzja użytkownika: zawsze). Licznik: wsparcie/pokaz, wsparcie/klik.
   // Powrót (od 4.12.2026): w przeglądarce Instagrama / FB PDF otwiera się w tym samym oknie i zasłania stronę, zanim
   // okienko da się przeczytać. Dopóki okienko nie było na ekranie WIDZIANE ms, czeka w sessionStorage („wsparcie-czeka”)
   // i pokazuje się od nowa (pełne 12 s, tytuł „Enjoy…”) po powrocie na stronę: wstecz z PDF-a (pageshow / bfcache albo
@@ -317,12 +318,12 @@
   // Zwłoka (od 4.12.2026, test użytkownika 02:29: okienko było na ekranie 0,15 s, X zamyka całą przeglądarkę Instagrama,
   // więc powrotu nie ma): na telefonie i w przeglądarkach aplikacji (ZASLANIA) PDF / podkład / plik iReala otwiera się
   // dopiero po ZWLOKA s („Opening … in 3…” + „Open now”). × / Esc = otwórz od razu; klik we wsparcie = bez otwierania
-  // (przycisk w karcie zadziała potem od razu – 30 dni ciszy). Odliczanie stoi, gdy strona w tle.
+  // (kolejny klik w przycisk karty – znów okienko z odliczaniem). Odliczanie stoi, gdy strona w tle.
   // Licznik „pokaz” / „powrot” – dopiero po WIDZIANE ms na widocznej stronie (albo gdy ktoś zamknął okienko / kliknął
   // wsparcie wcześniej); do 4.12.2026 liczony od razu, także gdy PDF zasłonił okienko po ułamku sekundy.
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul");
-  const CZAS = 12000, CISZA = 30 * 24 * 3600 * 1000, WIDZIANE = 2000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
+  const CZAS = 12000, WIDZIANE = 2000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
   const ZWLOKA = 3;
   const ZASLANIA = matchMedia("(pointer: coarse)").matches
     || /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|Bytedance|TikTok|Barcelona/i.test(navigator.userAgent);
@@ -379,7 +380,6 @@
   // true = okienko pokazane
   const wsparcie = (a, napis, rodzaj) => {
     if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return false;
-    try { if (Date.now() - Number(localStorage.getItem("wsparcie-klik") || 0) < CISZA) return false; } catch (e) {}
     const k = a.closest(".card");
     pokaz(napis, k ? getComputedStyle(k).getPropertyValue("--accent") : "", k && cwiczenia.find(c => c.id === k.id), rodzaj, false);
     return true;
@@ -415,7 +415,6 @@
   if (linki.length) { const l = linki.find(l => l.co === "kofi") || linki[0]; naglowek.href = l.url; naglowek.dataset.co = l.co; naglowek.hidden = false; }
   document.addEventListener("click", e => {
     const a = e.target.closest("a.wspieraj"); if (!a) return;
-    try { localStorage.setItem("wsparcie-klik", String(Date.now())); } catch (err) {}
     const zOkna = !!a.closest(".wsparcie"), co = a.dataset.co || "";
     if (zOkna) { policz(); anuluj(); }
     try { window.goatcounter?.count?.({ path: `${zOkna ? ostatnie?.id || "strona" : "naglowek"}/wsparcie-klik-${co}`,

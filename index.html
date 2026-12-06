@@ -186,6 +186,37 @@
     body.bauhaus .head h2 { font-size: 23px; } body.bauhaus .head .prog { font-size: 13px; }
     body.bauhaus .wsparcie { transform: translateY(calc(100% + 40px)); } body.bauhaus .wsparcie.widac { transform: none; }
   }
+
+  /* ===== „Buy me a reed” (od 6.12.2026): 4 kafelki (Applause – Free / Reed / Mouthpiece / Saxophone) zamiast odliczania,
+     okienko nie znika samo, duży żółty pasek na dole (każde urządzenie), po wpłacie 30 dni bez pytania */
+  .wsparcie p.malo { margin: 0 0 10px; font-size: 13px; line-height: 1.4; opacity: .85; }
+  .wsparcie.dzieki .ile, .wsparcie.dzieki .jak { display: none; }
+  .ile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
+  .wsparcie.bezzera .ile { grid-template-columns: repeat(3, 1fr); } .wsparcie.bezzera .ile .zero { display: none; }
+  .ile button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 92px; padding: 8px 2px; cursor: pointer;
+    font: 800 10.5px/1.1 Montserrat, sans-serif; letter-spacing: .3px; text-transform: uppercase;
+    color: var(--ink); background: var(--byellow); border: 2px solid var(--byellow); border-radius: 0; }
+  .ile button svg { height: 26px; width: auto; max-width: 100%; }
+  .ile .brawa { font-size: 22px; line-height: 26px; filter: grayscale(1) brightness(1.6); }
+  .ile button b { font: 400 16px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 0; text-transform: none; }
+  .ile button:hover, .ile button:focus-visible { background: var(--cream); border-color: var(--cream); outline: none; }
+  .ile button.zero { color: var(--cream); background: none; border-color: #6a6a6a; }
+  .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--cream); background: none; }
+  .wsparcie.widac .ile button:nth-child(2) svg { transform-origin: 50% 90%; animation: drgnij .7s ease-in-out 1s 1; }
+  @keyframes drgnij { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-7deg); } 100% { transform: none; } }
+  .wsparcie .jak { margin: 6px 0 0; font-size: 11px; text-align: center; letter-spacing: .4px; opacity: .65; }
+  .pasek { display: flex; align-items: center; justify-content: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: 100%;
+    min-height: 76px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); cursor: pointer; text-align: left;
+    border: 0; border-top: 4px solid var(--ink); color: var(--ink); background: var(--byellow); font-family: Montserrat, sans-serif; }
+  .pasek svg { height: 40px; width: auto; flex: none; }
+  .pasek .t { display: grid; gap: 3px; }
+  .pasek .t b { font: 400 20px/1 "Archivo Black", Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  .pasek .t small { font: 700 12px/1.25 Montserrat, sans-serif; }
+  .pasek .od { flex: none; padding: 9px 12px; font: 800 13px/1 Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: var(--cream); background: var(--ink); }
+  .pasek:hover .od, .pasek:focus-visible .od { background: var(--red); }
+  body.okno .pasek, body.zaplacil .pasek { display: none; }
+  .wrap { padding-bottom: 120px; }
+  @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
 </style>
 </head>
 <body class="bauhaus">
@@ -195,7 +226,7 @@
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
-    <a class="wspieraj" href="#" target="_blank" rel="noopener" hidden>☕ Support my work</a>
+    <a class="wspieraj reed-otworz" data-gdzie="naglowek" href="#">🎷 Buy me a reed</a>
   </div>
   <div class="line"></div>
   <label for="szukaj" class="hand" style="font-size:20px">Find an exercise</label>
@@ -208,28 +239,40 @@
 <aside class="wsparcie" id="wsparcie" aria-label="Support my work">
   <button class="zamknij" type="button" aria-label="Close">×</button>
   <p class="hand tytul" aria-live="polite"></p>
-  <p>All materials here are free. If they help your practice, you can buy me a coffee – it keeps new exercises coming.</p>
-  <div class="wsparcie-btns"></div>
-  <p class="otwieram" hidden><span>Opening <span class="co"></span> in <b class="sek">3</b>…</span><button class="teraz" type="button">Open now</button></p>
-  <span class="czas" aria-hidden="true"></span>
+  <p class="malo">It's free – you choose. What is this one worth to you?</p>
+  <div class="ile" role="group" aria-label="How many reeds"></div>
+  <p class="jak"></p>
 </aside>
+<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#F2B705" stroke-width="1.6"/></svg><span class="t"><b>Buy me a reed</b><small>Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
 <script>
 {
-  // Wsparcie (donate): Ko-fi dla wszystkich (USD: karta, Apple/Google Pay, PayPal, Venmo) + linki Stripe pokazywane
-  // tylko przy języku przeglądarki: pl → BLIK (PLN), pt-BR / pt → Pix (BRL). Pusty link = bez przycisku;
-  // bez żadnego linku dla danej osoby – bez okienka i bez linku w nagłówku.
-  const WSPARCIE = "https://ko-fi.com/antonikuzak";
-  const LINKI_LOKALNE = {
-    pl: ["https://donate.stripe.com/4gMdRa4gX2xIeZq91HfAc00", "Wesprzyj BLIK-iem"],
-    br: ["https://donate.stripe.com/9B614o5l12xIbNefq5fAc01", "Apoiar com Pix"],
+  // „Buy me a reed” (od 6.12.2026): jedna waluta wg języka przeglądarki – 5 krajów z góry listy obserwujących
+  // (kraje.json 6.12: PL, BR, US, JP, IT → Europa). Linki Stripe (konto acct_1UicCkIvZaW4n0DM, metadane
+  // source: strona_reed, tile, currency) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
+  const WALUTY = {
+    usd: { cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [1, "https://buy.stripe.com/7sY4gA9Bh7S24kMcdTfAc0c"], [3, "https://buy.stripe.com/8x24gA8xd5JU3gI0vbfAc0d"], [5, "https://buy.stripe.com/dRmaEY8xd1tE18Aa5LfAc0e"]] },
+    pln: { cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
+      [3, "https://buy.stripe.com/3cIaEYfZF1tE5oQdhXfAc06"], [5, "https://buy.stripe.com/8x29AU14Lgoy7wY91HfAc07"], [10, "https://buy.stripe.com/14AcN600H1tE3gIem1fAc08"]] },
+    brl: { cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
+      [5, "https://buy.stripe.com/14AaEY4gXa0a2cE2DjfAc09"], [15, "https://buy.stripe.com/6oU3cw5l11tEeZqem1fAc0a"], [25, "https://buy.stripe.com/dRmbJ200Hc8i7wY2DjfAc0b"]] },
+    eur: { cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [1, "https://buy.stripe.com/7sY5kEdRxb4eg3u91HfAc0f"], [3, "https://buy.stripe.com/7sY8wQcNtc8i9F6fq5fAc0g"], [5, "https://buy.stripe.com/4gMaEYfZF7S25oQ6TzfAc0h"]] },
+    jpy: { cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [150, "https://buy.stripe.com/aFadRa4gX4FQeZq5PvfAc0i"], [450, "https://buy.stripe.com/5kQ7sMaFl8W68B25PvfAc0j"], [750, "https://buy.stripe.com/aFa6oIcNt4FQ6sU91HfAc0k"]] },
   };
-  const jezyk = (() => {
+  // waluta: pierwszy pasujący język z listy przeglądarki; region (pl-PL, pt-BR, it-IT, en-IE…) ma pierwszeństwo,
+  // potem sam język (pl, pt → Brazylia, ja, języki strefy euro; es / en bez regionu strefy euro → USD)
+  const EURO = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+  const waluta = (() => {
     for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])) {
-      const j = String(l).toLowerCase();
-      if (j.startsWith("pl")) return "pl";
-      if (j === "pt-br" || j === "pt") return "br";
+      const [j, r = ""] = String(l).split(/[-_]/), jj = j.toLowerCase(), rr = r.toUpperCase();
+      if (rr === "PL") return "pln"; if (rr === "BR") return "brl"; if (rr === "JP") return "jpy"; if (EURO.includes(rr)) return "eur";
+      if (rr) { if (jj === "pl") return "pln"; if (jj === "ja") return "jpy"; continue; }
+      if (jj === "pl") return "pln"; if (jj === "pt") return "brl"; if (jj === "ja") return "jpy";
+      if (["it", "de", "fr", "nl", "fi", "el", "sk", "sl", "et", "lv", "lt", "hr", "mt", "ga", "lb"].includes(jj)) return "eur";
     }
-    return "";
+    return "usd";
   })();
   const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -353,137 +396,126 @@
     try { window.goatcounter?.count?.({ path: `${c.id}/${co}`, title: `${c.title} · ${opis}`, event: true }); } catch (e) {}
   };
   const cwiczenie = el => { const k = el.closest(".card"); return k && cwiczenia.find(c => c.id === k.id); };
-  lista.addEventListener("click", e => {
-    const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
-    if (a === przepusc) { przepusc = null; return; }  // kliknięcie po odliczaniu – już policzone, pobieranie normalnie
-    if (czekam) { const b = czekam.a; anuluj(); if (b === a) { e.preventDefault(); otworz(b); return; } }
-    const h = a.getAttribute("href");
-    const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
-    let rodzaj = "";
-    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); if (wsparcie(a, "Sheet music on its way 🎷", "pdf")) rodzaj = "pdf"; }
-    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); if (wsparcie(a, "Backing track on its way 🎧", "podklad")) rodzaj = "podklad"; }
-    else if (h === c.ireal) { zlicz(c, "ireal", "iReal Pro (app)"); wsparcie(a, "Opening the chart in iReal Pro…", "ireal"); }
-    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); if (wsparcie(a, "Chart file on its way 🎶", "ireal")) rodzaj = "ireal"; }
-    else if (h === c.reel) zlicz(c, "rolka", "reel on Instagram");
-    // telefon / przeglądarka w aplikacji: plik zasłoniłby stronę od razu – najpierw okienko, plik sam po ZWLOKA s
-    // (aplikacja iReal Pro – bez zwłoki: strona zostaje pod spodem)
-    if (rodzaj && ZASLANIA && /^https?:$/.test(a.protocol)) { e.preventDefault(); odliczanie(a, rodzaj); }
-  });
-
-  // Wsparcie (donate): okienko z boku przy każdym pobraniu. Nie blokuje pobierania (bez preventDefault), nie zabiera
-  // fokusu, znika samo po 12 s (pauza pod kursorem / palcem i gdy strona w tle – np. otwarty iReal Pro).
-  // Pokazuje się przy KAŻDYM pobraniu – także po kliknięciu we wsparcie (do 5.12.2026 było wtedy 30 dni ciszy;
-  // decyzja użytkownika: zawsze). Licznik: wsparcie/pokaz, wsparcie/klik.
-  // Powrót (od 4.12.2026): w przeglądarce Instagrama / FB PDF otwiera się w tym samym oknie i zasłania stronę, zanim
-  // okienko da się przeczytać. Dopóki okienko nie było na ekranie WIDZIANE ms, czeka w sessionStorage („wsparcie-czeka”)
-  // i pokazuje się od nowa (pełne 12 s, tytuł „Enjoy…”) po powrocie na stronę: wstecz z PDF-a (pageshow / bfcache albo
-  // ponowne wczytanie), powrót z aplikacji iReal Pro, z innej karty. Licznik: <id>/wsparcie-powrot.
-  // Zwłoka (od 4.12.2026, test użytkownika 02:29: okienko było na ekranie 0,15 s, X zamyka całą przeglądarkę Instagrama,
-  // więc powrotu nie ma): na telefonie i w przeglądarkach aplikacji (ZASLANIA) PDF / podkład / plik iReala otwiera się
-  // dopiero po ZWLOKA s („Opening … in 3…” + „Open now”). × / Esc = otwórz od razu; klik we wsparcie = bez otwierania
-  // (kolejny klik w przycisk karty – znów okienko z odliczaniem). Odliczanie stoi, gdy strona w tle.
-  // Licznik „pokaz” / „powrot” – dopiero po WIDZIANE ms na widocznej stronie (albo gdy ktoś zamknął okienko / kliknął
-  // wsparcie wcześniej); do 4.12.2026 liczony od razu, także gdy PDF zasłonił okienko po ułamku sekundy.
+  // „Buy me a reed” (od 6.12.2026, „ok” użytkownika – zastępuje okienko z odliczaniem i Ko-fi):
+  // - Pobranie z karty (PDF, podkład, plik iReala): plik NIE otwiera się od razu – okienko z 4 kafelkami
+  //   (Applause – Free / Reed / Mouthpiece / Saxophone). Applause i × (Esc) = plik od razu; płatny kafelek = płatność
+  //   Stripe w nowej karcie + plik. Ponowny klik w ten sam przycisk pobierania też otwiera plik. Okienko nie znika samo.
+  // - Link do aplikacji iReal Pro otwiera się od razu (okienko pokazuje się obok).
+  // - Nagłówek i duży żółty pasek na dole otwierają to samo okienko bez kafelka Applause.
+  // - „Zapłacił” = dopiero po powrocie z udanej płatności (#thanks-<kafelek>-<waluta>) – zapis w localStorage na 30 dni:
+  //   pobrania bez okienka, pasek znika. Kto wybrał Applause – pytanie przy każdym kolejnym pobraniu.
+  // Licznik (GoatCounter): <id>/reed-pokaz, <id>/reed-<wybor> (applause, reed, mouthpiece, saxophone, zamknij),
+  // naglowek|pasek/reed-pokaz i /reed-<wybor>, strona/reed-dzieki-<kafelek>-<waluta> (powrót po płatności),
+  // <id>/reed-bez-pytania (pobranie osoby, która zapłaciła). Tytuł zdarzenia zawiera walutę.
   const okno = document.getElementById("wsparcie");
-  const tytul = okno.querySelector(".tytul");
-  const CZAS = 12000, WIDZIANE = 2000, WAZNE = 30 * 60 * 1000, CZEKA = "wsparcie-czeka";
-  const ZWLOKA = 3;
-  const ZASLANIA = matchMedia("(pointer: coarse)").matches
-    || /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|Bytedance|TikTok|Barcelona/i.test(navigator.userAgent);
-  const POWROT = { pdf: "Enjoy the sheet music 🎷", podklad: "Enjoy the backing track 🎧", ireal: "Enjoy the chart 🎶" };
-  const CO = { pdf: "your sheet music", podklad: "the backing track", ireal: "the chart" };
-  let zostalo = 0, start = 0, minutnik = 0, widz = 0, ostatnie = null, doPoliczenia = null, czekam = null, przepusc = null;
-  const otwieram = okno.querySelector(".otwieram"), sek = otwieram.querySelector(".sek");
-  const policz = () => {
-    const p = doPoliczenia; doPoliczenia = null;
-    if (p) zlicz(p.c, p.powrot ? "wsparcie-powrot" : "wsparcie-pokaz", p.powrot ? "donate box shown again (back on page)" : "donate box shown");
+  const tytul = okno.querySelector(".tytul"), malo = okno.querySelector(".malo");
+  const MALO = malo.textContent;
+  const ZAPLACIL = "reed-zaplacil", DNI30 = 30 * 24 * 3600 * 1000;
+  const OPCJE = ["applause", "reed", "mouthpiece", "saxophone"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone"];
+  let zaplacil = false;
+  try { const z = JSON.parse(localStorage.getItem(ZAPLACIL) || "null"); zaplacil = !!(z && Date.now() - z.t < DNI30); } catch (e) {}
+  let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" | "pasek" }
+  const zliczSkad = (co, opis) => {
+    const sciezka = skad && skad.c ? skad.c.id : (skad && skad.gdzie) || "strona";
+    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "pasek" ? "Bottom bar" : skad && skad.gdzie === "naglowek" ? "Header" : "Page");
+    try { window.goatcounter?.count?.({ path: `${sciezka}/reed-${co}`, title: `${nazwa} · ${opis} (${waluta})`, event: true }); } catch (e) {}
   };
-  // odliczanie do otwarcia pliku (tylko ZASLANIA)
-  const anuluj = () => { if (czekam) clearInterval(czekam.t); czekam = null; otwieram.hidden = true; };
+  // otwarcie pliku, na który czeka okienko (kliknięcie przepuszczone przez obsługę kliknięć karty)
   const otworz = a => {
-    anuluj();
+    czekam = null;
     if (!a.isConnected) { location.href = a.href; return; }
     przepusc = a; a.click();
   };
-  const odliczanie = (a, rodzaj) => {
-    anuluj();
-    let s = ZWLOKA;
-    otwieram.querySelector(".co").textContent = CO[rodzaj] || CO.pdf;
-    sek.textContent = s; otwieram.hidden = false;
-    czekam = { a, t: setInterval(() => { if (document.hidden) return; if (--s > 0) sek.textContent = s; else otworz(a); }, 1000) };
-  };
-  otwieram.querySelector(".teraz").addEventListener("click", () => { if (czekam) otworz(czekam.a); });
-  const czeka = () => {
-    try { const z = JSON.parse(sessionStorage.getItem(CZEKA) || "null"); if (z && Date.now() - z.t < WAZNE) return z; } catch (e) {}
-    zdejmij(); return null;
-  };
-  const zdejmij = () => { clearTimeout(widz); try { sessionStorage.removeItem(CZEKA); } catch (e) {} };
-  // okienko na widocznej stronie przez WIDZIANE ms = przeczytane, nie wraca
-  const patrz = () => { clearTimeout(widz); if (!document.hidden && okno.classList.contains("widac")) widz = setTimeout(() => { zdejmij(); policz(); }, WIDZIANE); };
-  const ukryj = () => { clearTimeout(minutnik); okno.classList.remove("widac", "pauza"); };
-  const zamknij = () => { policz(); ukryj(); zdejmij(); if (czekam) otworz(czekam.a); };
-  const odliczaj = () => { clearTimeout(minutnik); start = Date.now(); minutnik = setTimeout(ukryj, zostalo); okno.classList.remove("pauza"); };
-  const wstrzymaj = () => {
-    if (!okno.classList.contains("widac") || okno.classList.contains("pauza")) return;
-    clearTimeout(minutnik); zostalo = Math.max(2000, zostalo - (Date.now() - start)); okno.classList.add("pauza");
-  };
-  const wznow = () => { if (okno.classList.contains("widac") && okno.classList.contains("pauza") && !okno.matches(":hover, :focus-within")) odliczaj(); };
-  const pokaz = (napis, akcent, c, rodzaj, powrot) => {
+  const ukryj = () => { okno.classList.remove("widac", "dzieki"); document.body.classList.remove("okno"); malo.textContent = MALO; };
+  const pokaz = (napis, akcent, zero) => {
     okno.style.setProperty("--accent", akcent || "");
     tytul.textContent = napis;
-    ostatnie = c || null;
-    zostalo = CZAS;
-    // od nowa: kreska czasu startuje od pełnej długości
-    okno.classList.remove("widac", "pauza"); void okno.offsetWidth; okno.classList.add("widac");
-    odliczaj();
-    try { sessionStorage.setItem(CZEKA, JSON.stringify({ id: c ? c.id : "", akcent: akcent || "", rodzaj, t: Date.now() })); } catch (e) {}
-    doPoliczenia = c ? { c, powrot } : null;
-    patrz();
+    okno.classList.remove("widac", "dzieki"); void okno.offsetWidth; okno.classList.add("widac");
+    okno.classList.toggle("bezzera", !zero);
+    document.body.classList.add("okno");
   };
-  // true = okienko pokazane
-  const wsparcie = (a, napis, rodzaj) => {
-    if (!WSPARCIE && !(LINKI_LOKALNE[jezyk] || [])[0]) return false;
-    const k = a.closest(".card");
-    pokaz(napis, k ? getComputedStyle(k).getPropertyValue("--accent") : "", k && cwiczenia.find(c => c.id === k.id), rodzaj, false);
-    return true;
+  const zamknij = () => {
+    if (okno.classList.contains("widac") && !okno.classList.contains("dzieki")) zliczSkad("zamknij", "closed (×)");
+    const a = czekam; ukryj(); if (a) otworz(a);
   };
-  // powrót na stronę: okienko, którego nikt nie zdążył przeczytać, pokazuje się od nowa
-  const wPowrocie = () => {
-    if (czekam) { wznow(); patrz(); return; }  // w trakcie odliczania – po prostu dalej
-    const z = czeka(); if (!z) return wznow();
-    // pageshow i visibilitychange przychodzą razem – drugi raz nic nie robi
-    if (okno.classList.contains("widac") && !okno.classList.contains("pauza") && Date.now() - z.t < 1500) return;
-    pokaz(POWROT[z.rodzaj] || POWROT.pdf, z.akcent, cwiczenia.find(c => c.id === z.id), z.rodzaj, true);
-  };
-  const wTle = () => { clearTimeout(widz); wstrzymaj(); };
+
+  lista.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
+    if (a === przepusc) { przepusc = null; return; }  // plik po wyborze w okienku – już policzony, pobieranie normalnie
+    if (czekam === a) { e.preventDefault(); ukryj(); otworz(a); return; }  // ponowny klik w ten sam przycisk = plik
+    const h = a.getAttribute("href");
+    const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
+    let napis = "";
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); napis = "Sheet music on its way 🎷"; }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); napis = "Backing track on its way 🎧"; }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); napis = "Chart file on its way 🎶"; }
+    else if (h === c.ireal) {
+      zlicz(c, "ireal", "iReal Pro (app)");
+      if (!zaplacil) { czekam = null; skad = { c }; pokaz("Opening the chart in iReal Pro… 🎶", getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true); zliczSkad("pokaz", "reed box shown"); }
+      return;  // aplikacja otwiera się od razu
+    }
+    else if (h === c.reel) { zlicz(c, "rolka", "reel on Instagram"); return; }
+    else return;
+    if (zaplacil) { zlicz(c, "reed-bez-pytania", "download without asking (paid)"); return; }
+    e.preventDefault();
+    czekam = a; skad = { c };
+    pokaz(napis, getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true);
+    zliczSkad("pokaz", "reed box shown");
+  });
+
+  // kafelki: Applause = plik od razu; płatny = Stripe w nowej karcie + plik
+  const ile = okno.querySelector(".ile"), jak = okno.querySelector(".jak");
+  const w = WALUTY[waluta];
+  const S = '<path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+  const IKONY = [
+    `<span class="brawa" aria-hidden="true">👏</span>`,
+    `<svg viewBox="0 0 12 28" aria-hidden="true">${S}</svg>`,
+    `<svg viewBox="0 0 16 28" aria-hidden="true"><path d="M3 27V13L9 1c3 3 4 7 4 12v14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 17h10M3 22h10" stroke="currentColor" stroke-width="2"/></svg>`,
+    `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h5l3 3v13c0 7 10 7 10 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12h10l-2.5 4h-5z" fill="currentColor"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>`,
+  ];
+  ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${o}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : "Free"}</b></button>`).join("");
+  jak.textContent = w.jak;
+  document.querySelector(".pasek .od").textContent = `from ${w.cena(w.linki[0][0])}`;
+  if (zaplacil) document.body.classList.add("zaplacil");
+  ile.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = +b.dataset.i, a = czekam;
+    zliczSkad(OPCJE[k], k ? `${NAZWY[k]} ${w.cena(w.linki[k - 1][0])}` : "Applause (free)");
+    ukryj();
+    if (k) window.open(w.linki[k - 1][1], "_blank", "noopener");
+    // plik: od razu (Applause); po płatnym – gdy strona znów widoczna (karta z płatnością zasłania stronę)
+    if (a && !k) otworz(a);
+    else if (a) setTimeout(() => {
+      if (!document.hidden) return otworz(a);
+      const wroc = () => { if (document.hidden) return; document.removeEventListener("visibilitychange", wroc); otworz(a); };
+      document.addEventListener("visibilitychange", wroc);
+    }, 400);
+  });
   okno.querySelector(".zamknij").addEventListener("click", zamknij);
   addEventListener("keydown", e => { if (e.key === "Escape" && okno.classList.contains("widac")) zamknij(); });
-  okno.addEventListener("pointerenter", wstrzymaj);
-  okno.addEventListener("pointerleave", wznow);
-  okno.addEventListener("focusin", wstrzymaj);
-  okno.addEventListener("focusout", () => setTimeout(wznow));
-  document.addEventListener("visibilitychange", () => document.hidden ? wTle() : wPowrocie());
-  addEventListener("pagehide", wTle);
-  addEventListener("pageshow", e => { if (e.persisted) wPowrocie(); });
-  // strona wczytana od nowa przy „wstecz” (bez bfcache) – po załadowaniu ćwiczeń; zwykłe wejście czyści stare „czeka”
-  const nawigacja = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
-  zaladowane.then(() => { if (nawigacja === "back_forward") wPowrocie(); else zdejmij(); });
-  // przyciski w okienku: najpierw lokalny (BLIK / Pix – wg języka przeglądarki), potem Ko-fi; w nagłówku – Ko-fi
-  // (bez Ko-fi – lokalny). Zdarzenia licznika: <id>/wsparcie-klik-<co>, naglowek/wsparcie-klik-<co>.
-  const lok = LINKI_LOKALNE[jezyk] || [];
-  const linki = [...(lok[0] ? [{ co: jezyk, url: lok[0], napis: lok[1] }] : []), ...(WSPARCIE ? [{ co: "kofi", url: WSPARCIE, napis: "☕ Buy me a coffee" }] : [])];
-  okno.querySelector(".wsparcie-btns").innerHTML = linki.map(l =>
-    `<a class="btn wspieraj" data-co="${esc(l.co)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.napis)}</a>`).join("");
-  const naglowek = document.querySelector(".social .wspieraj");
-  if (linki.length) { const l = linki.find(l => l.co === "kofi") || linki[0]; naglowek.href = l.url; naglowek.dataset.co = l.co; naglowek.hidden = false; }
+  // nagłówek i pasek na dole – to samo okienko, bez Applause
   document.addEventListener("click", e => {
-    const a = e.target.closest("a.wspieraj"); if (!a) return;
-    const zOkna = !!a.closest(".wsparcie"), co = a.dataset.co || "";
-    if (zOkna) { policz(); anuluj(); }
-    try { window.goatcounter?.count?.({ path: `${zOkna ? ostatnie?.id || "strona" : "naglowek"}/wsparcie-klik-${co}`,
-      title: `Donate click · ${co} (${zOkna ? "box" + (ostatnie ? " · " + ostatnie.title : "") : "header"})`, event: true }); } catch (err) {}
-    zdejmij(); if (zOkna) setTimeout(ukryj, 300);
+    const b = e.target.closest(".reed-otworz"); if (!b) return;
+    e.preventDefault();
+    czekam = null; skad = { gdzie: b.dataset.gdzie || "strona" };
+    pokaz("Buy me a reed 🎷", "", false);
+    zliczSkad("pokaz", "reed box shown");
   });
+  // powrót po udanej płatności: #thanks-<kafelek>-<waluta> → 30 dni bez pytania + podziękowanie
+  const poPlatnosci = () => {
+    const dzieki = /^#thanks-([a-z]+)-([a-z]{3})$/.exec(location.hash);
+    if (!dzieki) return;
+    try { localStorage.setItem(ZAPLACIL, JSON.stringify({ t: Date.now(), tile: dzieki[1], cur: dzieki[2] })); } catch (e) {}
+    zaplacil = true; document.body.classList.add("zaplacil");
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    skad = null;
+    const licz = () => { try { window.goatcounter?.count?.({ path: `strona/reed-dzieki-${dzieki[1]}-${dzieki[2]}`, title: `Paid · ${dzieki[1]} (${dzieki[2]})`, event: true }); } catch (e) {} };
+    if (window.goatcounter?.count) licz(); else addEventListener("load", () => setTimeout(licz, 300));
+    pokaz("Thank you! 🎷", "", false);
+    okno.classList.add("dzieki");
+    malo.textContent = "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.";
+  };
+  poPlatnosci(); addEventListener("hashchange", poPlatnosci);
   // odsłuch podkładu na stronie – raz na ćwiczenie
   const sluchane = new Set();
   lista.addEventListener("play", e => {

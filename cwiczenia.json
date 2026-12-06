@@ -136,6 +136,21 @@
       "audio": "cwiczenia/minor-7-pattern-1/minor-7-pattern-1-backing-track.m4a",
       "ireal": "irealb://Minor%207%20%284%20Bar%29=Kuzak%20Antoni==Bossa%20Nova=C=9=1r34LbKcu7%2DbEZL%2D7LZxLxZL7%2DbBZLxZLxLZxZL7%2DFZLxZLxZLZxLZxC44T%5BLxZL7ZxLZxxZLxZLxZL7%2DbDZxLZLxZLxZL7%2DbAZLLZGb%2DLxZL7DZLxZLZB%2D7ZL7%2DAZLxZLxZLxLZ7%2DEZLxZLxZLxZLxLZxLxZLxZ%2D7LZxLZxLZxLZG%2D7LZxLZxLZx%20Z%20=Jazz%2DUp%20Tempo%20Swing%202=300=3",
       "ireal_file": "cwiczenia/minor-7-pattern-1/minor-7-pattern-1-ireal-pro.html"
+    },
+    {
+      "nr": 11,
+      "id": "dominant-7-pattern-1",
+      "styl": "bauhaus",
+      "title": "Dominant 7 Pattern 1",
+      "progression": "Dominant 7 chords around the circle of fourths",
+      "details": "Chromatic approaches into the 3rd and 5th, then ♭7, 9, 13 · medium-up swing · alto sax (E♭) · iReal 180 BPM",
+      "date": "2026-12-07",
+      "publish": "2026-12-07T23:00:00+01:00",
+      "poster": "cwiczenia/dominant-7-pattern-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-backing-track.m4a",
+      "ireal": "irealb://Dominant%207%20Practice=Composer%20Unknown==Medium%20Swing=C=10=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Jazz%2DMedium%20Up%20Swing=180=3",
+      "ireal_file": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-ireal-pro.html"
     }
   ]
 }

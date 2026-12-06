@@ -199,6 +199,11 @@
   .ile button svg { height: 26px; width: auto; max-width: 100%; }
   .ile .brawa { font-size: 22px; line-height: 26px; filter: grayscale(1) brightness(1.6); }
   .ile button b { font: 400 16px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 0; text-transform: none; }
+  /* szersze okienko (6.12 23:11): nazwy kafelków w jednej linii; na wąskim telefonie mniejsze litery */
+  .wsparcie { width: 480px; } .ile { gap: 8px; } .ile button span { white-space: nowrap; }
+  .ile button { font-size: 12px; }
+  @media (max-width: 560px) { .wsparcie { width: auto; } .ile { gap: 6px; } .ile button { font-size: 10px; letter-spacing: 0; } }
+  @media (max-width: 370px) { .ile button { font-size: 9px; } }
   .ile button:hover, .ile button:focus-visible { background: var(--cream); border-color: var(--cream); outline: none; }
   .ile button.zero { color: var(--cream); background: none; border-color: #6a6a6a; }
   .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--cream); background: none; }

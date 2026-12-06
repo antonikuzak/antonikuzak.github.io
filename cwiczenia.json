@@ -136,6 +136,20 @@
       "ireal_file": "cwiczenia/minor-7-pattern-1/minor-7-pattern-1-ireal-pro.html"
     },
     {
+      "nr": 10,
+      "id": "major-7-pattern-1",
+      "title": "Major 7 Pattern 1",
+      "progression": "Major 7 chords moving up in half steps",
+      "details": "Bebop enclosure into the root, arpeggio to the 7th and a minor pentatonic from the 3rd · Latin · alto sax (E♭) · iReal 220 BPM",
+      "date": "2026-12-06",
+      "publish": "2026-12-06T23:00:00+01:00",
+      "poster": "cwiczenia/major-7-pattern-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/major-7-pattern-1/major-7-pattern-1-sheet-music-eb.pdf", "Bb": "cwiczenia/major-7-pattern-1/major-7-pattern-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-7-pattern-1/major-7-pattern-1-sheet-music-tpt.pdf", "C": "cwiczenia/major-7-pattern-1/major-7-pattern-1-sheet-music-c.pdf", "Bass": "cwiczenia/major-7-pattern-1/major-7-pattern-1-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/major-7-pattern-1/major-7-pattern-1-backing-track.m4a",
+      "ireal": "irealb://Major%207%20%283%20Bars%29%20Half%20Step=Kuzak%20Antoni==Latin=C=7=1r34LbKcu7LxZL7%5E7LZxZLxZL7%5EE%5B%20QyX%5Bx%20ZLxZL7%5EbEZLxZLxLZF%5ED44T%5BAZLxZyQ%20%5BF%5EbA%5B%20QyX%5B%20xZLxLZ7%5EGZLxZLxZL7%5E%237LZxLX%5B%20xZLxZL7LZx%20%5ByX%5B%20xZLxZL7%5EBZxLZLxZL7%5EbB%5B%20QyXQ%20%5BC%5ExZL7%5EZxLZDb%5E7LZxLZx%20Z%20==220=3",
+      "ireal_file": "cwiczenia/major-7-pattern-1/major-7-pattern-1-ireal-pro.html"
+    },
+    {
       "nr": 11,
       "id": "dominant-7-pattern-1",
       "title": "Dominant 7 Pattern 1",

@@ -230,6 +230,15 @@
   body.bauhaus .card.zamek .mgla { filter: blur(5px); opacity: .45; user-select: none; pointer-events: none; }
   body.bauhaus .card.zamek .btn.duch { border-style: dashed; color: var(--grey); opacity: .5; cursor: default; pointer-events: none; }
   body.bauhaus .odlicz { display: block; width: fit-content; font: 400 13px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; margin: 0 0 12px; background: var(--byellow); color: var(--ink); }
+  /* dotyk (8.12): natychmiastowa odpowiedź, jeden przycisk główny, potwierdzenie pobrania */
+  body.bauhaus .btn { transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body.bauhaus a.btn:active { transform: scale(.96); background: var(--ink); color: var(--cream); }
+  body.bauhaus .pobierz a.btn { background: var(--ink); color: var(--cream); }
+  body.bauhaus .pobierz a.btn:hover, body.bauhaus .pobierz a.btn:focus-visible { background: var(--red); color: var(--cream); }
+  body.bauhaus a.btn.poszlo, body.bauhaus .pobierz a.btn.poszlo { background: var(--accent, var(--red)); color: var(--ink); }
+  body.bauhaus a.btn.poszlo::before { content: "\2713"; font-size: 18px; line-height: 1; }
+  body.bauhaus .reel { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 6px; }
+  @media (prefers-reduced-motion: reduce) { body.bauhaus .btn { transition: none; } body.bauhaus a.btn:active { transform: none; } }
   body.bauhaus .btn.early { width: 100%; justify-content: center; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
   body.bauhaus .btn.early:hover, body.bauhaus .btn.early:focus-visible { background: var(--red); color: var(--cream); }
   body.bauhaus .wczesniej { background: var(--red) !important; }
@@ -657,6 +666,7 @@
     try { window.goatcounter?.count?.({ path: `${sciezka}/reed-${co}`, title: `${nazwa} · ${opis} (${waluta})`, event: true }); } catch (e) {}
   };
   // otwarcie pliku, na który czeka okienko (kliknięcie przepuszczone przez obsługę kliknięć karty)
+  const poszlo = a => { a.classList.add("poszlo"); setTimeout(() => a.classList.remove("poszlo"), 2500); };
   const otworz = a => {
     czekam = null;
     if (!a.isConnected) { location.href = a.href; return; }
@@ -677,7 +687,7 @@
 
   lista.addEventListener("click", e => {
     const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
-    if (a === przepusc) { przepusc = null; return; }  // plik po wyborze w okienku – już policzony, pobieranie normalnie
+    if (a === przepusc) { przepusc = null; poszlo(a); return; }  // plik po wyborze w okienku – już policzony, pobieranie normalnie
     if (czekam === a) { e.preventDefault(); ukryj(); otworz(a); return; }  // ponowny klik w ten sam przycisk = plik
     const h = a.getAttribute("href");
     const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
@@ -692,7 +702,7 @@
     }
     else if (h === c.reel) { zlicz(c, "rolka", "reel on Instagram"); return; }
     else return;
-    if (zaplacil) { zlicz(c, "reed-bez-pytania", "download without asking (paid)"); return; }
+    if (zaplacil) { zlicz(c, "reed-bez-pytania", "download without asking (paid)"); poszlo(a); return; }
     e.preventDefault();
     czekam = a; skad = { c };
     pokaz(napis, getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true);

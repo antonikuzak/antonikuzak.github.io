@@ -222,6 +222,17 @@
   body.okno .pasek, body.zaplacil .pasek { display: none; }
   .wrap { padding-bottom: 120px; }
   @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
+  /* Early access (7.12.2026): ćwiczenie do 24 h przed publikacją rolki – karta zablokowana; „zapłacił” (reed, 30 dni) widzi całość */
+  body.bauhaus .card.zamek .poster { filter: blur(7px) grayscale(1); opacity: .55; }
+  body.bauhaus .card.zamek .mini { grid-area: mini; position: relative; overflow: hidden; border: 3px solid var(--ink); align-self: start; }
+  body.bauhaus .card.zamek .mini .poster { border: 0; transform: scale(1.15); }
+  body.bauhaus .card.zamek .mini svg { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%, -50%); color: var(--ink); }
+  body.bauhaus .card.zamek .mgla { filter: blur(5px); opacity: .45; user-select: none; pointer-events: none; }
+  body.bauhaus .card.zamek .btn.duch { border-style: dashed; color: var(--grey); opacity: .5; cursor: default; pointer-events: none; }
+  body.bauhaus .odlicz { display: block; width: fit-content; font: 400 13px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; margin: 0 0 12px; background: var(--byellow); color: var(--ink); }
+  body.bauhaus .btn.early { width: 100%; justify-content: center; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
+  body.bauhaus .btn.early:hover, body.bauhaus .btn.early:focus-visible { background: var(--red); color: var(--cream); }
+  body.bauhaus .wczesniej { background: var(--red) !important; }
 </style>
 </head>
 <body class="bauhaus">
@@ -301,7 +312,13 @@
   const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="My instrument">`
     + INSTRUMENTY.map(([k, n]) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(n)}</option>`).join("") + "</select>";
   const podglad = new URLSearchParams(location.search).has("preview");
-  let cwiczenia = [];
+  let cwiczenia = [], wszystkie = [];
+  // „publish” = chwila publikacji rolki; wcześniej niż 24 h przed nią ćwiczenia nie widać wcale
+  const rysuj = () => {
+    const teraz = Date.now();
+    const ex = cwiczenia = wszystkie.filter(c => podglad || !c.publish || Date.parse(c.publish) - teraz <= WCZESNIEJ).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze)
+    lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
+  };
 
   // przycisk pobierania nut dla wybranego instrumentu
   const przycisk = c => {
@@ -319,7 +336,34 @@
       + `<div class="pdfrow">${lista_instr(c.id)}<span class="pobierz" style="display:contents">${przycisk(c)}</span></div></div>`;
   };
 
+  // Early access: od 24 h przed „publish” ćwiczenie widać jako kartę zablokowaną (tytuł + odliczanie, bez linków do plików);
+  // kto kupił stroik („zaplacil”, 30 dni) – widzi pełną kartę z plakietką „Early access” i rolką z pliku „film”.
+  const WCZESNIEJ = 24 * 3600 * 1000;
+  const przed = c => !!c.publish && Date.parse(c.publish) > Date.now();
+  const kiedy = c => new Date(c.publish).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const zostalo = c => {
+    const s = Math.max(0, Math.floor((Date.parse(c.publish) - Date.now()) / 1000)), d = n => String(n).padStart(2, "0");
+    return `${d(Math.floor(s / 3600))}:${d(Math.floor(s / 60) % 60)}:${d(s % 60)}`;
+  };
+  const KLODKA = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="12" width="20" height="15" fill="currentColor"/><path d="M6.5 12V8a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
+      ${c.poster ? `<div class="mini"><img class="poster" src="${esc(c.poster)}" alt="" loading="lazy">${KLODKA}</div>` : ""}
+      <div class="head">
+        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}
+        <h2>${esc(c.title)}</h2>
+        <p class="prog mgla" aria-hidden="true">Chords moving through all twelve keys</p>
+        <p class="meta mgla" aria-hidden="true">Sheet music for every instrument, a backing track and the iReal Pro chart – all in one place</p>
+      </div>
+      <div class="body">
+        <span class="odlicz">Unlocks in <span class="zegar" data-id="${esc(c.id)}">${zostalo(c)}</span></span>
+        <a class="btn early reed-otworz" href="#" data-gdzie="early" data-tytul="Early access 🎷">Get early access <small>any reed unlocks it now</small></a>
+        <p class="note">Free for everyone from ${esc(kiedy(c))}. Buy me a reed and get the sheet music, backing track and the reel before it's out.</p>
+        <div class="btns" aria-hidden="true"><span class="btn duch">Download <small>PDF</small></span><span class="btn duch">Backing track</span></div>
+      </div>
+    </section>`;
+
   const karta = (c, i) => {
+    if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
     const btns = [];
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
@@ -327,15 +371,15 @@
     const ireal = c.ireal_file ? `<p class="note">Chart won't open? <a href="${esc(c.ireal_file)}">Download the chart file</a> (iOS: Share → iReal Pro).</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
     return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
-      ${c.poster ? (c.reel
-        ? `<a class="rolka" href="${esc(c.reel)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
+      ${c.poster ? (c.reel || (przed(c) && c.film)
+        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
         : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">`) : ""}
       <div class="head">
-        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${c.publish && Date.parse(c.publish) > Date.now() ? `<span class="podglad">preview – goes live ${esc(new Date(c.publish).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}</span>` : ""}
+        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">Early access</span>`) : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
-        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : ""}
+        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">▶ Watch the reel early</a>` : "")}
       </div>
       <div class="body">
         ${nuty(c)}
@@ -355,11 +399,18 @@
   const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })
     .then(r => r.json())
     .then(d => {
-      // „publish” = chwila publikacji rolki; wcześniej ćwiczenia nie widać na stronie
-      const teraz = Date.now();
-      const ex = cwiczenia = (d.exercises || []).filter(c => podglad || !c.publish || Date.parse(c.publish) <= teraz).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze), daty bez znaczenia
-      lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
+      wszystkie = d.exercises || [];
+      rysuj();
       pokazHash();
+      // odliczanie co sekundę; w chwili publikacji karta odblokowuje się sama
+      setInterval(() => {
+        let koniec = false;
+        for (const z of document.querySelectorAll(".zegar")) {
+          const c = cwiczenia.find(c => c.id === z.dataset.id); if (!c) continue;
+          if (przed(c)) z.textContent = zostalo(c); else koniec = true;
+        }
+        if (koniec || wszystkie.some(c => c.publish && !cwiczenia.includes(c) && Date.parse(c.publish) - Date.now() <= WCZESNIEJ)) rysuj();
+      }, 1000);
     })
     .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
 
@@ -422,7 +473,7 @@
   let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" | "pasek" }
   const zliczSkad = (co, opis) => {
     const sciezka = skad && skad.c ? skad.c.id : (skad && skad.gdzie) || "strona";
-    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "pasek" ? "Bottom bar" : skad && skad.gdzie === "naglowek" ? "Header" : "Page");
+    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "pasek" ? "Bottom bar" : skad && skad.gdzie === "naglowek" ? "Header" : skad && skad.gdzie === "early" ? "Early access" : "Page");
     try { window.goatcounter?.count?.({ path: `${sciezka}/reed-${co}`, title: `${nazwa} · ${opis} (${waluta})`, event: true }); } catch (e) {}
   };
   // otwarcie pliku, na który czeka okienko (kliknięcie przepuszczone przez obsługę kliknięć karty)
@@ -503,7 +554,7 @@
     const b = e.target.closest(".reed-otworz"); if (!b) return;
     e.preventDefault();
     czekam = null; skad = { gdzie: b.dataset.gdzie || "strona" };
-    pokaz("Buy me a reed 🎷", "", false);
+    pokaz(b.dataset.tytul || "Buy me a reed 🎷", "", false);
     zliczSkad("pokaz", "reed box shown");
   });
   // powrót po udanej płatności: #thanks-<kafelek>-<waluta> → 30 dni bez pytania + podziękowanie
@@ -512,6 +563,7 @@
     if (!dzieki) return;
     try { localStorage.setItem(ZAPLACIL, JSON.stringify({ t: Date.now(), tile: dzieki[1], cur: dzieki[2] })); } catch (e) {}
     zaplacil = true; document.body.classList.add("zaplacil");
+    if (wszystkie.length) rysuj();  // early access: zablokowane karty otwierają się od razu
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     skad = null;
     const licz = () => { try { window.goatcounter?.count?.({ path: `strona/reed-dzieki-${dzieki[1]}-${dzieki[2]}`, title: `Paid · ${dzieki[1]} (${dzieki[2]})`, event: true }); } catch (e) {} };

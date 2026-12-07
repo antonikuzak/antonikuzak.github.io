@@ -233,35 +233,215 @@
   body.bauhaus .btn.early { width: 100%; justify-content: center; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
   body.bauhaus .btn.early:hover, body.bauhaus .btn.early:focus-visible { background: var(--red); color: var(--cream); }
   body.bauhaus .wczesniej { background: var(--red) !important; }
+  /* wybór języka (7.12.2026) */
+  .jezyk { font: 700 14px/1 Montserrat, sans-serif; padding: 7px 8px; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 0; cursor: pointer; }
 </style>
 </head>
 <body class="bauhaus">
 <div class="wrap">
-  <h1>Free sax practice materials</h1>
-  <p class="lead">Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <h1 data-t="h1">Free sax practice materials</h1>
+  <p class="lead" data-t="lead">Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
   <div class="social hand">
     <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
     <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
-    <a class="wspieraj reed-otworz" data-gdzie="naglowek" href="#">🎷 Buy me a reed</a>
+    <a class="wspieraj reed-otworz" data-gdzie="naglowek" href="#" data-t="reed" data-pre="🎷 ">🎷 Buy me a reed</a>
+    <select id="jezyk" class="jezyk" data-ta="lang" aria-label="Language"></select>
   </div>
   <div class="line"></div>
-  <label for="szukaj" class="hand" style="font-size:20px">Find an exercise</label>
-  <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" placeholder="Number or name, e.g. 1 or Maj6">
-  <main id="lista"><p class="empty">Loading exercises…</p></main>
-  <footer>
+  <label for="szukaj" class="hand" style="font-size:20px" data-t="find">Find an exercise</label>
+  <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
+  <main id="lista"><p class="empty" data-t="loading">Loading exercises…</p></main>
+  <footer data-th="foot">
     Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
   </footer>
 </div>
-<aside class="wsparcie" id="wsparcie" aria-label="Support my work">
-  <button class="zamknij" type="button" aria-label="Close">×</button>
+<aside class="wsparcie" id="wsparcie" data-ta="support" aria-label="Support my work">
+  <button class="zamknij" type="button" data-ta="close" aria-label="Close">×</button>
   <p class="hand tytul" aria-live="polite"></p>
-  <p class="malo">It's free – you choose. What is this one worth to you?</p>
-  <div class="ile" role="group" aria-label="How many reeds"></div>
+  <p class="malo" data-t="malo">It's free – you choose. What is this one worth to you?</p>
+  <div class="ile" role="group" data-ta="howmany" aria-label="How many reeds"></div>
   <p class="jak"></p>
 </aside>
-<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#F2B705" stroke-width="1.6"/></svg><span class="t"><b>Buy me a reed</b><small>Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
+<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#F2B705" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
 <script>
 {
+  // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
+  // + FR (8. kraj) = 7 języków. Wybór: zapisany w przeglądarce → pierwszy pasujący język przeglądarki → angielski.
+  const T = {
+    en: { nazwa: "English", title: "Antoni Kuzak – free sax practice materials", h1: "Free sax practice materials",
+      lead: "Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.",
+      reed: "Buy me a reed", find: "Find an exercise", ph: "Number or name, e.g. 1 or Maj6", loading: "Loading exercises…",
+      foot: "Backing tracks created with {a}. Sheet music © Antoni Kuzak.", support: "Support my work", close: "Close",
+      malo: "It's free – you choose. What is this one worth to you?", howmany: "How many reeds",
+      barSmall: "Everything here is free – a reed keeps it coming.", lang: "Language",
+      instr: ["Alto sax (E♭)", "Tenor sax (B♭)", "Trumpet (B♭)", "Soprano sax (B♭)", "Baritone sax (E♭)", "Clarinet (B♭)", "C instruments – piano, guitar, flute, violin…", "Bass – double bass, bass guitar (bass clef)"],
+      tpt: "B♭ trumpet", bassclef: "C bass clef", myInstr: "My instrument", soon: "New exercises coming soon.",
+      download: "Download", notYet: "Not yet", forX: "for {x}", avail: "Available now:", sheet: "Sheet music",
+      sheetFor: "Sheet music for my instrument", ex: "Exercise {n}", fog1: "Chords moving through all twelve keys",
+      fog2: "Sheet music for every instrument, a backing track and the iReal Pro chart – all in one place",
+      unlocks: "Unlocks in", earlyTitle: "Early access 🎷", getEarly: "Get early access", anyReed: "any reed unlocks it now",
+      freeFrom: "Free for everyone from {t}. Buy me a reed and get the sheet music, backing track and the reel before it's out.",
+      backing: "Backing track", chart: "iReal Pro chart", opensApp: "opens in the app", wont: "Chart won't open?",
+      dlChart: "Download the chart file", ios: "(iOS: Share → iReal Pro).", watchAria: "Watch the reel on Instagram",
+      reelPrev: "reel preview", early: "Early access", watch: "▶ Watch the reel", watchEarly: "▶ Watch the reel early",
+      loadErr: "Could not load the exercises – please refresh the page.",
+      notFound: "No exercise found – try the number from the reel (e.g. 1) or its name.",
+      wayPdf: "Sheet music on its way 🎷", wayAudio: "Backing track on its way 🎧", wayChart: "Chart file on its way 🎶",
+      opening: "Opening the chart in iReal Pro… 🎶", tiles: ["Applause", "Reed", "Mouthpiece", "Saxophone"], free: "Free",
+      from: "from {p}", thanks: "Thank you! 🎷",
+      thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away." },
+    pl: { nazwa: "Polski", title: "Antoni Kuzak – darmowe materiały do ćwiczenia na saksofonie", h1: "Darmowe materiały do ćwiczenia na saksofonie",
+      lead: "Nuty na saksofon, trąbkę, klarnet, bas i instrumenty w stroju C oraz podkłady do moich ćwiczeń z improwizacji jazzowej. Każde ćwiczenie przechodzi przez wszystkie 12 tonacji – pobierz, włącz podkład i ćwicz razem ze mną.",
+      reed: "Kup mi stroik", find: "Znajdź ćwiczenie", ph: "Numer albo nazwa, np. 1 albo Maj6", loading: "Wczytuję ćwiczenia…",
+      foot: "Podkłady przygotowane w {a}. Nuty © Antoni Kuzak.", support: "Wesprzyj moją pracę", close: "Zamknij",
+      malo: "To jest darmowe – Ty decydujesz. Ile to ćwiczenie jest dla Ciebie warte?", howmany: "Ile stroików",
+      barSmall: "Wszystko tutaj jest darmowe – stroik pomaga tworzyć kolejne.", lang: "Język",
+      instr: ["Saksofon altowy (E♭)", "Saksofon tenorowy (B♭)", "Trąbka (B♭)", "Saksofon sopranowy (B♭)", "Saksofon barytonowy (E♭)", "Klarnet (B♭)", "Instrumenty w C – fortepian, gitara, flet, skrzypce…", "Bas – kontrabas, gitara basowa (klucz basowy)"],
+      tpt: "B♭ trąbka", bassclef: "C klucz basowy", myInstr: "Mój instrument", soon: "Nowe ćwiczenia już wkrótce.",
+      download: "Pobierz", notYet: "Jeszcze nie ma", forX: "{x}", avail: "Dostępne teraz:", sheet: "Nuty",
+      sheetFor: "Nuty na mój instrument", ex: "Ćwiczenie {n}", fog1: "Akordy przez wszystkie dwanaście tonacji",
+      fog2: "Nuty na każdy instrument, podkład i akordy iReal Pro – wszystko w jednym miejscu",
+      unlocks: "Odblokuje się za", earlyTitle: "Wcześniejszy dostęp 🎷", getEarly: "Odblokuj wcześniej", anyReed: "dowolny stroik otwiera od razu",
+      freeFrom: "Za darmo dla wszystkich od {t}. Kup mi stroik, a nuty, podkład i rolkę dostaniesz przed premierą.",
+      backing: "Podkład", chart: "Akordy iReal Pro", opensApp: "otwiera się w aplikacji", wont: "Akordy się nie otwierają?",
+      dlChart: "Pobierz plik z akordami", ios: "(iOS: Udostępnij → iReal Pro).", watchAria: "Zobacz rolkę na Instagramie",
+      reelPrev: "podgląd rolki", early: "Wcześniejszy dostęp", watch: "▶ Zobacz rolkę", watchEarly: "▶ Zobacz rolkę przed premierą",
+      loadErr: "Nie udało się wczytać ćwiczeń – odśwież stronę.",
+      notFound: "Nie znaleziono ćwiczenia – wpisz numer z rolki (np. 1) albo nazwę.",
+      wayPdf: "Nuty już do Ciebie lecą 🎷", wayAudio: "Podkład już do Ciebie leci 🎧", wayChart: "Plik z akordami już do Ciebie leci 🎶",
+      opening: "Otwieram akordy w iReal Pro… 🎶", tiles: ["Brawa", "Stroik", "Ustnik", "Saksofon"], free: "Za darmo",
+      from: "od {p}", thanks: "Dziękuję! 🎷",
+      thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu." },
+    pt: { nazwa: "Português", title: "Antoni Kuzak – materiais gratuitos para estudar sax", h1: "Materiais gratuitos para estudar sax",
+      lead: "Partituras para sax, trompete, clarinete, baixo e instrumentos em Dó, além de playbacks para os meus exercícios de improvisação no jazz. Cada exercício passa pelos 12 tons – baixe, aperte o play e toque junto.",
+      reed: "Me dê uma palheta", find: "Encontre um exercício", ph: "Número ou nome, ex.: 1 ou Maj6", loading: "Carregando exercícios…",
+      foot: "Playbacks criados com {a}. Partituras © Antoni Kuzak.", support: "Apoie o meu trabalho", close: "Fechar",
+      malo: "É grátis – você decide. Quanto este exercício vale para você?", howmany: "Quantas palhetas",
+      barSmall: "Tudo aqui é grátis – uma palheta ajuda a continuar.", lang: "Idioma",
+      instr: ["Sax alto (E♭)", "Sax tenor (B♭)", "Trompete (B♭)", "Sax soprano (B♭)", "Sax barítono (E♭)", "Clarinete (B♭)", "Instrumentos em C (Dó) – piano, violão, flauta, violino…", "Baixo – contrabaixo, baixo elétrico (clave de fá)"],
+      tpt: "trompete B♭", bassclef: "C clave de fá", myInstr: "Meu instrumento", soon: "Novos exercícios em breve.",
+      download: "Baixar", notYet: "Ainda não", forX: "para {x}", avail: "Disponível agora:", sheet: "Partitura",
+      sheetFor: "Partitura para o meu instrumento", ex: "Exercício {n}", fog1: "Acordes passando pelos doze tons",
+      fog2: "Partituras para todos os instrumentos, playback e cifra do iReal Pro – tudo em um só lugar",
+      unlocks: "Libera em", earlyTitle: "Acesso antecipado 🎷", getEarly: "Quero acesso antecipado", anyReed: "qualquer palheta libera agora",
+      freeFrom: "Grátis para todos a partir de {t}. Me dê uma palheta e receba a partitura, o playback e o reel antes do lançamento.",
+      backing: "Playback", chart: "Cifra no iReal Pro", opensApp: "abre no app", wont: "A cifra não abre?",
+      dlChart: "Baixe o arquivo da cifra", ios: "(iOS: Compartilhar → iReal Pro).", watchAria: "Assista ao reel no Instagram",
+      reelPrev: "prévia do reel", early: "Acesso antecipado", watch: "▶ Assistir ao reel", watchEarly: "▶ Assistir ao reel antes",
+      loadErr: "Não foi possível carregar os exercícios – atualize a página.",
+      notFound: "Nenhum exercício encontrado – tente o número do reel (ex.: 1) ou o nome.",
+      wayPdf: "A partitura está a caminho 🎷", wayAudio: "O playback está a caminho 🎧", wayChart: "O arquivo da cifra está a caminho 🎶",
+      opening: "Abrindo a cifra no iReal Pro… 🎶", tiles: ["Aplauso", "Palheta", "Boquilha", "Saxofone"], free: "Grátis",
+      from: "a partir de {p}", thanks: "Obrigado! 🎷",
+      thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora." },
+    es: { nazwa: "Español", title: "Antoni Kuzak – material gratuito para estudiar saxo", h1: "Material gratuito para estudiar saxo",
+      lead: "Partituras para saxo, trompeta, clarinete, bajo e instrumentos en Do, además de pistas de acompañamiento para mis ejercicios de improvisación de jazz. Cada ejercicio pasa por las 12 tonalidades: descarga, dale al play y toca conmigo.",
+      reed: "Regálame una caña", find: "Busca un ejercicio", ph: "Número o nombre, p. ej. 1 o Maj6", loading: "Cargando ejercicios…",
+      foot: "Pistas creadas con {a}. Partituras © Antoni Kuzak.", support: "Apoya mi trabajo", close: "Cerrar",
+      malo: "Es gratis: tú decides. ¿Cuánto vale este ejercicio para ti?", howmany: "Cuántas cañas",
+      barSmall: "Todo aquí es gratis: una caña ayuda a que siga llegando.", lang: "Idioma",
+      instr: ["Saxo alto (E♭)", "Saxo tenor (B♭)", "Trompeta (B♭)", "Saxo soprano (B♭)", "Saxo barítono (E♭)", "Clarinete (B♭)", "Instrumentos en C (Do) – piano, guitarra, flauta, violín…", "Bajo – contrabajo, bajo eléctrico (clave de fa)"],
+      tpt: "trompeta B♭", bassclef: "C clave de fa", myInstr: "Mi instrumento", soon: "Pronto habrá nuevos ejercicios.",
+      download: "Descargar", notYet: "Aún no", forX: "para {x}", avail: "Disponible ahora:", sheet: "Partitura",
+      sheetFor: "Partitura para mi instrumento", ex: "Ejercicio {n}", fog1: "Acordes por las doce tonalidades",
+      fog2: "Partituras para cada instrumento, pista de acompañamiento y cifrado de iReal Pro: todo en un solo lugar",
+      unlocks: "Se desbloquea en", earlyTitle: "Acceso anticipado 🎷", getEarly: "Quiero acceso anticipado", anyReed: "cualquier caña lo desbloquea ya",
+      freeFrom: "Gratis para todos desde {t}. Regálame una caña y recibe la partitura, la pista y el reel antes del estreno.",
+      backing: "Pista de acompañamiento", chart: "Cifrado en iReal Pro", opensApp: "se abre en la app", wont: "¿No se abre el cifrado?",
+      dlChart: "Descarga el archivo del cifrado", ios: "(iOS: Compartir → iReal Pro).", watchAria: "Ver el reel en Instagram",
+      reelPrev: "vista previa del reel", early: "Acceso anticipado", watch: "▶ Ver el reel", watchEarly: "▶ Ver el reel antes",
+      loadErr: "No se pudieron cargar los ejercicios: actualiza la página.",
+      notFound: "No se encontró ningún ejercicio: prueba con el número del reel (p. ej. 1) o su nombre.",
+      wayPdf: "La partitura va en camino 🎷", wayAudio: "La pista va en camino 🎧", wayChart: "El archivo del cifrado va en camino 🎶",
+      opening: "Abriendo el cifrado en iReal Pro… 🎶", tiles: ["Aplauso", "Caña", "Boquilla", "Saxofón"], free: "Gratis",
+      from: "desde {p}", thanks: "¡Gracias! 🎷",
+      thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante." },
+    it: { nazwa: "Italiano", title: "Antoni Kuzak – materiali gratuiti per studiare il sax", h1: "Materiali gratuiti per studiare il sax",
+      lead: "Spartiti per sax, tromba, clarinetto, basso e strumenti in Do, più le basi per i miei esercizi di improvvisazione jazz. Ogni esercizio passa per tutte le 12 tonalità: scarica, premi play e suona insieme a me.",
+      reed: "Offrimi un'ancia", find: "Trova un esercizio", ph: "Numero o nome, es. 1 o Maj6", loading: "Carico gli esercizi…",
+      foot: "Basi create con {a}. Spartiti © Antoni Kuzak.", support: "Sostieni il mio lavoro", close: "Chiudi",
+      malo: "È gratis: decidi tu. Quanto vale per te questo esercizio?", howmany: "Quante ance",
+      barSmall: "Qui è tutto gratis: un'ancia mi aiuta a continuare.", lang: "Lingua",
+      instr: ["Sax contralto (E♭)", "Sax tenore (B♭)", "Tromba (B♭)", "Sax soprano (B♭)", "Sax baritono (E♭)", "Clarinetto (B♭)", "Strumenti in C (Do) – pianoforte, chitarra, flauto, violino…", "Basso – contrabbasso, basso elettrico (chiave di basso)"],
+      tpt: "tromba B♭", bassclef: "C chiave di basso", myInstr: "Il mio strumento", soon: "Nuovi esercizi in arrivo.",
+      download: "Scarica", notYet: "Non ancora", forX: "per {x}", avail: "Disponibile ora:", sheet: "Spartito",
+      sheetFor: "Spartito per il mio strumento", ex: "Esercizio {n}", fog1: "Accordi in tutte e dodici le tonalità",
+      fog2: "Spartiti per ogni strumento, base e griglia iReal Pro: tutto in un unico posto",
+      unlocks: "Si sblocca tra", earlyTitle: "Accesso anticipato 🎷", getEarly: "Voglio l'accesso anticipato", anyReed: "qualsiasi ancia lo sblocca subito",
+      freeFrom: "Gratis per tutti da {t}. Offrimi un'ancia e ricevi lo spartito, la base e il reel prima dell'uscita.",
+      backing: "Base", chart: "Griglia iReal Pro", opensApp: "si apre nell'app", wont: "La griglia non si apre?",
+      dlChart: "Scarica il file della griglia", ios: "(iOS: Condividi → iReal Pro).", watchAria: "Guarda il reel su Instagram",
+      reelPrev: "anteprima del reel", early: "Accesso anticipato", watch: "▶ Guarda il reel", watchEarly: "▶ Guarda il reel in anteprima",
+      loadErr: "Impossibile caricare gli esercizi: aggiorna la pagina.",
+      notFound: "Nessun esercizio trovato: prova con il numero del reel (es. 1) o con il nome.",
+      wayPdf: "Lo spartito è in arrivo 🎷", wayAudio: "La base è in arrivo 🎧", wayChart: "Il file della griglia è in arrivo 🎶",
+      opening: "Apro la griglia in iReal Pro… 🎶", tiles: ["Applauso", "Ancia", "Bocchino", "Sassofono"], free: "Gratis",
+      from: "da {p}", thanks: "Grazie! 🎷",
+      thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito." },
+    ja: { nazwa: "日本語", title: "Antoni Kuzak – サックス練習用の無料教材", h1: "サックス練習用の無料教材",
+      lead: "サックス、トランペット、クラリネット、ベース、C管楽器のための楽譜と、ジャズ・アドリブ練習用のバッキングトラックです。すべてのエクササイズを12キーで練習できます。ダウンロードして、再生しながら一緒に吹いてみてください。",
+      reed: "リードを1枚おごる", find: "エクササイズを探す", ph: "番号または名前（例：1、Maj6）", loading: "エクササイズを読み込み中…",
+      foot: "バッキングトラックは{a}で作成。楽譜 © Antoni Kuzak", support: "活動を応援する", close: "閉じる",
+      malo: "無料です。金額はあなたが決めてください。このエクササイズにはどのくらいの価値がありますか？", howmany: "リードの枚数",
+      barSmall: "ここにあるものはすべて無料です。リード1枚が次の教材につながります。", lang: "言語",
+      instr: ["アルトサックス (E♭)", "テナーサックス (B♭)", "トランペット (B♭)", "ソプラノサックス (B♭)", "バリトンサックス (E♭)", "クラリネット (B♭)", "C管楽器 – ピアノ、ギター、フルート、バイオリンなど", "ベース – コントラバス、エレキベース (ヘ音記号)"],
+      tpt: "B♭ トランペット", bassclef: "C ヘ音記号", myInstr: "自分の楽器", soon: "新しいエクササイズを準備中です。",
+      download: "ダウンロード", notYet: "準備中", forX: "{x}用", avail: "現在ダウンロードできるもの：", sheet: "楽譜",
+      sheetFor: "自分の楽器の楽譜", ex: "エクササイズ {n}", fog1: "12キーすべてを巡るコード進行",
+      fog2: "全楽器の楽譜、バッキングトラック、iReal Proのコード譜をまとめて",
+      unlocks: "公開まで", earlyTitle: "先行アクセス 🎷", getEarly: "先行アクセスする", anyReed: "リード1枚で今すぐ解除",
+      freeFrom: "{t}から誰でも無料。リードを1枚おごると、楽譜・バッキングトラック・リールを公開前に入手できます。",
+      backing: "バッキングトラック", chart: "iReal Pro コード譜", opensApp: "アプリで開きます", wont: "コード譜が開かない場合：",
+      dlChart: "コード譜ファイルをダウンロード", ios: "（iOS：共有 → iReal Pro）", watchAria: "Instagramでリールを見る",
+      reelPrev: "リールのプレビュー", early: "先行アクセス", watch: "▶ リールを見る", watchEarly: "▶ リールを先に見る",
+      loadErr: "エクササイズを読み込めませんでした。ページを更新してください。",
+      notFound: "エクササイズが見つかりません。リールの番号（例：1）または名前で試してください。",
+      wayPdf: "楽譜をお届けします 🎷", wayAudio: "バッキングトラックをお届けします 🎧", wayChart: "コード譜ファイルをお届けします 🎶",
+      opening: "iReal Proでコード譜を開いています… 🎶", tiles: ["拍手", "リード", "マウスピース", "サックス"], free: "無料",
+      from: "{p}から", thanks: "ありがとうございます！🎷",
+      thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。" },
+    fr: { nazwa: "Français", title: "Antoni Kuzak – supports gratuits pour travailler le sax", h1: "Supports gratuits pour travailler le sax",
+      lead: "Partitions pour saxophone, trompette, clarinette, basse et instruments en ut, avec des playbacks pour mes exercices d'improvisation jazz. Chaque exercice passe par les 12 tonalités : télécharge, lance la lecture et joue avec moi.",
+      reed: "Offre-moi une anche", find: "Trouver un exercice", ph: "Numéro ou nom, p. ex. 1 ou Maj6", loading: "Chargement des exercices…",
+      foot: "Playbacks créés avec {a}. Partitions © Antoni Kuzak.", support: "Soutenir mon travail", close: "Fermer",
+      malo: "C'est gratuit : c'est toi qui choisis. Que vaut cet exercice pour toi ?", howmany: "Combien d'anches",
+      barSmall: "Tout ici est gratuit : une anche m'aide à continuer.", lang: "Langue",
+      instr: ["Sax alto (E♭)", "Sax ténor (B♭)", "Trompette (B♭)", "Sax soprano (B♭)", "Sax baryton (E♭)", "Clarinette (B♭)", "Instruments en C (ut) – piano, guitare, flûte, violon…", "Basse – contrebasse, basse électrique (clé de fa)"],
+      tpt: "trompette B♭", bassclef: "C clé de fa", myInstr: "Mon instrument", soon: "De nouveaux exercices arrivent bientôt.",
+      download: "Télécharger", notYet: "Pas encore", forX: "pour {x}", avail: "Disponible maintenant :", sheet: "Partition",
+      sheetFor: "Partition pour mon instrument", ex: "Exercice {n}", fog1: "Des accords dans les douze tonalités",
+      fog2: "Partitions pour chaque instrument, playback et grille iReal Pro : tout au même endroit",
+      unlocks: "Débloqué dans", earlyTitle: "Accès anticipé 🎷", getEarly: "Obtenir l'accès anticipé", anyReed: "n'importe quelle anche le débloque tout de suite",
+      freeFrom: "Gratuit pour tous à partir de {t}. Offre-moi une anche et reçois la partition, le playback et le reel avant sa sortie.",
+      backing: "Playback", chart: "Grille iReal Pro", opensApp: "s'ouvre dans l'appli", wont: "La grille ne s'ouvre pas ?",
+      dlChart: "Télécharge le fichier de la grille", ios: "(iOS : Partager → iReal Pro).", watchAria: "Voir le reel sur Instagram",
+      reelPrev: "aperçu du reel", early: "Accès anticipé", watch: "▶ Voir le reel", watchEarly: "▶ Voir le reel en avance",
+      loadErr: "Impossible de charger les exercices : actualise la page.",
+      notFound: "Aucun exercice trouvé : essaie le numéro du reel (p. ex. 1) ou son nom.",
+      wayPdf: "La partition arrive 🎷", wayAudio: "Le playback arrive 🎧", wayChart: "Le fichier de la grille arrive 🎶",
+      opening: "Ouverture de la grille dans iReal Pro… 🎶", tiles: ["Bravo", "Anche", "Bec", "Saxophone"], free: "Gratuit",
+      from: "dès {p}", thanks: "Merci ! 🎷",
+      thanksText: "Ton anche est en route : merci ! Pendant les 30 prochains jours, chaque téléchargement s'ouvre tout de suite." },
+  };
+  const KOLEJNOSC = ["en", "pl", "pt", "es", "it", "fr", "ja"], LOCALE = { pt: "pt-BR" };
+  let jezyk = "en";
+  try { const z = localStorage.getItem("jezyk"); if (T[z]) jezyk = z; else throw 0; } catch (e) {
+    for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])) {
+      const j = String(l).split(/[-_]/)[0].toLowerCase(); if (T[j]) { jezyk = j; break; }
+    }
+  }
+  let t = T[jezyk];
+  const f = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+  const tlumacz = () => {
+    document.documentElement.lang = LOCALE[jezyk] || jezyk; document.title = t.title;
+    for (const el of document.querySelectorAll("[data-t]")) el.textContent = (el.dataset.pre || "") + t[el.dataset.t];
+    for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = t[el.dataset.tp];
+    for (const el of document.querySelectorAll("[data-ta]")) el.setAttribute("aria-label", t[el.dataset.ta]);
+    for (const el of document.querySelectorAll("[data-th]")) el.innerHTML = f(t[el.dataset.th], { a: '<a href="https://www.irealpro.com/">iReal Pro</a>' });
+  };
+  const wybor = document.getElementById("jezyk");
+  wybor.innerHTML = KOLEJNOSC.map(k => `<option value="${k}"${k === jezyk ? " selected" : ""}>${T[k].nazwa}</option>`).join("");
+  tlumacz();
   // „Buy me a reed” (od 6.12.2026): jedna waluta wg języka przeglądarki – 5 krajów z góry listy obserwujących
   // (kraje.json 6.12: PL, BR, US, JP, IT → Europa). Linki Stripe (konto acct_1UicCkIvZaW4n0DM, metadane
   // source: strona_reed, tile, currency) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
@@ -305,34 +485,35 @@
     ["c", "C instruments – piano, guitar, flute, violin…", ["C"]],
     ["bass", "Bass – double bass, bass guitar (bass clef)", ["Bass"]],
   ];
-  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet", Bass: "C bass clef" };
+  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet", Bass: "C bass clef" };  // do licznika (po angielsku)
+  const stroj = k => ({ Tpt: t.tpt, Bass: t.bassclef })[k] || STROJ[k];
   // wybrany instrument – jeden dla całej strony (każda karta ma swoją listę, zmiana w jednej zmienia wszystkie)
   let instrument = INSTRUMENTY[0][0];
   try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) instrument = z; } catch (e) {}
-  const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="My instrument">`
-    + INSTRUMENTY.map(([k, n]) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(n)}</option>`).join("") + "</select>";
+  const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="${esc(t.myInstr)}">`
+    + INSTRUMENTY.map(([k], n) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(t.instr[n])}</option>`).join("") + "</select>";
   const podglad = new URLSearchParams(location.search).has("preview");
   let cwiczenia = [], wszystkie = [];
   // „publish” = chwila publikacji rolki; wcześniej niż 24 h przed nią ćwiczenia nie widać wcale
   const rysuj = () => {
     const teraz = Date.now();
     const ex = cwiczenia = wszystkie.filter(c => podglad || !c.publish || Date.parse(c.publish) - teraz <= WCZESNIEJ).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze)
-    lista.innerHTML = ex.length ? ex.map(karta).join("") : '<p class="empty">New exercises coming soon.</p>';
+    lista.innerHTML = ex.length ? ex.map(karta).join("") : `<p class="empty">${esc(t.soon)}</p>`;
   };
 
   // przycisk pobierania nut dla wybranego instrumentu
   const przycisk = c => {
-    const [, nazwa, klucze] = INSTRUMENTY.find(i => i[0] === instrument) || INSTRUMENTY[0];
+    const ktory = Math.max(0, INSTRUMENTY.findIndex(i => i[0] === instrument)), klucze = INSTRUMENTY[ktory][2], nazwa = t.instr[ktory];
     const k = klucze.find(k => c.pdf[k]);
-    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>Download <small>PDF · ${STROJ[k]}</small></a>`;
-    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${STROJ[k] || esc(k)}</a>`).join(", ");
-    return `<span class="btn off">Not yet <small>for ${esc(nazwa.replace(/ \(.*/, ""))}</small></span>`
-      + `<p class="note" style="flex-basis:100%;margin:0">Available now: ${inne}</p>`;
+    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>${esc(t.download)} <small>PDF · ${esc(stroj(k))}</small></a>`;
+    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${esc(stroj(k) || k)}</a>`).join(", ");
+    return `<span class="btn off">${esc(t.notYet)} <small>${esc(f(t.forX, { x: nazwa.replace(/ \(.*/, "") }))}</small></span>`
+      + `<p class="note" style="flex-basis:100%;margin:0">${esc(t.avail)} ${inne}</p>`;
   };
   const nuty = c => {
     if (!c.pdf) return "";
-    if (typeof c.pdf === "string") return `<div class="nuty"><a class="btn" href="${esc(c.pdf)}" download>Sheet music <small>PDF</small></a></div>`;
-    return `<div class="nuty"><label class="hand" for="instr-${esc(c.id)}">Sheet music for my instrument</label>`
+    if (typeof c.pdf === "string") return `<div class="nuty"><a class="btn" href="${esc(c.pdf)}" download>${esc(t.sheet)} <small>PDF</small></a></div>`;
+    return `<div class="nuty"><label class="hand" for="instr-${esc(c.id)}">${esc(t.sheetFor)}</label>`
       + `<div class="pdfrow">${lista_instr(c.id)}<span class="pobierz" style="display:contents">${przycisk(c)}</span></div></div>`;
   };
 
@@ -340,25 +521,25 @@
   // kto kupił stroik („zaplacil”, 30 dni) – widzi pełną kartę z plakietką „Early access” i rolką z pliku „film”.
   const WCZESNIEJ = 24 * 3600 * 1000;
   const przed = c => !!c.publish && Date.parse(c.publish) > Date.now();
-  const kiedy = c => new Date(c.publish).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const kiedy = c => new Date(c.publish).toLocaleString(LOCALE[jezyk] || jezyk, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const zostalo = c => {
     const s = Math.max(0, Math.floor((Date.parse(c.publish) - Date.now()) / 1000)), d = n => String(n).padStart(2, "0");
     return `${d(Math.floor(s / 3600))}:${d(Math.floor(s / 60) % 60)}:${d(s % 60)}`;
   };
   const KLODKA = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="12" width="20" height="15" fill="currentColor"/><path d="M6.5 12V8a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
+  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? `<div class="mini"><img class="poster" src="${esc(c.poster)}" alt="" loading="lazy">${KLODKA}</div>` : ""}
       <div class="head">
-        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}
+        ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}
         <h2>${esc(c.title)}</h2>
-        <p class="prog mgla" aria-hidden="true">Chords moving through all twelve keys</p>
-        <p class="meta mgla" aria-hidden="true">Sheet music for every instrument, a backing track and the iReal Pro chart – all in one place</p>
+        <p class="prog mgla" aria-hidden="true">${esc(t.fog1)}</p>
+        <p class="meta mgla" aria-hidden="true">${esc(t.fog2)}</p>
       </div>
       <div class="body">
-        <span class="odlicz">Unlocks in <span class="zegar" data-id="${esc(c.id)}">${zostalo(c)}</span></span>
-        <a class="btn early reed-otworz" href="#" data-gdzie="early" data-tytul="Early access 🎷">Get early access <small>any reed unlocks it now</small></a>
-        <p class="note">Free for everyone from ${esc(kiedy(c))}. Buy me a reed and get the sheet music, backing track and the reel before it's out.</p>
-        <div class="btns" aria-hidden="true"><span class="btn duch">Download <small>PDF</small></span><span class="btn duch">Backing track</span></div>
+        <span class="odlicz">${esc(t.unlocks)} <span class="zegar" data-id="${esc(c.id)}">${zostalo(c)}</span></span>
+        <a class="btn early reed-otworz" href="#" data-gdzie="early">${esc(t.getEarly)} <small>${esc(t.anyReed)}</small></a>
+        <p class="note">${esc(f(t.freeFrom, { t: kiedy(c) }))}</p>
+        <div class="btns" aria-hidden="true"><span class="btn duch">${esc(t.download)} <small>PDF</small></span><span class="btn duch">${esc(t.backing)}</span></div>
       </div>
     </section>`;
 
@@ -366,20 +547,20 @@
     if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
     const btns = [];
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
-    if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>Backing track <small>${esc(fmt)}</small></a>`);
-    if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">iReal Pro chart <small>opens in the app</small></a>`);
-    const ireal = c.ireal_file ? `<p class="note">Chart won't open? <a href="${esc(c.ireal_file)}">Download the chart file</a> (iOS: Share → iReal Pro).</p>` : "";
-    const szukane = [c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
+    if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>${esc(t.backing)} <small>${esc(fmt)}</small></a>`);
+    if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">${esc(t.chart)} <small>${esc(t.opensApp)}</small></a>`);
+    const ireal = c.ireal_file ? `<p class="note">${esc(t.wont)} <a href="${esc(c.ireal_file)}">${esc(t.dlChart)}</a> ${esc(t.ios)}</p>` : "";
+    const szukane = [c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
     return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? (c.reel || (przed(c) && c.film)
-        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
-        : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">`) : ""}
+        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
+        : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}
       <div class="head">
-        ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">Early access</span>`) : ""}
+        ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">${esc(t.early)}</span>`) : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
-        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">▶ Watch the reel early</a>` : "")}
+        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">${esc(t.watch)}</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">${esc(t.watchEarly)}</a>` : "")}
       </div>
       <div class="body">
         ${nuty(c)}
@@ -412,7 +593,7 @@
         if (koniec || wszystkie.some(c => c.publish && !cwiczenia.includes(c) && Date.parse(c.publish) - Date.now() <= WCZESNIEJ)) rysuj();
       }, 1000);
     })
-    .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
+    .catch(() => { lista.innerHTML = `<p class="empty">${esc(t.loadErr)}</p>`; });
 
   addEventListener("hashchange", pokazHash);
   lista.addEventListener("change", e => {
@@ -440,7 +621,7 @@
     let brak = document.getElementById("brak");
     if (!widac && karty.length) {
       if (!brak) { brak = document.createElement("p"); brak.id = "brak"; brak.className = "empty"; lista.after(brak); }
-      brak.textContent = "No exercise found – try the number from the reel (e.g. 1) or its name.";
+      brak.textContent = t.notFound;
     } else if (brak) brak.remove();
   };
   pole.addEventListener("input", filtruj);
@@ -465,7 +646,6 @@
   // <id>/reed-bez-pytania (pobranie osoby, która zapłaciła). Tytuł zdarzenia zawiera walutę.
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul"), malo = okno.querySelector(".malo");
-  const MALO = malo.textContent;
   const ZAPLACIL = "reed-zaplacil", DNI30 = 30 * 24 * 3600 * 1000;
   const OPCJE = ["applause", "reed", "mouthpiece", "saxophone"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone"];
   let zaplacil = false;
@@ -482,7 +662,7 @@
     if (!a.isConnected) { location.href = a.href; return; }
     przepusc = a; a.click();
   };
-  const ukryj = () => { okno.classList.remove("widac", "dzieki"); document.body.classList.remove("okno"); malo.textContent = MALO; };
+  const ukryj = () => { okno.classList.remove("widac", "dzieki"); document.body.classList.remove("okno"); malo.textContent = t.malo; };
   const pokaz = (napis, akcent, zero) => {
     okno.style.setProperty("--accent", akcent || "");
     tytul.textContent = napis;
@@ -502,12 +682,12 @@
     const h = a.getAttribute("href");
     const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
     let napis = "";
-    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); napis = "Sheet music on its way 🎷"; }
-    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); napis = "Backing track on its way 🎧"; }
-    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); napis = "Chart file on its way 🎶"; }
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); napis = t.wayPdf; }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); napis = t.wayAudio; }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); napis = t.wayChart; }
     else if (h === c.ireal) {
       zlicz(c, "ireal", "iReal Pro (app)");
-      if (!zaplacil) { czekam = null; skad = { c }; pokaz("Opening the chart in iReal Pro… 🎶", getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true); zliczSkad("pokaz", "reed box shown"); }
+      if (!zaplacil) { czekam = null; skad = { c }; pokaz(t.opening, getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true); zliczSkad("pokaz", "reed box shown"); }
       return;  // aplikacja otwiera się od razu
     }
     else if (h === c.reel) { zlicz(c, "rolka", "reel on Instagram"); return; }
@@ -529,9 +709,19 @@
     `<svg viewBox="0 0 16 28" aria-hidden="true"><path d="M3 27V13L9 1c3 3 4 7 4 12v14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 17h10M3 22h10" stroke="currentColor" stroke-width="2"/></svg>`,
     `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h5l3 3v13c0 7 10 7 10 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12h10l-2.5 4h-5z" fill="currentColor"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>`,
   ];
-  ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${o}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : "Free"}</b></button>`).join("");
+  const kafelki = () => {
+    ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("");
+    document.querySelector(".pasek .od").textContent = f(t.from, { p: w.cena(w.linki[0][0]) });
+  };
+  kafelki();
   jak.textContent = w.jak;
-  document.querySelector(".pasek .od").textContent = `from ${w.cena(w.linki[0][0])}`;
+  wybor.addEventListener("change", () => {
+    if (!T[wybor.value]) return;
+    jezyk = wybor.value; t = T[jezyk];
+    try { localStorage.setItem("jezyk", jezyk); } catch (e) {}
+    try { window.goatcounter?.count?.({ path: `strona/jezyk-${jezyk}`, title: `Language · ${jezyk}`, event: true }); } catch (e) {}
+    tlumacz(); kafelki(); if (wszystkie.length) { rysuj(); filtruj(); }
+  });
   if (zaplacil) document.body.classList.add("zaplacil");
   ile.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -554,7 +744,7 @@
     const b = e.target.closest(".reed-otworz"); if (!b) return;
     e.preventDefault();
     czekam = null; skad = { gdzie: b.dataset.gdzie || "strona" };
-    pokaz(b.dataset.tytul || "Buy me a reed 🎷", "", false);
+    pokaz(b.dataset.gdzie === "early" ? t.earlyTitle : `${t.reed} 🎷`, "", false);
     zliczSkad("pokaz", "reed box shown");
   });
   // powrót po udanej płatności: #thanks-<kafelek>-<waluta> → 30 dni bez pytania + podziękowanie
@@ -568,9 +758,9 @@
     skad = null;
     const licz = () => { try { window.goatcounter?.count?.({ path: `strona/reed-dzieki-${dzieki[1]}-${dzieki[2]}`, title: `Paid · ${dzieki[1]} (${dzieki[2]})`, event: true }); } catch (e) {} };
     if (window.goatcounter?.count) licz(); else addEventListener("load", () => setTimeout(licz, 300));
-    pokaz("Thank you! 🎷", "", false);
+    pokaz(t.thanks, "", false);
     okno.classList.add("dzieki");
-    malo.textContent = "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.";
+    malo.textContent = t.thanksText;
   };
   poPlatnosci(); addEventListener("hashchange", poPlatnosci);
   // odsłuch podkładu na stronie – raz na ćwiczenie

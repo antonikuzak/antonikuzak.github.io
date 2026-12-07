@@ -233,6 +233,11 @@
   body.bauhaus .btn.early { width: 100%; justify-content: center; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
   body.bauhaus .btn.early:hover, body.bauhaus .btn.early:focus-visible { background: var(--red); color: var(--cream); }
   body.bauhaus .wczesniej { background: var(--red) !important; }
+  /* odtwarzacz rolki na stronie (early access) – bez otwierania nowej karty */
+  .kino { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; background: rgba(17, 17, 17, .92); padding: 14px; }
+  .kino.widac { display: flex; }
+  .kino video { max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; border: 3px solid #F2EBDD; background: #000; }
+  .kino button { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border: 3px solid #111; background: #F2B705; color: #111; font: 400 24px/1 "Archivo Black", sans-serif; cursor: pointer; }
 </style>
 </head>
 <body class="bauhaus">
@@ -372,14 +377,14 @@
     const szukane = [c.nr ? `exercise ${c.nr} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
     return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
       ${c.poster ? (c.reel || (przed(c) && c.film)
-        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
+        ? `<a class="rolka${c.reel ? "" : " film"}" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy"></a>`
         : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – reel preview" loading="lazy">`) : ""}
       <div class="head">
         ${c.nr ? `<span class="nr">Exercise ${esc(c.nr)}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">Early access</span>`) : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
-        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">▶ Watch the reel early</a>` : "")}
+        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Watch the reel</a>` : (przed(c) && c.film ? `<a class="reel film" href="${esc(c.film)}" target="_blank" rel="noopener">▶ Watch the reel early</a>` : "")}
       </div>
       <div class="body">
         ${nuty(c)}
@@ -415,6 +420,22 @@
     .catch(() => { lista.innerHTML = '<p class="empty">Could not load the exercises – please refresh the page.</p>'; });
 
   addEventListener("hashchange", pokazHash);
+  // early access: rolka gra na stronie (okienko na cały ekran), nie w nowej karcie
+  const kino = document.createElement("div");
+  kino.className = "kino"; kino.innerHTML = '<video controls playsinline preload="none"></video><button type="button" aria-label="Close">×</button>';
+  document.body.append(kino);
+  const ekran = kino.querySelector("video");
+  const zamknijKino = () => { ekran.pause(); ekran.removeAttribute("src"); ekran.load(); kino.classList.remove("widac"); };
+  kino.addEventListener("click", e => { if (e.target !== ekran) zamknijKino(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && kino.classList.contains("widac")) zamknijKino(); });
+  lista.addEventListener("click", e => {
+    const a = e.target.closest("a.film"); if (!a) return;
+    e.preventDefault();
+    const c = cwiczenia.find(c => c.id === a.closest(".card").id);
+    ekran.poster = (c && c.poster) || ""; ekran.src = a.getAttribute("href");
+    kino.classList.add("widac"); ekran.play().catch(() => {});
+    try { if (c) window.goatcounter?.count?.({ path: `${c.id}/rolka-wczesniej`, title: `${c.title} · reel played early`, event: true }); } catch (err) {}
+  });
   lista.addEventListener("change", e => {
     if (!e.target.classList.contains("instr")) return;
     instrument = e.target.value;

@@ -222,6 +222,16 @@
   body.okno .pasek, body.zaplacil .pasek { display: none; }
   .wrap { padding-bottom: 120px; }
   @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
+  /* dymek „ile to trwa” (9.12.2026): delikatna prośba nad kafelkami, wyskakuje chwilę po otwarciu okienka */
+  .wsparcie .dymek { position: relative; margin: 2px 0 14px; padding: 10px 12px 11px; color: var(--ink); background: var(--cream);
+    border-radius: 14px; opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 18% 100%; }
+  .wsparcie .dymek::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--cream); }
+  .wsparcie .dymek b { display: block; margin: 0 0 3px; font: 400 14px/1.2 "Archivo Black", Montserrat, sans-serif; letter-spacing: .2px; }
+  .wsparcie .dymek span { display: block; font: 500 13px/1.42 Montserrat, sans-serif; }
+  .wsparcie.widac .dymek { animation: dymek .45s cubic-bezier(.2,.8,.3,1) .7s forwards; }
+  @keyframes dymek { to { opacity: 1; transform: none; } }
+  .wsparcie.dzieki .dymek { display: none; }
+  @media (prefers-reduced-motion: reduce) { .wsparcie.widac .dymek { animation: none; opacity: 1; transform: none; } }
   /* Early access (7.12.2026): ćwiczenie do 24 h przed publikacją rolki – karta zablokowana; „zapłacił” (reed, 30 dni) widzi całość */
   body.bauhaus .card.zamek .poster { filter: blur(7px) grayscale(1); opacity: .55; }
   body.bauhaus .card.zamek .mini { grid-area: mini; position: relative; overflow: hidden; border: 3px solid var(--ink); align-self: start; }
@@ -286,6 +296,7 @@
   <button class="zamknij" type="button" data-ta="close" aria-label="Close">×</button>
   <p class="hand tytul" aria-live="polite"></p>
   <p class="malo" data-t="malo">It's free – you choose. What is this one worth to you?</p>
+  <p class="dymek"><b data-t="dymekT">Every reel takes me hours</b><span data-t="dymek">…</span></p>
   <div class="ile" role="group" data-ta="howmany" aria-label="How many reeds"></div>
   <p class="jak"></p>
 </aside>
@@ -316,7 +327,8 @@
       wayPdf: "Sheet music on its way 🎷", wayAudio: "Backing track on its way 🎧", wayChart: "Chart file on its way 🎶",
       opening: "Opening the chart in iReal Pro… 🎶", tiles: ["Applause", "Reed", "Mouthpiece", "Saxophone"], free: "Free",
       from: "from {p}", thanks: "Thank you! 🎷",
-      thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away." },
+      thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.",
+      dymekT: "Every reel takes me hours", dymek: "I play, record, edit, write. Your donation lets me keep going. Thank you 🎷" },
     pl: { nazwa: "Polski", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
       lead: "Nuty na saksofon, trąbkę, klarnet, bas i instrumenty w stroju C oraz podkłady do moich ćwiczeń z improwizacji jazzowej. Każde ćwiczenie przechodzi przez wszystkie 12 tonacji – pobierz, włącz podkład i ćwicz razem ze mną.",
       reed: "Kup mi stroik", find: "Znajdź ćwiczenie", ph: "Numer albo nazwa, np. 1 albo Maj6", loading: "Wczytuję ćwiczenia…",
@@ -338,7 +350,8 @@
       wayPdf: "Nuty już do Ciebie lecą 🎷", wayAudio: "Podkład już do Ciebie leci 🎧", wayChart: "Plik z akordami już do Ciebie leci 🎶",
       opening: "Otwieram akordy w iReal Pro… 🎶", tiles: ["Brawa", "Stroik", "Ustnik", "Saksofon"], free: "Za darmo",
       from: "od {p}", thanks: "Dziękuję! 🎷",
-      thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu." },
+      thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu.",
+      dymekT: "Każda rolka to godziny pracy", dymek: "Gram, nagrywam, montuję, piszę. Twoja dotacja pozwala mi kontynuować. Dziękuję 🎷" },
     pt: { nazwa: "Português", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
       lead: "Partituras para sax, trompete, clarinete, baixo e instrumentos em Dó, além de playbacks para os meus exercícios de improvisação no jazz. Cada exercício passa pelos 12 tons – baixe, aperte o play e toque junto.",
       reed: "Me dê uma palheta", find: "Encontre um exercício", ph: "Número ou nome, ex.: 1 ou Maj6", loading: "Carregando exercícios…",
@@ -360,7 +373,8 @@
       wayPdf: "A partitura está a caminho 🎷", wayAudio: "O playback está a caminho 🎧", wayChart: "O arquivo da cifra está a caminho 🎶",
       opening: "Abrindo a cifra no iReal Pro… 🎶", tiles: ["Aplauso", "Palheta", "Boquilha", "Saxofone"], free: "Grátis",
       from: "a partir de {p}", thanks: "Obrigado! 🎷",
-      thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora." },
+      thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora.",
+      dymekT: "Cada reel me leva horas", dymek: "Toco, gravo, edito, escrevo. Sua doação me permite continuar. Obrigado 🎷" },
     es: { nazwa: "Español", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
       lead: "Partituras para saxo, trompeta, clarinete, bajo e instrumentos en Do, además de pistas de acompañamiento para mis ejercicios de improvisación de jazz. Cada ejercicio pasa por las 12 tonalidades: descarga, dale al play y toca conmigo.",
       reed: "Regálame una caña", find: "Busca un ejercicio", ph: "Número o nombre, p. ej. 1 o Maj6", loading: "Cargando ejercicios…",
@@ -382,7 +396,8 @@
       wayPdf: "La partitura va en camino 🎷", wayAudio: "La pista va en camino 🎧", wayChart: "El archivo del cifrado va en camino 🎶",
       opening: "Abriendo el cifrado en iReal Pro… 🎶", tiles: ["Aplauso", "Caña", "Boquilla", "Saxofón"], free: "Gratis",
       from: "desde {p}", thanks: "¡Gracias! 🎷",
-      thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante." },
+      thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante.",
+      dymekT: "Cada reel me lleva horas", dymek: "Toco, grabo, edito, escribo. Tu donación me permite seguir. Gracias 🎷" },
     it: { nazwa: "Italiano", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
       lead: "Spartiti per sax, tromba, clarinetto, basso e strumenti in Do, più le basi per i miei esercizi di improvvisazione jazz. Ogni esercizio passa per tutte le 12 tonalità: scarica, premi play e suona insieme a me.",
       reed: "Offrimi un'ancia", find: "Trova un esercizio", ph: "Numero o nome, es. 1 o Maj6", loading: "Carico gli esercizi…",
@@ -404,7 +419,8 @@
       wayPdf: "Lo spartito è in arrivo 🎷", wayAudio: "La base è in arrivo 🎧", wayChart: "Il file della griglia è in arrivo 🎶",
       opening: "Apro la griglia in iReal Pro… 🎶", tiles: ["Applauso", "Ancia", "Bocchino", "Sassofono"], free: "Gratis",
       from: "da {p}", thanks: "Grazie! 🎷",
-      thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito." },
+      thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito.",
+      dymekT: "Ogni reel mi costa ore", dymek: "Suono, registro, monto, scrivo. La tua donazione mi permette di continuare. Grazie 🎷" },
     ja: { nazwa: "日本語", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
       lead: "サックス、トランペット、クラリネット、ベース、C管楽器のための楽譜と、ジャズ・アドリブ練習用のバッキングトラックです。すべてのエクササイズを12キーで練習できます。ダウンロードして、再生しながら一緒に吹いてみてください。",
       reed: "リードを1枚おごる", find: "エクササイズを探す", ph: "番号または名前（例：1、Maj6）", loading: "エクササイズを読み込み中…",
@@ -426,7 +442,8 @@
       wayPdf: "楽譜をお届けします 🎷", wayAudio: "バッキングトラックをお届けします 🎧", wayChart: "コード譜ファイルをお届けします 🎶",
       opening: "iReal Proでコード譜を開いています… 🎶", tiles: ["拍手", "リード", "マウスピース", "サックス"], free: "無料",
       from: "{p}から", thanks: "ありがとうございます！🎷",
-      thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。" },
+      thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。",
+      dymekT: "1本のリールに何時間もかかります", dymek: "演奏、録音、編集、譜面づくり。あなたの寄付が、続ける力になります。ありがとう 🎷" },
     fr: { nazwa: "Français", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
       lead: "Partitions pour saxophone, trompette, clarinette, basse et instruments en ut, avec des playbacks pour mes exercices d'improvisation jazz. Chaque exercice passe par les 12 tonalités : télécharge, lance la lecture et joue avec moi.",
       reed: "Offre-moi une anche", find: "Trouver un exercice", ph: "Numéro ou nom, p. ex. 1 ou Maj6", loading: "Chargement des exercices…",
@@ -448,7 +465,8 @@
       wayPdf: "La partition arrive 🎷", wayAudio: "Le playback arrive 🎧", wayChart: "Le fichier de la grille arrive 🎶",
       opening: "Ouverture de la grille dans iReal Pro… 🎶", tiles: ["Bravo", "Anche", "Bec", "Saxophone"], free: "Gratuit",
       from: "dès {p}", thanks: "Merci ! 🎷",
-      thanksText: "Ton anche est en route : merci ! Pendant les 30 prochains jours, chaque téléchargement s'ouvre tout de suite." },
+      thanksText: "Ton anche est en route : merci ! Pendant les 30 prochains jours, chaque téléchargement s'ouvre tout de suite.",
+      dymekT: "Chaque reel me prend des heures", dymek: "Je joue, j'enregistre, je monte, j'écris. Ton don me permet de continuer. Merci 🎷" },
   };
   const KOLEJNOSC = ["en", "pl", "pt", "es", "it", "fr", "ja"], LOCALE = { pt: "pt-BR" };
   let jezyk = "en";

@@ -166,6 +166,21 @@
       "audio": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-backing-track.m4a",
       "ireal": "irealb://Dominant%207%20Practice=Composer%20Unknown==Medium%20Swing=C=10=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Jazz%2DMedium%20Up%20Swing=180=3",
       "ireal_file": "cwiczenia/dominant-7-pattern-1/dominant-7-pattern-1-ireal-pro.html"
+    },
+    {
+      "nr": 12,
+      "id": "diminished-half-whole-workout-1",
+      "title": "Diminished - Half Whole - Workout 1",
+      "progression": "Dominant 13♭9 chords – 3 keys a half step apart cover all 12",
+      "details": "Half-whole diminished line in 16th notes: step, jump, skip – up the diminished 7th chord · medium swing · tenor sax (B♭) · iReal 150 BPM",
+      "date": "2026-12-09",
+      "publish": "2026-12-09T23:00:00+01:00",
+      "film": "20261209-diminished-half-whole-workout-1.mp4",
+      "poster": "cwiczenia/diminished-half-whole-workout-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-sheet-music-eb.pdf", "Bb": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-sheet-music-tpt.pdf", "C": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-sheet-music-c.pdf", "Bass": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-backing-track.m4a",
+      "ireal": "irealb://Dominant%2013b9%20Workout=Kuzak%20Antoni==Medium%20Swing=C=10=1r34LbKcu7x%20ZL%2013b9XlcKQyX9b31C%7B%7D%20x%20%20ZL%20x%20ZL%20lcKQy%20LZ%20xB44T%7B%20%20%7D%7BDb13b9XyQKcl%20LZ%20x%20LZ%20x%20%20%7D%20==150=3",
+      "ireal_file": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-ireal-pro.html"
     }
   ]
 }

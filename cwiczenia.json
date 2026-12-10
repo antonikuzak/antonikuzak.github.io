@@ -182,6 +182,28 @@
       "audio": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-backing-track.m4a",
       "ireal": "irealb://Dominant%2013b9%20Workout=Kuzak%20Antoni==Medium%20Swing=C=10=1r34LbKcu7x%20ZL%2013b9XlcKQyX9b31C%7B%7D%20x%20%20ZL%20x%20ZL%20lcKQy%20LZ%20xB44T%7B%20%20%7D%7BDb13b9XyQKcl%20LZ%20x%20LZ%20x%20%20%7D%20==150=3",
       "ireal_file": "cwiczenia/diminished-half-whole-workout-1/diminished-half-whole-workout-1-ireal-pro.html"
+    },
+    {
+      "nr": 13,
+      "id": "blues-lick-1",
+      "title": "Blues - Lick 1",
+      "progression": "Minor 7 chords around the circle of fourths",
+      "details": "Minor blues scale lick: blue note ♭5, blues turn, ♭3 4 5 back to the root · medium swing · alto sax (E♭) · iReal 180 BPM",
+      "date": "2026-12-10",
+      "publish": "2026-12-10T23:00:00+01:00",
+      "reel": "",
+      "film": "20261210-blues-lick-1.mp4",
+      "poster": "cwiczenia/blues-lick-1/poster.jpg",
+      "pdf": {
+        "Eb": "cwiczenia/blues-lick-1/blues-lick-1-sheet-music-eb.pdf",
+        "Bb": "cwiczenia/blues-lick-1/blues-lick-1-sheet-music-bb.pdf",
+        "Tpt": "cwiczenia/blues-lick-1/blues-lick-1-sheet-music-tpt.pdf",
+        "C": "cwiczenia/blues-lick-1/blues-lick-1-sheet-music-c.pdf",
+        "Bass": "cwiczenia/blues-lick-1/blues-lick-1-sheet-music-bass.pdf"
+      },
+      "audio": "cwiczenia/blues-lick-1/blues-lick-1-backing-track.m4a",
+      "ireal": "irealb://Minor%207%20%282%20Bar%29=Exercise==Bossa%20Nova=C=5=1r34LbKcu7%7CQyX7%2D7XyQyX7%2DbA%7CQyX7%2DbEQ%7CyX7%2DbB%7CQyX7%2DF%7CQ%7CDb%2DC44T%5BGb%2D7XyQ%7CB%2D7%2CXyQ%7CE%2D7XyQ%7CA%2D7XyQ%7CD%2D7XyQ%7CG%2D7XyQZ%20=Blues%2DStax=0=30",
+      "ireal_file": "cwiczenia/blues-lick-1/blues-lick-1-ireal-pro.html"
     }
   ]
 }

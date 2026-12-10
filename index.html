@@ -299,30 +299,8 @@
   @media (max-width: 560px) { dialog.wsparcie { inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px; max-width: none; } }
   @media (prefers-reduced-motion: reduce) { dialog.wsparcie::backdrop { transition-duration: .1s; } }
 
-  /* 3a. Pas „Ostatnie rolki” – okładki rozwijane dotknięciem (<details name> = otwarta jedna naraz, bez JS) */
-  .ostatnie { margin: 0 0 26px; }
-  .ostatnie[hidden] { display: none; }
-  .ostatnie .hand { font-size: 13px !important; letter-spacing: 1px; margin: 0 0 8px; }
-  .harm { display: flex; gap: 6px; height: clamp(190px, 46vw, 260px); }
-  .harm details { position: relative; flex: 1 1 0; overflow: hidden; border: 3px solid var(--ink); background: var(--ink);
-    transition: flex-grow .45s cubic-bezier(.23, 1, .32, 1); }
-  .harm details[open] { flex-grow: 5; }
-  .harm summary { display: block; position: absolute; inset: 0; cursor: pointer; list-style: none; }
-  .harm summary::-webkit-details-marker { display: none; }
-  .harm summary:focus-visible { outline: 3px solid var(--byellow, #F2B705); outline-offset: -6px; }
-  .harm img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.85) contrast(1.05); transition: filter .45s; }
-  .harm details[open] img { filter: none; }
-  .harm .nrk { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 4px 6px; font: 400 12px/1 "Archivo Black", Montserrat, sans-serif;
-    background: var(--byellow, #F2B705); color: var(--ink); white-space: nowrap; }
-  .harm details[open] .nrk { display: none; }
-  .harm .opis { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 10px 12px 12px; background: var(--ink); color: var(--cream, #F2EBDD); }
-  .harm .opis b { font: 400 15px/1.1 "Archivo Black", Montserrat, sans-serif; text-transform: uppercase; }
-  .harm .opis a { color: var(--byellow, #F2B705); font: 800 12px/1.2 Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; text-decoration: none; }
-  .harm .opis a:hover, .harm .opis a:focus-visible { text-decoration: underline; }
-  @media (prefers-reduced-motion: reduce) { .harm details, .harm img { transition: none; } }
-
   /* 3b. Pas kształtów: każdy kształt osobno, przy przewijaniu przesuwają się w różnym tempie (tylko ozdoba – bez zapasu) */
-  body.bauhaus .line { position: relative; background: none; overflow: clip; }
+  body.bauhaus .line { position: relative; background: none; overflow: visible; }
   body.bauhaus .line i { position: absolute; top: 0; width: 56px; height: 56px; }
   body.bauhaus .line i:nth-child(1) { left: 0; border-radius: 50%; background: var(--red); }
   body.bauhaus .line i:nth-child(2) { left: 68px; background: var(--bblue); }
@@ -359,6 +337,23 @@
     body.bauhaus select option:checked { background: var(--byellow); color: var(--ink); }
     body.bauhaus select option::checkmark { color: var(--red); }
   }
+  /* 6. Wyszukiwarka = jedno pole z lupą (nie nagłówek); pod nią wyraźny nagłówek „Wszystkie ćwiczenia” */
+  .szukajka { position: relative; margin: 0 0 30px; }
+  .szukajka label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.bauhaus .szukajka .szukaj { margin: 0; padding-left: 50px; font-weight: 600; border-width: 3px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M15 15l6 6' stroke='%23111' stroke-width='3.2'/%3E%3C/svg%3E") no-repeat 16px center / 22px; }
+  body.bauhaus .lista-tytul { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(26px, 6vw, 36px); line-height: 1; }
+  body.bauhaus .lista-tytul::after { content: ""; flex: 1; height: 10px; background: var(--ink); }
+
+  /* 7. Przycisk „na górę” – pojawia się po zjechaniu w dół, nad żółtym paskiem */
+  .na-gore { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 8; display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--cream, #F2EBDD); box-shadow: 4px 4px 0 var(--red, #B81D17);
+    opacity: 0; transform: translateY(12px) scale(.8); pointer-events: none; transition: opacity .25s ease-out, transform .25s ease-out; }
+  .na-gore svg { width: 24px; height: 24px; }
+  .na-gore.widac { opacity: 1; transform: none; pointer-events: auto; }
+  .na-gore:hover, .na-gore:focus-visible { background: var(--red, #B81D17); box-shadow: 4px 4px 0 var(--ink); outline: none; }
+  body.zaplacil .na-gore { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: reduce) { .na-gore { transition: opacity .15s; transform: none; } }
 </style>
 </head>
 <body class="bauhaus">
@@ -372,9 +367,11 @@
     <select id="jezyk" class="jezyk" data-ta="lang" aria-label="Language"></select>
   </div>
   <div class="line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <section class="ostatnie" id="ostatnie" hidden aria-labelledby="ostT"><h2 class="hand" id="ostT" data-t="latest">Latest reels</h2><div class="harm"></div></section>
-  <label for="szukaj" class="hand" style="font-size:20px" data-t="find">Find an exercise</label>
-  <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
+  <div class="szukajka" role="search">
+    <label for="szukaj" data-t="find">Find an exercise</label>
+    <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
+  </div>
+  <h2 class="lista-tytul" data-t="wszystkie">All exercises</h2>
   <main id="lista"><p class="empty" data-t="loading">Loading exercises…</p></main>
   <footer data-th="foot">
     Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
@@ -388,13 +385,14 @@
   <div class="ile" role="group" data-ta="howmany" aria-label="How many reeds"></div>
   <p class="jak"></p>
 </dialog>
+<a class="na-gore" href="#" data-ta="gora" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></a>
 <button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#F2B705" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
 <script>
 {
   // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
   // + FR (8. kraj) = 7 języków. Wybór: zapisany w przeglądarce → pierwszy pasujący język przeglądarki → angielski.
   const T = {
-    en: { nazwa: "English", latest: "Latest reels", goEx: "Go to the exercise ↓", title: "Antoni Kuzak – free jazz improvisation exercises", h1: "Free jazz improvisation exercises",
+    en: { nazwa: "English", gora: "Back to top", wszystkie: "All exercises", title: "Antoni Kuzak – free jazz improvisation exercises", h1: "Free jazz improvisation exercises",
       lead: "Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.",
       reed: "Buy me a reed", find: "Find an exercise", ph: "Number or name, e.g. 1 or Maj6", loading: "Loading exercises…",
       foot: "Backing tracks created with {a}. Sheet music © Antoni Kuzak.", support: "Support my work", close: "Close",
@@ -417,7 +415,7 @@
       from: "from {p}", thanks: "Thank you! 🎷",
       thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.",
       dymekT: "Every reel takes me hours", dymek: "I play, record, edit, write. Your donation lets me keep going. Thank you 🎷" },
-    pl: { nazwa: "Polski", latest: "Ostatnie rolki", goEx: "Przejdź do ćwiczenia ↓", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
+    pl: { nazwa: "Polski", gora: "Na górę", wszystkie: "Wszystkie ćwiczenia", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
       lead: "Nuty na saksofon, trąbkę, klarnet, bas i instrumenty w stroju C oraz podkłady do moich ćwiczeń z improwizacji jazzowej. Każde ćwiczenie przechodzi przez wszystkie 12 tonacji – pobierz, włącz podkład i ćwicz razem ze mną.",
       reed: "Kup mi stroik", find: "Znajdź ćwiczenie", ph: "Numer albo nazwa, np. 1 albo Maj6", loading: "Wczytuję ćwiczenia…",
       foot: "Podkłady przygotowane w {a}. Nuty © Antoni Kuzak.", support: "Wesprzyj moją pracę", close: "Zamknij",
@@ -440,7 +438,7 @@
       from: "od {p}", thanks: "Dziękuję! 🎷",
       thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu.",
       dymekT: "Każda rolka to godziny pracy", dymek: "Gram, nagrywam, montuję, piszę. Twoja dotacja pozwala mi kontynuować. Dziękuję 🎷" },
-    pt: { nazwa: "Português", latest: "Últimos reels", goEx: "Ir para o exercício ↓", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
+    pt: { nazwa: "Português", gora: "Voltar ao topo", wszystkie: "Todos os exercícios", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
       lead: "Partituras para sax, trompete, clarinete, baixo e instrumentos em Dó, além de playbacks para os meus exercícios de improvisação no jazz. Cada exercício passa pelos 12 tons – baixe, aperte o play e toque junto.",
       reed: "Me dê uma palheta", find: "Encontre um exercício", ph: "Número ou nome, ex.: 1 ou Maj6", loading: "Carregando exercícios…",
       foot: "Playbacks criados com {a}. Partituras © Antoni Kuzak.", support: "Apoie o meu trabalho", close: "Fechar",
@@ -463,7 +461,7 @@
       from: "a partir de {p}", thanks: "Obrigado! 🎷",
       thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora.",
       dymekT: "Cada reel me leva horas", dymek: "Toco, gravo, edito, escrevo. Sua doação me permite continuar. Obrigado 🎷" },
-    es: { nazwa: "Español", latest: "Últimos reels", goEx: "Ir al ejercicio ↓", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
+    es: { nazwa: "Español", gora: "Volver arriba", wszystkie: "Todos los ejercicios", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
       lead: "Partituras para saxo, trompeta, clarinete, bajo e instrumentos en Do, además de pistas de acompañamiento para mis ejercicios de improvisación de jazz. Cada ejercicio pasa por las 12 tonalidades: descarga, dale al play y toca conmigo.",
       reed: "Regálame una caña", find: "Busca un ejercicio", ph: "Número o nombre, p. ej. 1 o Maj6", loading: "Cargando ejercicios…",
       foot: "Pistas creadas con {a}. Partituras © Antoni Kuzak.", support: "Apoya mi trabajo", close: "Cerrar",
@@ -486,7 +484,7 @@
       from: "desde {p}", thanks: "¡Gracias! 🎷",
       thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante.",
       dymekT: "Cada reel me lleva horas", dymek: "Toco, grabo, edito, escribo. Tu donación me permite seguir. Gracias 🎷" },
-    it: { nazwa: "Italiano", latest: "Ultimi reel", goEx: "Vai all'esercizio ↓", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
+    it: { nazwa: "Italiano", gora: "Torna su", wszystkie: "Tutti gli esercizi", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
       lead: "Spartiti per sax, tromba, clarinetto, basso e strumenti in Do, più le basi per i miei esercizi di improvvisazione jazz. Ogni esercizio passa per tutte le 12 tonalità: scarica, premi play e suona insieme a me.",
       reed: "Offrimi un'ancia", find: "Trova un esercizio", ph: "Numero o nome, es. 1 o Maj6", loading: "Carico gli esercizi…",
       foot: "Basi create con {a}. Spartiti © Antoni Kuzak.", support: "Sostieni il mio lavoro", close: "Chiudi",
@@ -509,7 +507,7 @@
       from: "da {p}", thanks: "Grazie! 🎷",
       thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito.",
       dymekT: "Ogni reel mi costa ore", dymek: "Suono, registro, monto, scrivo. La tua donazione mi permette di continuare. Grazie 🎷" },
-    ja: { nazwa: "日本語", latest: "最新のリール", goEx: "エクササイズへ ↓", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
+    ja: { nazwa: "日本語", gora: "ページの先頭へ", wszystkie: "すべてのエクササイズ", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
       lead: "サックス、トランペット、クラリネット、ベース、C管楽器のための楽譜と、ジャズ・アドリブ練習用のバッキングトラックです。すべてのエクササイズを12キーで練習できます。ダウンロードして、再生しながら一緒に吹いてみてください。",
       reed: "リードを1枚おごる", find: "エクササイズを探す", ph: "番号または名前（例：1、Maj6）", loading: "エクササイズを読み込み中…",
       foot: "バッキングトラックは{a}で作成。楽譜 © Antoni Kuzak", support: "活動を応援する", close: "閉じる",
@@ -532,7 +530,7 @@
       from: "{p}から", thanks: "ありがとうございます！🎷",
       thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。",
       dymekT: "1本のリールに何時間もかかります", dymek: "演奏、録音、編集、譜面づくり。あなたの寄付が、続ける力になります。ありがとう 🎷" },
-    fr: { nazwa: "Français", latest: "Derniers reels", goEx: "Voir l'exercice ↓", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
+    fr: { nazwa: "Français", gora: "Haut de page", wszystkie: "Tous les exercices", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
       lead: "Partitions pour saxophone, trompette, clarinette, basse et instruments en ut, avec des playbacks pour mes exercices d'improvisation jazz. Chaque exercice passe par les 12 tonalités : télécharge, lance la lecture et joue avec moi.",
       reed: "Offre-moi une anche", find: "Trouver un exercice", ph: "Numéro ou nom, p. ex. 1 ou Maj6", loading: "Chargement des exercices…",
       foot: "Playbacks créés avec {a}. Partitions © Antoni Kuzak.", support: "Soutenir mon travail", close: "Fermer",
@@ -632,28 +630,11 @@
     const teraz = Date.now();
     const ex = cwiczenia = wszystkie.filter(c => podglad || !c.publish || Date.parse(c.publish) - teraz <= WCZESNIEJ).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze)
     lista.innerHTML = ex.length ? ex.map(karta).join("") : `<p class="empty">${esc(t.soon)}</p>`;
-    ostatnieRysuj(ex);
     if (!rysuj.bylo) {  // tylko pierwsze wejście: karty po kolei co 30 ms
       rysuj.bylo = true; [...lista.children].slice(0, 12).forEach((k, n) => k.style.setProperty("--i", n));
       lista.classList.add("wejscie"); setTimeout(() => lista.classList.remove("wejscie"), 2000);
     }
   };
-
-  // pas „Ostatnie rolki” (10.12.2026): 5 najnowszych ćwiczeń z okładką; otwarta zawsze jedna okładka
-  const ostatnie = document.getElementById("ostatnie"), harm = ostatnie.querySelector(".harm");
-  const ostatnieRysuj = ex => {
-    const r = ex.filter(c => c.poster && !(przed(c) && !podglad && !zaplacil)).slice(0, 5);
-    ostatnie.hidden = r.length < 3;
-    harm.innerHTML = r.map((c, n) => `<details name="ostatnie"${n ? "" : " open"}><summary aria-label="${esc(c.title)}"><img src="${esc(c.poster)}" alt="" loading="lazy">`
-      + `${c.nr ? `<span class="nrk">${esc(String(c.nr))}</span>` : ""}</summary>`
-      + `<div class="opis"><b>${esc(c.title)}</b><a href="#${esc(c.id)}" data-id="${esc(c.id)}">${esc(t.goEx)}</a></div></details>`).join("");
-  };
-  // otwarta okładka zostaje otwarta (dotknięcie jej nie zwija całego pasa)
-  harm.addEventListener("click", e => {
-    const s = e.target.closest("summary"); if (s && s.parentElement.open) e.preventDefault();
-    const a = e.target.closest("a[data-id]");
-    if (a) try { window.goatcounter?.count?.({ path: `strona/ostatnie-${a.dataset.id}`, title: `Latest reels · ${a.dataset.id}`, event: true }); } catch (err) {}
-  });
 
   // przycisk pobierania nut dla wybranego instrumentu
   const przycisk = c => {
@@ -953,6 +934,16 @@
 }
 </script>
 <script>
+  // przycisk „na górę” (10.12.2026): widać go, gdy nagłówek strony zniknie z ekranu
+  {
+    const g = document.querySelector(".na-gore"), h = document.querySelector("h1");
+    g.hidden = false;
+    new IntersectionObserver(([w]) => g.classList.toggle("widac", !w.isIntersecting && w.boundingClientRect.top < 0)).observe(h);
+    g.addEventListener("click", e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
   // strona jak aplikacja (10.12.2026): ikona na ekranie głównym + pobrane PDF-y bez internetu (sw.js)
   if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>

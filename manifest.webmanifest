@@ -1,0 +1,16 @@
+{
+  "name": "Antoni Kuzak – Lick of the Day",
+  "short_name": "Lick of the Day",
+  "description": "Free jazz improvisation exercises: sheet music and backing tracks in all 12 keys.",
+  "id": "/",
+  "start_url": "/?app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2EBDD",
+  "theme_color": "#F2EBDD",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

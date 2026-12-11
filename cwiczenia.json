@@ -204,6 +204,21 @@
       "audio": "cwiczenia/blues-lick-1/blues-lick-1-backing-track.m4a",
       "ireal": "irealb://Minor%207%20%282%20Bar%29=Exercise==Bossa%20Nova=C=5=1r34LbKcu7%7CQyX7%2D7XyQyX7%2DbA%7CQyX7%2DbEQ%7CyX7%2DbB%7CQyX7%2DF%7CQ%7CDb%2DC44T%5BGb%2D7XyQ%7CB%2D7%2CXyQ%7CE%2D7XyQ%7CA%2D7XyQ%7CD%2D7XyQ%7CG%2D7XyQZ%20=Blues%2DStax=0=30",
       "ireal_file": "cwiczenia/blues-lick-1/blues-lick-1-ireal-pro.html"
+    },
+    {
+      "nr": 14,
+      "id": "major-7-9-4-parker",
+      "title": "Major 7 - Parker 9/4",
+      "progression": "One major key over I–VI–II–V, keys up by half steps",
+      "details": "Parker-style line: approach the 5th from below and above, down the scale, land on the 9th · 9/4 (6/4 + 6/8) · alto sax (E♭) · iReal 260 BPM",
+      "date": "2026-12-12",
+      "publish": "2026-12-12T00:00:00+01:00",
+      "film": "20261212-major-7-9-4-parker.mp4",
+      "poster": "cwiczenia/major-7-9-4-parker/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-sheet-music-eb.pdf", "Bb": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-sheet-music-tpt.pdf", "C": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-sheet-music-c.pdf", "Bass": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-backing-track.m4a",
+      "ireal": "irealb://9%5C4%20Parker=Kuzak%20Antoni==Afro=C=5=1r34LbKcu7%207%2DbB6%20A%2D74T%5B%5D%20%20xZL%2031G8T3ZLQyX7%2DD42TZL%204Db6%20C44T%5BQyX7%2DEb%2D7XL%207%2DB%206D44T%5B%5D%20x%20ZL%2031bA83TZLQyZT24E42TZLZL%2031A13%20LZLQyX7%2DF42TZL%20%2D7C%206bE44T%5B%5D%20%20xZT38Bb83TZL%206F44T44E6xZL%2031B83TZLQy7X%2D%23F42TZL%207%2D%23C%20%20%20%5D%5BT%5B%5D%20%20xbA42TZT24GbE%206bG44T%5B%5D%20%20xLZ%2031C83TZLQyX7%2D%2D7%20LZL%207%2DD1D83TLZT387%2DA42TZL%207%2DE%2064G4T%5B%5D%20%20xZL%2031bDXyQLZQyX7%2DT%5B%5D%20%20%20%20%5D%5BT1bE83TZLQyX7%2Db4B2TZL%207%2DF%206bA443%20LZxxZL%203ZL%207%2DF%23%2D7%2044T%5B%5D%20%20xZL%2031E38TZLQyX7%2DB42TZLBb6%20G%206A44ZLQyX7XyQL2TZL%207%2D%23G%206B44%5BT%5D%20%20xZL%2031F83TZ4C%23%2D7%2DC42TT38F%2313%20LZx%20%20%5D=Brazilian%2DSamba=260=3",
+      "ireal_file": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-ireal-pro.html"
     }
   ]
 }

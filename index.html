@@ -226,6 +226,13 @@
   .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--cream); background: none; }
   .wsparcie.widac .ile button:nth-child(2) svg { transform-origin: 50% 90%; animation: drgnij .7s ease-in-out 1s 1; }
   @keyframes drgnij { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-7deg); } 100% { transform: none; } }
+  /* kafelek „własna kwota” (11.12.2026): szeroki pas pod kafelkami, Stripe z kwotą wpisywaną przez wpłacającego */
+  .ile button.wlasna { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 10px; min-height: 50px; padding: 8px 12px;
+    color: var(--byellow); background: none; border: 2px dashed var(--byellow); }
+  .ile button.wlasna svg { height: 22px; }
+  .ile button.wlasna b { font-size: 15px; text-transform: uppercase; }
+  .ile button.wlasna span { opacity: .8; }
+  .ile button.wlasna:hover, .ile button.wlasna:focus-visible { color: var(--ink); background: var(--byellow); border-style: solid; }
   .wsparcie .jak { margin: 6px 0 0; font-size: 11px; text-align: center; letter-spacing: .4px; opacity: .65; }
   .pasek { display: flex; align-items: center; justify-content: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: 100%;
     min-height: 76px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); cursor: pointer; text-align: left;
@@ -411,7 +418,7 @@
       loadErr: "Could not load the exercises – please refresh the page.",
       notFound: "No exercise found – try the number from the reel (e.g. 1) or its name.",
       wayPdf: "Sheet music on its way 🎷", wayAudio: "Backing track on its way 🎧", wayChart: "Chart file on its way 🎶",
-      opening: "Opening the chart in iReal Pro… 🎶", tiles: ["Applause", "Reed", "Mouthpiece", "Saxophone"], free: "Free",
+      opening: "Opening the chart in iReal Pro… 🎶", tiles: ["Applause", "Reed", "Mouthpiece", "Saxophone"], free: "Free", own: "Your amount", ownB: "you choose",
       from: "from {p}", thanks: "Thank you! 🎷",
       thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.",
       dymekT: "Every reel takes me hours", dymek: "I play, record, edit, write. Your donation lets me keep going. Thank you 🎷" },
@@ -434,7 +441,7 @@
       loadErr: "Nie udało się wczytać ćwiczeń – odśwież stronę.",
       notFound: "Nie znaleziono ćwiczenia – wpisz numer z rolki (np. 1) albo nazwę.",
       wayPdf: "Nuty już do Ciebie lecą 🎷", wayAudio: "Podkład już do Ciebie leci 🎧", wayChart: "Plik z akordami już do Ciebie leci 🎶",
-      opening: "Otwieram akordy w iReal Pro… 🎶", tiles: ["Brawa", "Stroik", "Ustnik", "Saksofon"], free: "Za darmo",
+      opening: "Otwieram akordy w iReal Pro… 🎶", tiles: ["Brawa", "Stroik", "Ustnik", "Saksofon"], free: "Za darmo", own: "Własna kwota", ownB: "Ty wybierasz",
       from: "od {p}", thanks: "Dziękuję! 🎷",
       thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu.",
       dymekT: "Każda rolka to godziny pracy", dymek: "Gram, nagrywam, montuję, piszę. Twoja dotacja pozwala mi kontynuować. Dziękuję 🎷" },
@@ -457,7 +464,7 @@
       loadErr: "Não foi possível carregar os exercícios – atualize a página.",
       notFound: "Nenhum exercício encontrado – tente o número do reel (ex.: 1) ou o nome.",
       wayPdf: "A partitura está a caminho 🎷", wayAudio: "O playback está a caminho 🎧", wayChart: "O arquivo da cifra está a caminho 🎶",
-      opening: "Abrindo a cifra no iReal Pro… 🎶", tiles: ["Aplauso", "Palheta", "Boquilha", "Saxofone"], free: "Grátis",
+      opening: "Abrindo a cifra no iReal Pro… 🎶", tiles: ["Aplauso", "Palheta", "Boquilha", "Saxofone"], free: "Grátis", own: "Seu valor", ownB: "você escolhe",
       from: "a partir de {p}", thanks: "Obrigado! 🎷",
       thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora.",
       dymekT: "Cada reel me leva horas", dymek: "Toco, gravo, edito, escrevo. Sua doação me permite continuar. Obrigado 🎷" },
@@ -480,7 +487,7 @@
       loadErr: "No se pudieron cargar los ejercicios: actualiza la página.",
       notFound: "No se encontró ningún ejercicio: prueba con el número del reel (p. ej. 1) o su nombre.",
       wayPdf: "La partitura va en camino 🎷", wayAudio: "La pista va en camino 🎧", wayChart: "El archivo del cifrado va en camino 🎶",
-      opening: "Abriendo el cifrado en iReal Pro… 🎶", tiles: ["Aplauso", "Caña", "Boquilla", "Saxofón"], free: "Gratis",
+      opening: "Abriendo el cifrado en iReal Pro… 🎶", tiles: ["Aplauso", "Caña", "Boquilla", "Saxofón"], free: "Gratis", own: "Tu importe", ownB: "tú eliges",
       from: "desde {p}", thanks: "¡Gracias! 🎷",
       thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante.",
       dymekT: "Cada reel me lleva horas", dymek: "Toco, grabo, edito, escribo. Tu donación me permite seguir. Gracias 🎷" },
@@ -503,7 +510,7 @@
       loadErr: "Impossibile caricare gli esercizi: aggiorna la pagina.",
       notFound: "Nessun esercizio trovato: prova con il numero del reel (es. 1) o con il nome.",
       wayPdf: "Lo spartito è in arrivo 🎷", wayAudio: "La base è in arrivo 🎧", wayChart: "Il file della griglia è in arrivo 🎶",
-      opening: "Apro la griglia in iReal Pro… 🎶", tiles: ["Applauso", "Ancia", "Bocchino", "Sassofono"], free: "Gratis",
+      opening: "Apro la griglia in iReal Pro… 🎶", tiles: ["Applauso", "Ancia", "Bocchino", "Sassofono"], free: "Gratis", own: "Importo libero", ownB: "scegli tu",
       from: "da {p}", thanks: "Grazie! 🎷",
       thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito.",
       dymekT: "Ogni reel mi costa ore", dymek: "Suono, registro, monto, scrivo. La tua donazione mi permette di continuare. Grazie 🎷" },
@@ -526,7 +533,7 @@
       loadErr: "エクササイズを読み込めませんでした。ページを更新してください。",
       notFound: "エクササイズが見つかりません。リールの番号（例：1）または名前で試してください。",
       wayPdf: "楽譜をお届けします 🎷", wayAudio: "バッキングトラックをお届けします 🎧", wayChart: "コード譜ファイルをお届けします 🎶",
-      opening: "iReal Proでコード譜を開いています… 🎶", tiles: ["拍手", "リード", "マウスピース", "サックス"], free: "無料",
+      opening: "iReal Proでコード譜を開いています… 🎶", tiles: ["拍手", "リード", "マウスピース", "サックス"], free: "無料", own: "金額を自由に", ownB: "自分で決める",
       from: "{p}から", thanks: "ありがとうございます！🎷",
       thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。",
       dymekT: "1本のリールに何時間もかかります", dymek: "演奏、録音、編集、譜面づくり。あなたの寄付が、続ける力になります。ありがとう 🎷" },
@@ -549,7 +556,7 @@
       loadErr: "Impossible de charger les exercices : actualise la page.",
       notFound: "Aucun exercice trouvé : essaie le numéro du reel (p. ex. 1) ou son nom.",
       wayPdf: "La partition arrive 🎷", wayAudio: "Le playback arrive 🎧", wayChart: "Le fichier de la grille arrive 🎶",
-      opening: "Ouverture de la grille dans iReal Pro… 🎶", tiles: ["Bravo", "Anche", "Bec", "Saxophone"], free: "Gratuit",
+      opening: "Ouverture de la grille dans iReal Pro… 🎶", tiles: ["Bravo", "Anche", "Bec", "Saxophone"], free: "Gratuit", own: "Ton montant", ownB: "tu choisis",
       from: "dès {p}", thanks: "Merci ! 🎷",
       thanksText: "Ton anche est en route : merci ! Pendant les 30 prochains jours, chaque téléchargement s'ouvre tout de suite.",
       dymekT: "Chaque reel me prend des heures", dymek: "Je joue, j'enregistre, je monte, j'écris. Ton don me permet de continuer. Merci 🎷" },
@@ -575,17 +582,17 @@
   tlumacz();
   // „Buy me a reed” (od 6.12.2026): jedna waluta wg języka przeglądarki – 5 krajów z góry listy obserwujących
   // (kraje.json 6.12: PL, BR, US, JP, IT → Europa). Linki Stripe (konto acct_1UicCkIvZaW4n0DM, metadane
-  // source: strona_reed, tile, currency) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
+  // source: strona_reed, tile, currency; „wlasna” = kwota wpisywana, min. = cena Reed, na start 2× Saxophone) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
   const WALUTY = {
-    usd: { cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    usd: { wlasna: "https://buy.stripe.com/7sY5kE3cT7S2g3ua5LfAc0B", cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [1, "https://buy.stripe.com/7sY4gA9Bh7S24kMcdTfAc0c"], [3, "https://buy.stripe.com/8x24gA8xd5JU3gI0vbfAc0d"], [5, "https://buy.stripe.com/dRmaEY8xd1tE18Aa5LfAc0e"]] },
-    pln: { cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
+    pln: { wlasna: "https://buy.stripe.com/6oU4gA7t92xI6sUfq5fAc0A", cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
       [3, "https://buy.stripe.com/3cIaEYfZF1tE5oQdhXfAc06"], [5, "https://buy.stripe.com/8x29AU14Lgoy7wY91HfAc07"], [10, "https://buy.stripe.com/14AcN600H1tE3gIem1fAc08"]] },
-    brl: { cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
+    brl: { wlasna: "https://buy.stripe.com/aFa3cw5l16NYeZq4LrfAc0D", cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
       [5, "https://buy.stripe.com/14AaEY4gXa0a2cE2DjfAc09"], [15, "https://buy.stripe.com/6oU3cw5l11tEeZqem1fAc0a"], [25, "https://buy.stripe.com/dRmbJ200Hc8i7wY2DjfAc0b"]] },
-    eur: { cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    eur: { wlasna: "https://buy.stripe.com/cNiaEY14Lb4e3gIem1fAc0C", cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [1, "https://buy.stripe.com/7sY5kEdRxb4eg3u91HfAc0f"], [3, "https://buy.stripe.com/7sY8wQcNtc8i9F6fq5fAc0g"], [5, "https://buy.stripe.com/4gMaEYfZF7S25oQ6TzfAc0h"]] },
-    jpy: { cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    jpy: { wlasna: "https://buy.stripe.com/dRmfZi14L2xI5oQem1fAc0E", cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [150, "https://buy.stripe.com/aFadRa4gX4FQeZq5PvfAc0i"], [450, "https://buy.stripe.com/5kQ7sMaFl8W68B25PvfAc0j"], [750, "https://buy.stripe.com/aFa6oIcNt4FQ6sU91HfAc0k"]] },
   };
   // waluta: pierwszy pasujący język z listy przeglądarki; region (pl-PL, pt-BR, it-IT, en-IE…) ma pierwszeństwo,
@@ -782,7 +789,7 @@
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul"), malo = okno.querySelector(".malo");
   const ZAPLACIL = "reed-zaplacil", DNI30 = 30 * 24 * 3600 * 1000;
-  const OPCJE = ["applause", "reed", "mouthpiece", "saxophone"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone"];
+  const OPCJE = ["applause", "reed", "mouthpiece", "saxophone", "wlasna"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone", "Your amount"];
   let zaplacil = false;
   try { const z = JSON.parse(localStorage.getItem(ZAPLACIL) || "null"); zaplacil = !!(z && Date.now() - z.t < DNI30); } catch (e) {}
   let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" | "pasek" }
@@ -863,7 +870,8 @@
     `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h5l3 3v13c0 7 10 7 10 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12h10l-2.5 4h-5z" fill="currentColor"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>`,
   ];
   const kafelki = () => {
-    ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("");
+    ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("")
+      + `<button type="button" data-i="4" class="wlasna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2.2"/></svg><b>${esc(t.own)}</b><span>${esc(t.ownB)}</span></button>`;
     document.querySelector(".pasek .od").textContent = f(t.from, { p: w.cena(w.linki[0][0]) });
   };
   kafelki();
@@ -879,9 +887,11 @@
   ile.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const k = +b.dataset.i, a = czekam;
-    zliczSkad(OPCJE[k], k ? `${NAZWY[k]} ${w.cena(w.linki[k - 1][0])}` : "Applause (free)");
+    const wl = k === 4;
+    zliczSkad(OPCJE[k], wl ? "Your amount" : k ? `${NAZWY[k]} ${w.cena(w.linki[k - 1][0])}` : "Applause (free)");
     ukryj();
-    if (k) window.open(w.linki[k - 1][1], "_blank", "noopener");
+    const link = wl ? w.wlasna : k ? w.linki[k - 1][1] : null;
+    if (link) window.open(link, "_blank", "noopener");
     // plik: od razu (Applause); po płatnym – gdy strona znów widoczna (karta z płatnością zasłania stronę)
     if (a && !k) otworz(a);
     else if (a) setTimeout(() => {

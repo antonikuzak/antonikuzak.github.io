@@ -870,7 +870,7 @@
     `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h5l3 3v13c0 7 10 7 10 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12h10l-2.5 4h-5z" fill="currentColor"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>`,
   ];
   const kafelki = () => {
-    ile.innerHTML = NAZWY.map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("")
+    ile.innerHTML = NAZWY.slice(0, 4).map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("")
       + `<button type="button" data-i="4" class="wlasna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2.2"/></svg><b>${esc(t.own)}</b><span>${esc(t.ownB)}</span></button>`;
     document.querySelector(".pasek .od").textContent = f(t.from, { p: w.cena(w.linki[0][0]) });
   };

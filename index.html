@@ -670,7 +670,7 @@
   const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet", Bass: "C bass clef" };  // do licznika (po angielsku)
   const stroj = k => ({ Tpt: t.tpt, Bass: t.bassclef })[k] || STROJ[k];
   // wybrany instrument – jeden dla całej strony (każda karta ma swoją listę, zmiana w jednej zmienia wszystkie)
-  let instrument = INSTRUMENTY[0][0];
+  let instrument = "c";  // domyślnie C – klucz wiolinowy (12.12.2026)
   try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) instrument = z; } catch (e) {}
   const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="${esc(t.myInstr)}">`
     + INSTRUMENTY.map(([k], n) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(t.instr[n])}</option>`).join("") + "</select>";

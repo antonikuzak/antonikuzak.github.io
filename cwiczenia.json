@@ -220,6 +220,21 @@
       "audio": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-backing-track.m4a",
       "ireal": "irealb://9%5C4%20Parker=Kuzak%20Antoni==Afro=C=5=1r34LbKcu7%207%2DbB6%20A%2D74T%5B%5D%20%20xZL%2031G8T3ZLQyX7%2DD42TZL%204Db6%20C44T%5BQyX7%2DEb%2D7XL%207%2DB%206D44T%5B%5D%20x%20ZL%2031bA83TZLQyZT24E42TZLZL%2031A13%20LZLQyX7%2DF42TZL%20%2D7C%206bE44T%5B%5D%20%20xZT38Bb83TZL%206F44T44E6xZL%2031B83TZLQy7X%2D%23F42TZL%207%2D%23C%20%20%20%5D%5BT%5B%5D%20%20xbA42TZT24GbE%206bG44T%5B%5D%20%20xLZ%2031C83TZLQyX7%2D%2D7%20LZL%207%2DD1D83TLZT387%2DA42TZL%207%2DE%2064G4T%5B%5D%20%20xZL%2031bDXyQLZQyX7%2DT%5B%5D%20%20%20%20%5D%5BT1bE83TZLQyX7%2Db4B2TZL%207%2DF%206bA443%20LZxxZL%203ZL%207%2DF%23%2D7%2044T%5B%5D%20%20xZL%2031E38TZLQyX7%2DB42TZLBb6%20G%206A44ZLQyX7XyQL2TZL%207%2D%23G%206B44%5BT%5D%20%20xZL%2031F83TZ4C%23%2D7%2DC42TT38F%2313%20LZx%20%20%5D=Brazilian%2DSamba=260=3",
       "ireal_file": "cwiczenia/major-7-9-4-parker/major-7-9-4-parker-ireal-pro.html"
+    },
+    {
+      "nr": 15,
+      "id": "dominant-13b9-pattern-1",
+      "title": "Dominant 13b9 - Pattern 1",
+      "progression": "II–V13♭9–I in all 12 keys, around the circle of fourths",
+      "details": "Minor triad on II → major triad on the 13th of V (13, ♭9, 3 – the half-whole scale's 13♭9 sound) → landing on I6/9 · alto sax (E♭) · iReal 200 BPM",
+      "date": "2026-12-13",
+      "publish": "2026-12-13T01:15:00+01:00",
+      "film": "20261213-dominant-13b9-pattern-1.mp4",
+      "poster": "cwiczenia/dominant-13b9-pattern-1/poster.jpg",
+      "pdf": {"Eb": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-sheet-music-bass.pdf"},
+      "audio": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-backing-track.m4a",
+      "ireal": "irealb://II%20%2D%20V13b9%20%2D%20I69=Kuzak%20Antoni==Medium%20Swing=C==1r34LbKcu79b31F%2D7%20G1%7CQyX96FZL9b31C7%20%2DG%7CQyX96CZL9b3%7CC%2D7%20D44T%7CX96bA9XyQ%7C31bE%207%2DbB%7C%7CQyX69bEZL9b31bB%207%2DFb9%2CLZ6bBZL%2D%23C%7CQ%2D7%20AbGZL%2C9b31bD%207%2Db%7CA%7CQyX96bDZL9b31b69XybE%7CQy6AZL93b9LZ7%2DB%7CQyX96EZL9b13B%207%2D%23F%7C%7CQyX96B%20E13b1%23F%2079XyQ%7C%7CE%2D7%20A13b9%2CLZD69XyQ%7CA%2D7%20D13b9LZG69XyQZ%20=Brazilian%2DPartido%20Alto=200=3",
+      "ireal_file": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-ireal-pro.html"
     }
   ]
 }

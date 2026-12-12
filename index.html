@@ -1033,7 +1033,7 @@
       `<a class="umore" href="#sklep">${esc(k.um)}</a></div>`;
   };
   window.sklepUpsell = karta => {
-    if (!karta || karta.classList.contains("zamek")) return;
+    if (!karta || !karta.classList.contains("card") || karta.classList.contains("zamek")) return;
     let u = karta.querySelector(".upsell");
     if (!u) { u = document.createElement("div"); u.className = "upsell"; (karta.querySelector(".body") || karta).append(u);
       try { window.goatcounter?.count?.({ path: `upsell-pokaz-${waluta}`, title: "Upsell · pokazany", event: true }); } catch (x) {} }

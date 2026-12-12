@@ -373,6 +373,32 @@
   .na-gore:hover, .na-gore:focus-visible { background: var(--kr); outline: none; }
   body.zaplacil .na-gore { bottom: calc(16px + env(safe-area-inset-bottom)); }
   @media (prefers-reduced-motion: reduce) { .na-gore { transition: opacity .15s; transform: none; } }
+  /* Sklep „Download all exercises” + upsell w karcie (12.12.2026) – Art déco: płaskie pola, złoto = kup, szmaragd = za darmo */
+  .sklep { margin: 22px 0 26px; padding: 20px 18px 18px; background: var(--paper); border: 2px solid var(--gold); }
+  .sklep .wolne, .upsell .u1 { margin: 0 0 14px; padding: 10px 12px; background: var(--em); color: var(--czern); font: 400 17px/1.3 var(--tyt); text-align: center; }
+  .sklep .wolne::before, .sklep .wolne::after { content: "◆"; font-size: 10px; vertical-align: 3px; margin: 0 8px; }
+  .sklep h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.1; color: var(--gold); }
+  .sklep .pod { margin: 0 0 14px; font-size: 15px; line-height: 1.4; }
+  .sklep .opcje { display: grid; gap: 10px; }
+  .sklep a.opcja { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px; text-decoration: none;
+    color: var(--ink); background: var(--cream); border: 2px solid var(--line); }
+  .sklep a.opcja.glowna { background: var(--gold); color: var(--czern); border-color: var(--gold); }
+  .sklep a.opcja:hover, .sklep a.opcja:focus-visible { background: var(--kr); color: var(--czern); border-color: var(--kr); outline: none; }
+  .sklep .on { font: 400 16px/1.15 var(--tyt); text-transform: uppercase; }
+  .sklep .co { grid-column: 1; font-size: 13px; line-height: 1.35; }
+  .sklep .opcja .gratis { font-weight: 700; }
+  .sklep .cena { grid-column: 2; grid-row: 1 / -1; text-align: right; font: 400 22px var(--tyt); white-space: nowrap; }
+  .sklep .cena s { display: block; font: 500 13px var(--txt); opacity: .7; }
+  .sklep .znaczek { display: inline-block; margin-left: 6px; padding: 2px 6px; font: 800 11px var(--txt); vertical-align: 2px; background: var(--czern); color: var(--gold); }
+  .sklep .info { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--grey); }
+  .upsell { flex-basis: 100%; width: 100%; margin: 14px 0 0; padding: 14px 14px 12px; border: 2px solid var(--gold); background: var(--cream); }
+  .upsell .u1 { margin-bottom: 8px; font-size: 15px; }
+  .upsell .u2 { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+  .upsell .ur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  body.ad .upsell a.ubuy { background: var(--gold); color: var(--czern); }
+  body.ad .upsell a.ubuy:hover, body.ad .upsell a.ubuy:focus-visible { background: var(--kr); }
+  .upsell a.ubuy s { opacity: .65; margin-right: 4px; }
+  .upsell a.umore { color: var(--gold); font-size: 14px; }
 </style>
 </head>
 <body class="ad">
@@ -386,6 +412,7 @@
     <select id="jezyk" class="jezyk" data-ta="lang" aria-label="Language"></select>
   </div>
   <div class="line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="sklep" id="sklep" aria-labelledby="sklep-t"></section>
   <div class="szukajka" role="search">
     <label for="szukaj" data-t="find">Find an exercise</label>
     <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
@@ -733,7 +760,7 @@
   const pokazHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); }
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepUpsell?.(el); }
   };
 
   const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })
@@ -958,6 +985,73 @@
     const c = cwiczenie(e.target); if (!c || sluchane.has(c.id)) return;
     sluchane.add(c.id); zlicz(c, "odsluch", "backing track (played on page)");
   }, true);
+  // Sklep „Download all exercises” (12.12.2026): 3 opcje, ceny wg waluty (jak „Buy me a reed”), Payment Links Stripe
+  // (planer/worker-sklep/linki.json w rolki-studio) + ?client_reference_id=<język> → język strony pobierania.
+  const SKLEP_LINKI = {"pln": {"paczka": "https://buy.stripe.com/dRm00k5l1egqg3ub9PfAc0F", "cwiczenia": "https://buy.stripe.com/bJe00k00H8W62cE6TzfAc0G", "skale": "https://buy.stripe.com/7sY3cwaFla0ag3u4LrfAc0H"}, "brl": {"paczka": "https://buy.stripe.com/28EbJ25l12xIdVm1zffAc0I", "cwiczenia": "https://buy.stripe.com/aFaeVe6p52xI8B25PvfAc0J", "skale": "https://buy.stripe.com/cNifZi14Ldcm8B26TzfAc0K"}, "usd": {"paczka": "https://buy.stripe.com/00w28saFlc8i04wcdTfAc0L", "cwiczenia": "https://buy.stripe.com/3cI9AU14La0adVm91HfAc0M", "skale": "https://buy.stripe.com/4gM8wQbJp8W6eZqgu9fAc0N"}, "eur": {"paczka": "https://buy.stripe.com/dRm14odRx5JU3gI5PvfAc0O", "cwiczenia": "https://buy.stripe.com/dRm4gA6p56NYeZqfq5fAc0P", "skale": "https://buy.stripe.com/fZudRabJpb4e3gIcdTfAc0Q"}, "jpy": {"paczka": "https://buy.stripe.com/5kQ00k8xdfku9F63HnfAc0R", "cwiczenia": "https://buy.stripe.com/aFa28s8xd1tEaJa6TzfAc0S", "skale": "https://buy.stripe.com/5kQ6oI4gX0pA6sUb9PfAc0T"}};
+  const SKLEP_CENY = { usd: [19, 17, 12], pln: [49, 45, 32], brl: [39.9, 34.9, 24.9], eur: [17, 15, 11], jpy: [2500, 2200, 1600] };
+  const sklepCena = n => ({ usd: `$${n}`, pln: `${n} zł`, brl: `R$ ${n.toFixed(2).replace(".", ",")}`, eur: `€${n}`, jpy: `¥${n.toLocaleString("en")}` }[waluta]);
+  const SKLEP_T = {
+    en: { u1: "Free – the sheet music and backing track are yours!", u2: "Want every exercise in one book, plus the scale book to practise with?", ub: "Get the bundle", um: "See all options", gr: "+ all backing tracks (ZIP) and the iReal Pro playlist – free", t: "Download all exercises", w: "All exercises are free – every PDF and backing track below, one by one.", pod: "You only pay if you want the scale book or all exercises in one download.", p: "Bundle", pc: "Exercise book + scale book", z: "Best value",
+      c: "Exercise book", cc: "Every exercise in one PDF – 5 editions: E♭, B♭, B♭ trumpet, C, bass clef", s: "Scale book", sc: "Scales in all 12 keys – 7 languages",
+      info: "Pay once – download for any instrument. Free updates with every new exercise. After payment you get your download page – bookmark it." },
+    pl: { u1: "Za darmo – nuty i podkład są Twoje!", u2: "Chcesz wszystkie ćwiczenia w jednej książce i do tego podręcznik skal do ćwiczenia?", ub: "Kup paczkę", um: "Zobacz wszystkie opcje", gr: "+ wszystkie podkłady (ZIP) i playlista iReal Pro – gratis", t: "Pobierz wszystkie ćwiczenia", w: "Wszystkie ćwiczenia są darmowe – każdy PDF i podkład poniżej, jedno po drugim.", pod: "Płacisz tylko wtedy, gdy chcesz podręcznik skal albo wszystkie ćwiczenia naraz, w jednym pobraniu.", p: "Paczka", pc: "Książka ćwiczeń + podręcznik skal", z: "Najtaniej",
+      c: "Książka ćwiczeń", cc: "Wszystkie ćwiczenia w jednym PDF – 5 wydań: E♭, B♭, trąbka B♭, C, klucz basowy", s: "Podręcznik skal", sc: "Skale we wszystkich 12 tonacjach – 7 języków",
+      info: "Płacisz raz – pobierasz na dowolny instrument. Aktualizacje z każdym nowym ćwiczeniem gratis. Po zapłacie dostajesz stronę pobierania – zapisz ją w zakładkach." },
+    pt: { u1: "Grátis – a partitura e o playback são seus!", u2: "Quer todos os exercícios num só livro, mais o livro de escalas para praticar?", ub: "Quero o pacote", um: "Ver todas as opções", gr: "+ todos os playbacks (ZIP) e a playlist do iReal Pro – grátis", t: "Baixe todos os exercícios", w: "Todos os exercícios são grátis – cada PDF e playback aqui embaixo, um por um.", pod: "Você só paga se quiser o livro de escalas ou todos os exercícios de uma vez, num único download.", p: "Pacote", pc: "Livro de exercícios + livro de escalas", z: "Melhor preço",
+      c: "Livro de exercícios", cc: "Todos os exercícios num só PDF – 5 edições: E♭, B♭, trompete B♭, C, clave de fá", s: "Livro de escalas", sc: "Escalas em todos os 12 tons – 7 idiomas",
+      info: "Pague uma vez – baixe para qualquer instrumento. Atualizações grátis a cada novo exercício. Depois do pagamento você recebe sua página de download – salve nos favoritos." },
+    es: { u1: "Gratis: la partitura y la pista son tuyas.", u2: "¿Quieres todos los ejercicios en un solo libro y además el libro de escalas para practicar?", ub: "Quiero el paquete", um: "Ver todas las opciones", gr: "+ todas las pistas (ZIP) y la playlist de iReal Pro – gratis", t: "Descarga todos los ejercicios", w: "Todos los ejercicios son gratis: cada PDF y pista aquí abajo, uno a uno.", pod: "Solo pagas si quieres el libro de escalas o todos los ejercicios de una vez, en una sola descarga.", p: "Paquete", pc: "Libro de ejercicios + libro de escalas", z: "Mejor precio",
+      c: "Libro de ejercicios", cc: "Todos los ejercicios en un solo PDF – 5 ediciones: E♭, B♭, trompeta B♭, C, clave de fa", s: "Libro de escalas", sc: "Escalas en los 12 tonos – 7 idiomas",
+      info: "Pagas una vez y descargas para cualquier instrumento. Actualizaciones gratis con cada ejercicio nuevo. Tras el pago recibes tu página de descarga: guárdala en favoritos." },
+    it: { u1: "Gratis: lo spartito e la base sono tuoi!", u2: "Vuoi tutti gli esercizi in un solo libro, più il libro delle scale per esercitarti?", ub: "Prendi il pacchetto", um: "Vedi tutte le opzioni", gr: "+ tutte le basi (ZIP) e la playlist iReal Pro – gratis", t: "Scarica tutti gli esercizi", w: "Tutti gli esercizi sono gratis: ogni PDF e base qui sotto, uno per uno.", pod: "Paghi solo se vuoi il libro delle scale o tutti gli esercizi in una volta, in un unico download.", p: "Pacchetto", pc: "Libro di esercizi + libro delle scale", z: "Più conveniente",
+      c: "Libro di esercizi", cc: "Tutti gli esercizi in un solo PDF – 5 edizioni: E♭, B♭, tromba B♭, C, chiave di basso", s: "Libro delle scale", sc: "Scale in tutte le 12 tonalità – 7 lingue",
+      info: "Paghi una volta e scarichi per qualsiasi strumento. Aggiornamenti gratuiti a ogni nuovo esercizio. Dopo il pagamento ricevi la tua pagina di download: salvala nei preferiti." },
+    fr: { u1: "Gratuit – la partition et le playback sont à vous !", u2: "Vous voulez tous les exercices dans un seul livre, plus le livre de gammes pour travailler ?", ub: "Prendre le pack", um: "Voir toutes les options", gr: "+ tous les playbacks (ZIP) et la playlist iReal Pro – offerts", t: "Télécharger tous les exercices", w: "Tous les exercices sont gratuits – chaque PDF et playback ci-dessous, un par un.", pod: "Vous ne payez que pour le livre de gammes ou pour tous les exercices d'un coup, en un seul téléchargement.", p: "Pack", pc: "Livre d'exercices + livre de gammes", z: "Meilleur prix",
+      c: "Livre d'exercices", cc: "Tous les exercices dans un seul PDF – 5 éditions : E♭, B♭, trompette B♭, C, clé de fa", s: "Livre de gammes", sc: "Gammes dans les 12 tonalités – 7 langues",
+      info: "Payez une fois, téléchargez pour n'importe quel instrument. Mises à jour gratuites à chaque nouvel exercice. Après le paiement, vous recevez votre page de téléchargement – ajoutez-la aux favoris." },
+    ja: { u1: "楽譜とバッキングトラックは無料です！", u2: "全エクササイズを1冊にまとめた本と、練習に役立つスケール本もいかがですか？", ub: "セットを購入", um: "すべてのオプションを見る", gr: "+ 全バッキングトラック（ZIP）とiReal Proプレイリスト – 無料", t: "全エクササイズをダウンロード", w: "エクササイズはすべて無料。下のPDFとバッキングトラックを1つずつどうぞ。", pod: "有料なのは、スケール本と、全エクササイズの一括ダウンロードだけです。", p: "セット", pc: "エクササイズ本 + スケール本", z: "お得",
+      c: "エクササイズ本", cc: "全エクササイズを1つのPDFに – 5版：E♭、B♭、B♭トランペット、C、ヘ音記号", s: "スケール本", sc: "全12キーのスケール – 7言語",
+      info: "一度の支払いで、どの楽器用でもダウンロードできます。新しいエクササイズが加わるたびに無料で更新。支払い後にダウンロードページが開きます。ブックマークしてください。" },
+  };
+  const sklep = document.getElementById("sklep");
+  const rysujSklep = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta], ref = `?client_reference_id=${jezyk}`;
+    const opcja = (co, nazwa, opis, cena, ekstra = "") => `<a class="opcja${co === "paczka" ? " glowna" : ""}" data-co="${co}" href="${l[co]}${ref}" rel="noopener">` +
+      `<span class="on">${esc(nazwa)}${co === "paczka" ? `<span class="znaczek">${esc(k.z)} −${Math.round((1 - c[0] / (c[1] + c[2])) * 100)}%</span>` : ""}</span>` +
+      `<span class="co">${esc(opis)}</span>${co !== "skale" ? `<span class="co gratis">${esc(k.gr)}</span>` : ""}<span class="cena">${ekstra}${esc(sklepCena(cena))}</span></a>`;
+    sklep.innerHTML = `<p class="wolne">${esc(k.w)}</p><h2 id="sklep-t">${esc(k.t)}</h2><p class="pod">${esc(k.pod)}</p><div class="opcje">` +
+      opcja("paczka", k.p, k.pc, c[0], `<s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s>`) + opcja("cwiczenia", k.c, k.cc, c[1]) + opcja("skale", k.s, k.sc, c[2]) +
+      `</div><p class="info">${esc(k.info)} · ${esc(WALUTY[waluta].jak)}</p>`;
+  };
+  // upsell w karcie ćwiczenia (12.12.2026): wejście z linku (np. wiadomość „PDF”: ?z=dm#<id>) albo klik w darmowy PDF
+  // → pod plikami: „za darmo” + paczka (cena, przekreślona suma) + link do wszystkich opcji (#sklep)
+  const upsellHTML = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta];
+    return `<p class="u1">${esc(k.u1)}</p><p class="u2">${esc(k.u2)}</p><div class="ur">` +
+      `<a class="btn ubuy" data-co="paczka" href="${l.paczka}?client_reference_id=${jezyk}" rel="noopener">${esc(k.ub)} ` +
+      `<small><s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s> ${esc(sklepCena(c[0]))}</small></a>` +
+      `<a class="umore" href="#sklep">${esc(k.um)}</a></div>`;
+  };
+  window.sklepUpsell = karta => {
+    if (!karta || karta.classList.contains("zamek")) return;
+    let u = karta.querySelector(".upsell");
+    if (!u) { u = document.createElement("div"); u.className = "upsell"; (karta.querySelector(".body") || karta).append(u);
+      try { window.goatcounter?.count?.({ path: `upsell-pokaz-${waluta}`, title: "Upsell · pokazany", event: true }); } catch (x) {} }
+    u.innerHTML = upsellHTML();
+  };
+  document.addEventListener("click", e => {
+    const pdf = e.target.closest(".card a.btn[download]");
+    if (pdf) setTimeout(() => window.sklepUpsell(pdf.closest(".card")), 400);
+    const kup = e.target.closest(".upsell a.ubuy");
+    if (kup) try { window.goatcounter?.count?.({ path: `upsell-paczka-${waluta}`, title: `Upsell · paczka (${waluta})`, event: true }); } catch (x) {}
+    const wiecej = e.target.closest(".upsell a.umore");
+    if (wiecej) { e.preventDefault(); sklep.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => u.innerHTML = upsellHTML());
+  rysujSklep();
+  wybor.addEventListener("change", () => { rysujSklep(); odswiezUpsell(); });
+  sklep.addEventListener("click", e => { const a = e.target.closest("a.opcja");
+    if (a) try { window.goatcounter?.count?.({ path: `sklep-${a.dataset.co}-${waluta}`, title: `Sklep · ${a.dataset.co} (${waluta})`, event: true }); } catch (x) {} });
 }
 </script>
 <script>

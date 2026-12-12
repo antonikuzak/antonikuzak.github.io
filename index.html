@@ -9,33 +9,39 @@
 <meta property="og:title" content="Free jazz improvisation exercises – Antoni Kuzak">
 <meta property="og:description" content="Sheet music (PDF) and backing tracks for jazz improvisation exercises – sax, trumpet, clarinet, bass and C instruments.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F2EBDD">
+<meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<!-- czcionki u siebie (10.12.2026, zamiast fonts.googleapis.com): szybciej, bez wysyłania danych do Google -->
-<link rel="preload" href="fonty/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonty/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- czcionki u siebie (od 10.12.2026; Art déco od 12.12.2026): Alfa Slab One + Work Sans (+ Edwin Bold tylko dla ♭ ♮ ♯) -->
+<link rel="preload" href="fonty/alfa-slab-one-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonty/work-sans-lat-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url(fonty/archivo-black-latin-400-normal.woff2) format("woff2");
+  @font-face { font-family: "Alfa Slab One"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(fonty/alfa-slab-one-lat.woff2) format("woff2");
     unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: "Archivo Black"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url(fonty/archivo-black-latin-ext-400-normal.woff2) format("woff2");
+  @font-face { font-family: "Alfa Slab One"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(fonty/alfa-slab-one-ext.woff2) format("woff2");
     unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-  @font-face { font-family: Montserrat; font-style: normal; font-weight: 100 900; font-display: swap;
-    src: url(fonty/montserrat-latin-wght-normal.woff2) format("woff2");
+  @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/work-sans-lat-wght.woff2) format("woff2");
     unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: Montserrat; font-style: normal; font-weight: 100 900; font-display: swap;
-    src: url(fonty/montserrat-latin-ext-wght-normal.woff2) format("woff2");
+  @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/work-sans-ext-wght.woff2) format("woff2");
     unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-  /* VOICE: Bauhaus – cream paper, black ink, red / blue / yellow blocks, geometric shapes (same world as the reels)
-     TYPE: Archivo Black for headings, Montserrat for buttons and labels, system sans for text.
-     Reguły „body.bauhaus” niżej to właściwy wygląd strony (klasa jest na stałe na elemencie body); wygląd doodle usunięty 6.12.2026. */
-  :root { --ink: #161616; --paper: #fff; --grey: #6b6b6b; --pink: #e58aa0; --yellow: #e8d152; --blue: #7899e9; --green: #a6d989; }
+  @font-face { font-family: "Edwin AD"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/edwin-bold-znaki.woff2) format("woff2"); unicode-range: U+266D-266F; }
+  /* WYGLĄD: Art déco (12.12.2026, jedyny styl – jak rolki, okładki, książki i tablica): czarne tło #111111, krem #F3EAD3,
+     złoto #D4A72C (marka i główne przyciski), szmaragd #2FA38A, koral #D0553A (drugi kolor – przyciski pomocnicze, akordy).
+     Kolor karty = rodzina akordu (Major szmaragd · Minor koral · Dominant złoto · Diminished jasny szmaragd · Blues krem).
+     Płaskie kanciaste pola, bez cieni i zaokrągleń. Czcionki: Alfa Slab One (tytuły) + Work Sans (reszta, 800 na etykietach).
+     Uwaga: w tej palecie --ink = krem (tekst), --cream = czerń (tło), --paper = ciemna powierzchnia karty, --czern = tekst na kolorze. */
+  :root { --ink: #F3EAD3; --paper: #1a1814; --grey: #b3a98f; --cream: #111111; --czern: #111111; --kr: #F3EAD3;
+          --gold: #D4A72C; --em: #2FA38A; --co: #D0553A; --lem: #91c6ae; --line: #3b362c;
+          --tyt: "Edwin AD", "Alfa Slab One", Georgia, serif; --txt: "Edwin AD", "Work Sans", system-ui, sans-serif; color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
   body { margin: 0; background: var(--paper); color: var(--ink);
          font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
-  h1, h2, .btn, .hand { font-family: "Archivo Black", Montserrat, sans-serif; font-weight: normal; }
+  h1, h2, .btn, .hand { font-family: var(--tyt); font-weight: normal; }
   h1 { font-size: clamp(34px, 7vw, 48px); line-height: 1.05; margin: 0 0 10px; }
   .lead { font-size: 17px; margin: 0 0 14px; max-width: 60ch; }
   .social { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
@@ -45,17 +51,17 @@
   .card { display: grid; grid-template-columns: 170px 1fr; grid-template-areas: "mini head" "mini body"; column-gap: 20px;
           align-items: start;
           border: 2.5px solid var(--ink); border-radius: 22px 8px 20px 10px; padding: 16px; margin-bottom: 26px;
-          box-shadow: 4px 5px 0 var(--accent, var(--pink)); scroll-margin-top: 20px; }
+          box-shadow: 4px 5px 0 var(--accent, var(--gold)); scroll-margin-top: 20px; }
   .card.hl { animation: hl 1.6s ease-out 1; }
   @keyframes hl { from { box-shadow: 4px 5px 0 var(--accent), 0 0 0 8px var(--accent); } }
   /* miniatura z linkiem do rolki: ikonka ▶ na środku */
   .card > .poster, .card > .rolka { grid-area: mini; }
   .rolka { position: relative; display: block; }
   .rolka::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%);
-    border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; box-shadow: 2px 3px 0 var(--accent, var(--pink));
+    border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; box-shadow: 2px 3px 0 var(--accent, var(--gold));
     background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23161616'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
-  .rolka:hover::after, .rolka:focus-visible::after { background-color: var(--accent, var(--pink)); }
-  .reel { display: inline-block; font-family: "Archivo Black", Montserrat, sans-serif; font-size: 19px; color: var(--ink); margin: -6px 0 14px; }
+  .rolka:hover::after, .rolka:focus-visible::after { background-color: var(--accent, var(--gold)); }
+  .reel { display: inline-block; font-family: var(--tyt); font-size: 19px; color: var(--ink); margin: -6px 0 14px; }
   .poster { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
   .head { grid-area: head; } .body { grid-area: body; }
   /* nuty: wybór instrumentu tuż obok przycisku pobierania (wspólny dla wszystkich kart) */
@@ -69,14 +75,14 @@
   .pdfrow .note { grid-column: 1 / -1; }
   .body .btn, .pdfrow select { min-height: 54px; }
   h2 { font-size: 30px; line-height: 1.1; margin: 0 0 4px; }
-  .prog { font-family: "Archivo Black", Montserrat, sans-serif; font-size: 21px; margin: 0 0 4px; }
+  .prog { font-family: var(--tyt); font-size: 21px; margin: 0 0 4px; }
   .meta { color: var(--grey); font-size: 14px; margin: 0 0 14px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px;
          font-size: 21px; color: var(--ink); text-decoration: none; background: var(--paper);
          border: 2.5px solid var(--ink); border-radius: 20px 6px 18px 7px; }
-  .btn:hover, .btn:focus-visible { background: var(--accent, var(--pink)); outline: none; }
-  .btn small { font-family: -apple-system, sans-serif; font-size: 12px; color: var(--grey); }
+  .btn:hover, .btn:focus-visible { background: var(--accent, var(--gold)); outline: none; }
+  .btn small { font-family: var(--txt); font-size: 12px; color: var(--grey); }
   audio { width: 100%; height: 40px; }
   .note { font-size: 13px; color: var(--grey); margin: 6px 0 10px; }
   .note a { color: var(--ink); }
@@ -84,15 +90,15 @@
   footer { font-size: 13px; color: var(--grey); border-top: 1.5px solid var(--ink); padding-top: 12px; margin-top: 10px; }
   .empty { color: var(--grey); }
   select.szukaj { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
-    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2.5 L10 10 L18 2' fill='none' stroke='%23161616' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 11px; }
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2.5 L10 10 L18 2' fill='none' stroke='%23D4A72C' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 11px; }
   .btn.off { color: var(--grey); border-style: dashed; cursor: default; }
   .btn.off:hover { background: var(--paper); }
   .podglad { display: block; width: fit-content; font-size: 13px; margin: 0 0 6px; padding: 1px 8px; border: 1.5px dashed var(--ink); border-radius: 10px; }
   .szukaj { display: block; width: 100%; font: inherit; font-size: 17px; min-height: 48px; padding: 10px 14px; margin: 0 0 22px;
             color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 18px 6px 16px 8px; }
-  .szukaj:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
-  .nr { display: inline-block; font-family: "Archivo Black", Montserrat, sans-serif; font-size: 17px; padding: 0 10px; margin-bottom: 6px;
-        border: 2px solid var(--ink); border-radius: 14px 5px 12px 6px; background: var(--accent, var(--pink)); }
+  .szukaj:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .nr { display: inline-block; font-family: var(--tyt); font-size: 17px; padding: 0 10px; margin-bottom: 6px;
+        border: 2px solid var(--ink); border-radius: 14px 5px 12px 6px; background: var(--accent, var(--gold)); }
   @media (max-width: 560px) {
     .card { grid-template-columns: 84px 1fr; grid-template-areas: "mini head" "body body"; column-gap: 14px; padding: 14px; }
     .head h2 { font-size: 25px; }
@@ -107,7 +113,7 @@
      samo znika po kilku sekundach (pauza, gdy kursor/palec na nim albo karta w tle) */
   .wsparcie { position: fixed; right: 18px; bottom: 18px; z-index: 10; width: 330px; padding: 14px 16px 16px;
     background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px 7px 18px 9px;
-    box-shadow: 4px 5px 0 var(--accent, var(--pink)); visibility: hidden; opacity: 0;
+    box-shadow: 4px 5px 0 var(--accent, var(--gold)); visibility: hidden; opacity: 0;
     transform: translateX(calc(100% + 40px)) rotate(1.5deg);
     transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), opacity .25s, visibility 0s .4s; }
   .wsparcie.widac { visibility: visible; opacity: 1; transform: rotate(-.6deg); transition-delay: 0s; }
@@ -116,8 +122,8 @@
   .wsparcie-btns { display: grid; gap: 8px; }
   .wsparcie .btn { width: 100%; justify-content: center; font-size: 21px; min-height: 48px; }
   .wsparcie .zamknij { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; padding: 0; cursor: pointer;
-    font: 26px/1 "Archivo Black", Montserrat, sans-serif; color: var(--ink); background: none; border: 0; border-radius: 50%; }
-  .wsparcie .zamknij:hover, .wsparcie .zamknij:focus-visible { background: var(--accent, var(--pink)); outline: none; }
+    font: 26px/1 var(--tyt); color: var(--ink); background: none; border: 0; border-radius: 50%; }
+  .wsparcie .zamknij:hover, .wsparcie .zamknij:focus-visible { background: var(--accent, var(--gold)); outline: none; }
   /* kreska pod spodem kurczy się – widać, że okienko zniknie samo */
   .wsparcie .czas { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 0; border-top: 2px solid var(--ink);
     border-radius: 50%; transform-origin: left; opacity: .35; }
@@ -129,9 +135,9 @@
     font-size: 14px; color: var(--grey); }
   .wsparcie .otwieram[hidden] { display: none; }
   .wsparcie .otwieram b { color: var(--ink); font-weight: 600; }
-  .wsparcie .teraz { min-height: 40px; padding: 2px 10px; cursor: pointer; font: 20px/1 "Archivo Black", Montserrat, sans-serif;
+  .wsparcie .teraz { min-height: 40px; padding: 2px 10px; cursor: pointer; font: 20px/1 var(--tyt);
     color: var(--ink); background: none; border: 0; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; }
-  .wsparcie .teraz:hover, .wsparcie .teraz:focus-visible { background: var(--accent, var(--pink)); outline: none; }
+  .wsparcie .teraz:hover, .wsparcie .teraz:focus-visible { background: var(--accent, var(--gold)); outline: none; }
   @media (max-width: 560px) {
     .wsparcie { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 12px 14px 14px;
       transform: translateY(calc(100% + 40px)); }
@@ -140,68 +146,69 @@
     .wsparcie p { font-size: 14px; margin-bottom: 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } .wsparcie { transition: opacity .2s, visibility 0s .2s; transform: none !important; } .wsparcie.widac .czas { animation: none; } }
-  /* ===== Wygląd „Bauhaus” (od 5.12.2026; od 6.12.2026 jedyny) */
-  body.bauhaus { --ink: #111; --paper: #FBF7EE; --grey: #555; --red: #B81D17; --bblue: #1B4A9C; --byellow: #F2B705; --cream: #F2EBDD;
-    background: var(--cream); font-family: Montserrat, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 500; }
-  body.bauhaus h1, body.bauhaus h2, body.bauhaus .nr, body.bauhaus .hand { font-family: "Archivo Black", Montserrat, sans-serif; font-weight: 400; text-transform: uppercase; }
-  body.bauhaus h1 { font-size: clamp(38px, 9vw, 68px); line-height: .95; margin-bottom: 16px; }
-  body.bauhaus h1::before { content: "LICK OF THE DAY"; display: block; width: fit-content; margin-bottom: 16px; padding: 8px 14px;
-    font-size: 15px; line-height: 1; letter-spacing: 2px; background: var(--ink); color: var(--cream); }
-  body.bauhaus .social { gap: 10px; }
-  body.bauhaus .social a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; font: 800 13px Montserrat, sans-serif;
-    letter-spacing: .5px; text-decoration: none; color: #fff; background: var(--red); }
-  body.bauhaus .social a:nth-child(2) { background: var(--bblue); }
-  body.bauhaus .social a.wspieraj { background: var(--byellow); color: var(--ink); }
-  body.bauhaus .social a[hidden] { display: none; }
+  /* ===== Wygląd strony (Art déco od 12.12.2026; reguły body.ad) */
+  body.ad { background: var(--cream); font-family: var(--txt); font-weight: 450; }
+  ::selection { background: var(--gold); color: var(--czern); }
+  body.ad h1, body.ad h2, body.ad .nr, body.ad .hand { font-family: var(--tyt); font-weight: 400; text-transform: uppercase; }
+  body.ad h1 { font-size: clamp(34px, 8.2vw, 62px); line-height: 1; margin-bottom: 16px; color: var(--gold); }
+  body.ad h1::before { content: "LICK OF THE DAY"; display: block; width: fit-content; margin-bottom: 16px; padding: 8px 14px;
+    font-size: 15px; line-height: 1; letter-spacing: 2px; background: var(--kr); color: var(--czern); font-family: var(--txt); font-weight: 800; }
+  body.ad .social { gap: 10px; }
+  body.ad .social a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; font: 800 13px var(--txt);
+    letter-spacing: .5px; text-decoration: none; color: var(--czern); background: var(--co); }
+  body.ad .social a:nth-child(2) { background: var(--em); }
+  body.ad .social a.wspieraj { background: var(--gold); color: var(--czern); }
+  body.ad .social a[hidden] { display: none; }
   /* pas kształtów zamiast odręcznej kreski: koło, kwadrat, trójkąt, belka */
-  body.bauhaus .line { height: 56px; border: 0; border-radius: 0; transform: none; margin: 0 0 26px;
-    background: radial-gradient(circle at 28px 28px, var(--red) 27.5px, transparent 28px) 0 0 / 56px 56px no-repeat,
-      linear-gradient(var(--bblue), var(--bblue)) 68px 0 / 56px 56px no-repeat,
-      linear-gradient(to top left, var(--byellow) 50%, transparent 50.5%) 136px 0 / 56px 56px no-repeat,
+  body.ad .line { height: 56px; border: 0; border-radius: 0; transform: none; margin: 0 0 26px;
+    background: radial-gradient(circle at 28px 28px, var(--co) 27.5px, transparent 28px) 0 0 / 56px 56px no-repeat,
+      linear-gradient(var(--em), var(--em)) 68px 0 / 56px 56px no-repeat,
+      linear-gradient(to top left, var(--gold) 50%, transparent 50.5%) 136px 0 / 56px 56px no-repeat,
       linear-gradient(var(--ink), var(--ink)) 204px 23px / calc(100% - 204px) 10px no-repeat; }
-  body.bauhaus label.hand { font-size: 18px !important; display: block; margin-bottom: 6px; }
-  body.bauhaus .szukaj { border: 3px solid var(--ink); border-radius: 0; font-weight: 700; }
-  body.bauhaus .szukaj:focus-visible { outline-color: var(--bblue); }
-  body.bauhaus .card { position: relative; overflow: hidden; border: 3px solid var(--ink); border-radius: 0; box-shadow: none; background: var(--paper); --bh: var(--red); }
-  body.bauhaus .card[data-k="1"] { --bh: var(--bblue); }
-  body.bauhaus .card[data-k="2"] { --bh: var(--byellow); }
-  body.bauhaus .card.hl { animation: bhhl 1.6s ease-out 1; }
+  body.ad label.hand { font-size: 18px !important; display: block; margin-bottom: 6px; }
+  body.ad .szukaj { border: 2px solid var(--line); border-radius: 0; font-weight: 600; background-color: var(--paper); }
+  body.ad .szukaj:focus-visible { outline: 0; border-color: var(--gold); }
+  body.ad .card { position: relative; overflow: hidden; border: 0; border-top: 6px solid var(--bh); border-radius: 0; box-shadow: none; background: var(--paper); --bh: var(--em); }
+  body.ad .card.hl { animation: bhhl 1.6s ease-out 1; }
   @keyframes bhhl { from { box-shadow: 0 0 0 8px var(--bh); } }
-  /* kształt ćwiczenia w prawym górnym rogu karty (obok pasa „EXERCISE N”) */
-  body.bauhaus .card::after { content: ""; position: absolute; top: 0; right: 0; width: 46px; height: 46px; background: var(--bh); border-radius: 0 0 0 46px; }
-  body.bauhaus .card[data-k="1"]::after { top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; }
-  body.bauhaus .card[data-k="2"]::after { clip-path: polygon(0 0, 100% 0, 100% 100%); border-radius: 0; }
-  body.bauhaus .nr { border: 0; border-radius: 0; padding: 6px 10px; font-size: 13px; line-height: 1; letter-spacing: 2px; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
-  body.bauhaus .podglad { border-radius: 0; font-weight: 700; }
-  body.bauhaus .head { padding-right: 34px; }
-  body.bauhaus h2 { font-size: 28px; line-height: 1; margin-bottom: 6px; }
-  body.bauhaus .prog { font: 800 14px/1.3 Montserrat, sans-serif; letter-spacing: .5px; color: var(--red); }
-  body.bauhaus .meta { font-size: 13px; }
-  body.bauhaus .reel { font: 800 13px Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; margin: 0 0 14px; }
-  body.bauhaus .poster { border: 3px solid var(--ink); border-radius: 0; }
-  body.bauhaus .rolka::after { border: 0; border-radius: 50%; box-shadow: none;
-    background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23F2EBDD'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
-  body.bauhaus .rolka:hover::after, body.bauhaus .rolka:focus-visible::after { background-color: var(--red); }
-  body.bauhaus .nuty .hand { font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
-  body.bauhaus .btn { font: 800 14px/1.15 Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; border: 3px solid var(--ink); border-radius: 999px; background: var(--cream); }
-  body.bauhaus .btn small { font: 700 11px Montserrat, sans-serif; text-transform: none; letter-spacing: 0; color: inherit; opacity: .75; }
-  body.bauhaus .btn:hover, body.bauhaus .btn:focus-visible { background: var(--ink); color: var(--cream); }
-  body.bauhaus .btn.off, body.bauhaus .btn.off:hover { background: var(--paper); color: var(--grey); }
-  body.bauhaus footer { border-top: 3px solid var(--ink); font-weight: 700; color: var(--ink); }
-  body.bauhaus .wsparcie, body.bauhaus .wsparcie.widac { border: 0; border-radius: 0; box-shadow: none; background: var(--ink); color: var(--cream); }
-  body.bauhaus .wsparcie { transform: translateX(calc(100% + 40px)); }
-  body.bauhaus .wsparcie.widac { transform: none; }
-  body.bauhaus .wsparcie .tytul { font-size: 19px; }
-  body.bauhaus .wsparcie .btn { font-size: 15px; border-color: var(--byellow); background: var(--byellow); color: var(--ink); border-radius: 0; }
-  body.bauhaus .wsparcie .btn:hover, body.bauhaus .wsparcie .btn:focus-visible { background: var(--cream); border-color: var(--cream); color: var(--ink); }
-  body.bauhaus .wsparcie .zamknij, body.bauhaus .wsparcie .teraz { font-family: Montserrat, sans-serif; font-weight: 800; color: var(--cream); }
-  body.bauhaus .wsparcie .teraz { font-size: 14px; text-transform: uppercase; }
-  body.bauhaus .wsparcie .zamknij:hover, body.bauhaus .wsparcie .zamknij:focus-visible, body.bauhaus .wsparcie .teraz:hover, body.bauhaus .wsparcie .teraz:focus-visible { background: var(--red); }
-  body.bauhaus .wsparcie .otwieram { color: var(--cream); } body.bauhaus .wsparcie .otwieram b { color: var(--byellow); }
-  body.bauhaus .wsparcie .czas { border-top: 4px solid var(--byellow); border-radius: 0; opacity: 1; left: 0; right: 0; bottom: 0; }
+  /* kształt déco w prawym górnym rogu karty (kolor rodziny): łuki · wachlarz · schodki – wg numeru ćwiczenia */
+  body.ad .card::after { content: ""; position: absolute; top: 0; right: 0; width: 48px; height: 48px;
+    background: repeating-radial-gradient(circle at 100% 0, var(--bh) 0 4px, transparent 4px 9px);
+    -webkit-mask: radial-gradient(circle at 100% 0, #000 47.5px, transparent 48px); mask: radial-gradient(circle at 100% 0, #000 47.5px, transparent 48px); }
+  body.ad .card[data-k="1"]::after { background: repeating-conic-gradient(from 180deg at 100% 0, var(--bh) 0 9deg, transparent 9deg 18deg); }
+  body.ad .card[data-k="2"]::after { -webkit-mask: none; mask: none; background: var(--bh);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 67% 100%, 67% 67%, 33% 67%, 33% 33%, 0 33%); }
+  body.ad .nr { border: 0; border-radius: 0; padding: 6px 10px; font-size: 13px; line-height: 1; letter-spacing: 2px; background: var(--kr); color: var(--czern); margin-bottom: 8px; }
+  body.ad .podglad { border-radius: 0; font-weight: 700; }
+  body.ad .head { padding-right: 34px; }
+  body.ad h2 { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+  body.ad .prog { font: 800 15px/1.3 var(--txt); letter-spacing: .5px; color: var(--co); }
+  body.ad .meta { font-size: 13px; }
+  body.ad .reel { font: 800 13px var(--txt); letter-spacing: .5px; text-transform: uppercase; margin: 0 0 14px; color: var(--gold); }
+  body.ad .poster { border: 0; border-radius: 0; }
+  body.ad .rolka::after { border: 0; border-radius: 0; box-shadow: none;
+    background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23111111'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
+  body.ad .rolka:hover::after, body.ad .rolka:focus-visible::after { background-color: var(--co); }
+  body.ad .nuty .hand { font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
+  body.ad .btn { font: 800 14px/1.15 var(--txt); letter-spacing: .5px; text-transform: uppercase; border: 0; border-radius: 0; background: var(--co); color: var(--czern); }
+  body.ad .btn small { font: 700 11px var(--txt); text-transform: none; letter-spacing: 0; color: inherit; opacity: .75; }
+  body.ad .btn:hover, body.ad .btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .btn.off, body.ad .btn.off:hover { background: none; color: var(--grey); border: 2px dashed var(--line); }
+  body.ad footer { border-top: 3px solid var(--gold); font-weight: 600; color: var(--grey); }
+  body.ad .wsparcie, body.ad .wsparcie.widac { border: 2px solid var(--gold); border-radius: 0; box-shadow: none; background: var(--paper); color: var(--kr); }
+  body.ad .wsparcie { transform: translateX(calc(100% + 40px)); }
+  body.ad .wsparcie.widac { transform: none; }
+  body.ad .wsparcie .tytul { font-size: 19px; }
+  body.ad .wsparcie .btn { font-size: 15px; background: var(--gold); color: var(--czern); border-radius: 0; }
+  body.ad .wsparcie .btn:hover, body.ad .wsparcie .btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .wsparcie .zamknij, body.ad .wsparcie .teraz { font-family: var(--txt); font-weight: 800; color: var(--kr); border-radius: 0; }
+  body.ad .wsparcie .teraz { font-size: 14px; text-transform: uppercase; }
+  body.ad .wsparcie .zamknij:hover, body.ad .wsparcie .zamknij:focus-visible, body.ad .wsparcie .teraz:hover, body.ad .wsparcie .teraz:focus-visible { background: var(--co); }
+  body.ad .wsparcie .otwieram { color: var(--kr); } body.ad .wsparcie .otwieram b { color: var(--gold); }
+  body.ad .wsparcie .czas { border-top: 4px solid var(--gold); border-radius: 0; opacity: 1; left: 0; right: 0; bottom: 0; }
   @media (max-width: 560px) {
-    body.bauhaus .head h2 { font-size: 23px; } body.bauhaus .head .prog { font-size: 13px; }
-    body.bauhaus .wsparcie { transform: translateY(calc(100% + 40px)); } body.bauhaus .wsparcie.widac { transform: none; }
+    body.ad .head h2 { font-size: 23px; } body.ad .head .prog { font-size: 13px; }
+    body.ad .wsparcie { transform: translateY(calc(100% + 40px)); } body.ad .wsparcie.widac { transform: none; }
   }
 
   /* ===== „Buy me a reed” (od 6.12.2026): 4 kafelki (Applause – Free / Reed / Mouthpiece / Saxophone) zamiast odliczania,
@@ -211,159 +218,164 @@
   .ile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
   .wsparcie.bezzera .ile { grid-template-columns: repeat(3, 1fr); } .wsparcie.bezzera .ile .zero { display: none; }
   .ile button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 92px; padding: 8px 2px; cursor: pointer;
-    font: 800 10.5px/1.1 Montserrat, sans-serif; letter-spacing: .3px; text-transform: uppercase;
-    color: var(--ink); background: var(--byellow); border: 2px solid var(--byellow); border-radius: 0; }
+    font: 800 10.5px/1.1 var(--txt); letter-spacing: .3px; text-transform: uppercase;
+    color: var(--czern); background: var(--gold); border: 2px solid var(--gold); border-radius: 0; }
   .ile button svg { height: 26px; width: auto; max-width: 100%; }
   .ile .brawa { font-size: 22px; line-height: 26px; filter: grayscale(1) brightness(1.6); }
-  .ile button b { font: 400 16px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 0; text-transform: none; }
+  .ile button b { font: 400 16px/1 var(--tyt); letter-spacing: 0; text-transform: none; }
   /* szersze okienko (6.12 23:11): nazwy kafelków w jednej linii; na wąskim telefonie mniejsze litery */
   .wsparcie { width: 480px; } .ile { gap: 8px; } .ile button span { white-space: nowrap; }
   .ile button { font-size: 12px; }
   @media (max-width: 560px) { .wsparcie { width: auto; } .ile { gap: 6px; } .ile button { font-size: 10px; letter-spacing: 0; } }
   @media (max-width: 370px) { .ile button { font-size: 9px; } }
-  .ile button:hover, .ile button:focus-visible { background: var(--cream); border-color: var(--cream); outline: none; }
-  .ile button.zero { color: var(--cream); background: none; border-color: #6a6a6a; }
-  .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--cream); background: none; }
+  .ile button:hover, .ile button:focus-visible { background: var(--kr); border-color: var(--kr); outline: none; }
+  .ile button.zero { color: var(--kr); background: none; border-color: var(--line); }
+  .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--kr); background: none; }
   .wsparcie.widac .ile button:nth-child(2) svg { transform-origin: 50% 90%; animation: drgnij .7s ease-in-out 1s 1; }
   @keyframes drgnij { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-7deg); } 100% { transform: none; } }
   /* kafelek „własna kwota” (11.12.2026): szeroki pas pod kafelkami, Stripe z kwotą wpisywaną przez wpłacającego */
   .ile button.wlasna { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 10px; min-height: 50px; padding: 8px 12px;
-    color: var(--byellow); background: none; border: 2px dashed var(--byellow); }
+    color: var(--gold); background: none; border: 2px dashed var(--gold); }
   .ile button.wlasna svg { height: 22px; }
   .ile button.wlasna b { font-size: 15px; text-transform: uppercase; }
   .ile button.wlasna span { opacity: .8; }
-  .ile button.wlasna:hover, .ile button.wlasna:focus-visible { color: var(--ink); background: var(--byellow); border-style: solid; }
+  .ile button.wlasna:hover, .ile button.wlasna:focus-visible { color: var(--czern); background: var(--gold); border-style: solid; }
   .wsparcie .jak { margin: 6px 0 0; font-size: 11px; text-align: center; letter-spacing: .4px; opacity: .65; }
   .pasek { display: flex; align-items: center; justify-content: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: 100%;
     min-height: 76px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); cursor: pointer; text-align: left;
-    border: 0; border-top: 4px solid var(--ink); color: var(--ink); background: var(--byellow); font-family: Montserrat, sans-serif; }
+    border: 0; border-top: 3px solid var(--czern); color: var(--czern); background: var(--gold); font-family: var(--txt); }
   .pasek svg { height: 40px; width: auto; flex: none; }
   .pasek .t { display: grid; gap: 3px; }
-  .pasek .t b { font: 400 20px/1 "Archivo Black", Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
-  .pasek .t small { font: 700 12px/1.25 Montserrat, sans-serif; }
-  .pasek .od { flex: none; padding: 9px 12px; font: 800 13px/1 Montserrat, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: var(--cream); background: var(--ink); }
-  .pasek:hover .od, .pasek:focus-visible .od { background: var(--red); }
+  .pasek .t b { font: 400 20px/1 var(--tyt); text-transform: uppercase; letter-spacing: .5px; }
+  .pasek .t small { font: 700 12px/1.25 var(--txt); }
+  .pasek .od { flex: none; padding: 9px 12px; font: 800 13px/1 var(--txt); letter-spacing: .5px; text-transform: uppercase; color: var(--kr); background: var(--czern); }
+  .pasek:hover .od, .pasek:focus-visible .od { background: var(--co); }
   body.okno .pasek, body.zaplacil .pasek { display: none; }
   .wrap { padding-bottom: 120px; }
   @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
   /* dymek „ile to trwa” (9.12.2026): delikatna prośba nad kafelkami, wyskakuje chwilę po otwarciu okienka */
-  .wsparcie .dymek { position: relative; margin: 2px 0 14px; padding: 10px 12px 11px; color: var(--ink); background: var(--cream);
-    border-radius: 14px; opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 18% 100%; }
-  .wsparcie .dymek::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--cream); }
-  .wsparcie .dymek b { display: block; margin: 0 0 3px; font: 400 14px/1.2 "Archivo Black", Montserrat, sans-serif; letter-spacing: .2px; }
-  .wsparcie .dymek span { display: block; font: 500 13px/1.42 Montserrat, sans-serif; }
+  .wsparcie .dymek { position: relative; margin: 2px 0 14px; padding: 10px 12px 11px; color: var(--czern); background: var(--kr);
+    border-radius: 0; opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 18% 100%; }
+  .wsparcie .dymek::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--kr); }
+  .wsparcie .dymek b { display: block; margin: 0 0 3px; font: 400 14px/1.2 var(--tyt); letter-spacing: .2px; }
+  .wsparcie .dymek span { display: block; font: 500 13px/1.42 var(--txt); }
   .wsparcie.widac .dymek { animation: dymek .45s cubic-bezier(.2,.8,.3,1) .7s forwards; }
   @keyframes dymek { to { opacity: 1; transform: none; } }
   .wsparcie.dzieki .dymek { display: none; }
   @media (prefers-reduced-motion: reduce) { .wsparcie.widac .dymek { animation: none; opacity: 1; transform: none; } }
   /* Early access (7.12.2026): ćwiczenie do 24 h przed publikacją rolki – karta zablokowana; „zapłacił” (reed, 30 dni) widzi całość */
-  body.bauhaus .card.zamek .poster { filter: blur(7px) grayscale(1); opacity: .55; }
-  body.bauhaus .card.zamek .mini { grid-area: mini; position: relative; overflow: hidden; border: 3px solid var(--ink); align-self: start; }
-  body.bauhaus .card.zamek .mini .poster { border: 0; transform: scale(1.15); }
-  body.bauhaus .card.zamek .mini svg { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%, -50%); color: var(--ink); }
-  body.bauhaus .card.zamek .mgla { filter: blur(5px); opacity: .45; user-select: none; pointer-events: none; }
-  body.bauhaus .card.zamek .btn.duch { border-style: dashed; color: var(--grey); opacity: .5; cursor: default; pointer-events: none; }
-  body.bauhaus .odlicz { display: block; width: fit-content; font: 400 13px/1 "Archivo Black", Montserrat, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; margin: 0 0 12px; background: var(--byellow); color: var(--ink); }
+  body.ad .card.zamek .poster { filter: blur(7px) grayscale(1); opacity: .55; }
+  body.ad .card.zamek .mini { grid-area: mini; position: relative; overflow: hidden; border: 0; align-self: start; }
+  body.ad .card.zamek .mini .poster { border: 0; transform: scale(1.15); }
+  body.ad .card.zamek .mini svg { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%, -50%); color: var(--ink); }
+  body.ad .card.zamek .mgla { filter: blur(5px); opacity: .45; user-select: none; pointer-events: none; }
+  body.ad .card.zamek .btn.duch { background: none; border: 2px dashed var(--line); color: var(--grey); opacity: .6; cursor: default; pointer-events: none; }
+  body.ad .odlicz { display: block; width: fit-content; font: 400 13px/1 var(--tyt); letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; margin: 0 0 12px; background: var(--gold); color: var(--czern); }
   /* dotyk (8.12): natychmiastowa odpowiedź, jeden przycisk główny, potwierdzenie pobrania */
-  body.bauhaus .btn { transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  body.bauhaus a.btn:active { transform: scale(.96); background: var(--ink); color: var(--cream); }
-  body.bauhaus .pobierz a.btn { background: var(--ink); color: var(--cream); }
-  body.bauhaus .pobierz a.btn:hover, body.bauhaus .pobierz a.btn:focus-visible { background: var(--red); color: var(--cream); }
-  body.bauhaus a.btn.poszlo, body.bauhaus .pobierz a.btn.poszlo { background: var(--accent, var(--red)); color: var(--ink); }
-  body.bauhaus a.btn.poszlo::before { content: "\2713"; font-size: 18px; line-height: 1; }
-  body.bauhaus .reel { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 6px; }
-  @media (prefers-reduced-motion: reduce) { body.bauhaus .btn { transition: none; } body.bauhaus a.btn:active { transform: none; } }
-  body.bauhaus .btn.early { width: 100%; justify-content: center; background: var(--ink); color: var(--cream); margin-bottom: 8px; }
-  body.bauhaus .btn.early:hover, body.bauhaus .btn.early:focus-visible { background: var(--red); color: var(--cream); }
-  body.bauhaus .wczesniej { background: var(--red) !important; }
+  body.ad .btn { transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body.ad a.btn:active { transform: scale(.96); background: var(--kr); color: var(--czern); }
+  body.ad .pobierz a.btn { background: var(--gold); color: var(--czern); }
+  body.ad .pobierz a.btn:hover, body.ad .pobierz a.btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad a.btn.poszlo, body.ad .pobierz a.btn.poszlo { background: var(--accent, var(--gold)); color: var(--czern); }
+  body.ad a.btn.poszlo::before { content: "\2713"; font-size: 18px; line-height: 1; }
+  body.ad .reel { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 6px; }
+  @media (prefers-reduced-motion: reduce) { body.ad .btn { transition: none; } body.ad a.btn:active { transform: none; } }
+  body.ad .btn.early { width: 100%; justify-content: center; background: var(--gold); color: var(--czern); margin-bottom: 8px; }
+  body.ad .btn.early:hover, body.ad .btn.early:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .wczesniej { background: var(--co) !important; }
   /* wybór języka (7.12.2026) */
-  .jezyk { font: 700 14px/1 Montserrat, sans-serif; padding: 7px 8px; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 0; cursor: pointer; }
+  .jezyk { font: 700 14px/1 var(--txt); padding: 7px 8px; color: var(--ink); background: none; border: 2px solid var(--line); border-radius: 0; cursor: pointer; }
   /* mikroanimacje (8.12, podgląd): okienko wyrasta z przycisku, bez sprężynowania; ✓ z pulsem; karty wchodzą po kolei */
-  body.bauhaus a.btn:active { transform: scale(.93); }
-  body.bauhaus .wsparcie, body.bauhaus .wsparcie.widac { transform-origin: var(--ox, 100%) var(--oy, 100%); }
-  body.bauhaus .wsparcie { transform: scale(.4); opacity: 0; transition: transform .28s cubic-bezier(.5, 0, .75, 0), opacity .28s ease-in, visibility 0s .28s; }
-  body.bauhaus .wsparcie.widac { transform: none; opacity: 1; transition: transform .4s cubic-bezier(.23, 1, .32, 1), opacity .3s ease-out, visibility 0s 0s; }
-  @media (max-width: 560px) { body.bauhaus .wsparcie { transform: scale(.4); } body.bauhaus .wsparcie.widac { transform: none; } }
-  body.bauhaus a.btn.poszlo { animation: puls .5s ease-out; }
-  body.bauhaus a.btn.poszlo::before { font-size: 24px; animation: ikona .45s ease-out; }
+  body.ad a.btn:active { transform: scale(.93); }
+  body.ad .wsparcie, body.ad .wsparcie.widac { transform-origin: var(--ox, 100%) var(--oy, 100%); }
+  body.ad .wsparcie { transform: scale(.4); opacity: 0; transition: transform .28s cubic-bezier(.5, 0, .75, 0), opacity .28s ease-in, visibility 0s .28s; }
+  body.ad .wsparcie.widac { transform: none; opacity: 1; transition: transform .4s cubic-bezier(.23, 1, .32, 1), opacity .3s ease-out, visibility 0s 0s; }
+  @media (max-width: 560px) { body.ad .wsparcie { transform: scale(.4); } body.ad .wsparcie.widac { transform: none; } }
+  body.ad a.btn.poszlo { animation: puls .5s ease-out; }
+  body.ad a.btn.poszlo::before { font-size: 24px; animation: ikona .45s ease-out; }
   @keyframes puls { 35% { transform: scale(1.12); } }
   @keyframes ikona { from { opacity: 0; filter: blur(8px); transform: scale(2.2); } }
-  body.bauhaus .pobierz .btn.nowy { animation: nowy .4s ease-out; }
+  body.ad .pobierz .btn.nowy { animation: nowy .4s ease-out; }
   @keyframes nowy { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
-  body.bauhaus #lista.wejscie > .card { animation: wejscie .6s cubic-bezier(.23, 1, .32, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+  body.ad #lista.wejscie > .card { animation: wejscie .6s cubic-bezier(.23, 1, .32, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
   @keyframes wejscie { from { opacity: 0; transform: translateY(48px); } }
   @media (prefers-reduced-motion: reduce) {
-    body.bauhaus .wsparcie, body.bauhaus .wsparcie.widac { transform: none !important; transition: opacity .15s, visibility 0s .15s; }
-    body.bauhaus a.btn.poszlo, body.bauhaus a.btn.poszlo::before, body.bauhaus .pobierz .btn.nowy, body.bauhaus #lista.wejscie > .card { animation: none; }
+    body.ad .wsparcie, body.ad .wsparcie.widac { transform: none !important; transition: opacity .15s, visibility 0s .15s; }
+    body.ad a.btn.poszlo, body.ad a.btn.poszlo::before, body.ad .pobierz .btn.nowy, body.ad #lista.wejscie > .card { animation: none; }
   }
   /* ===== 10.12.2026 – poprawki z Modern Web Guidance ===== */
   /* 1. „Buy me a reed” jako natywny <dialog> (showModal): pozycja jak dotąd – z boku na komputerze, na dole na telefonie */
   dialog.wsparcie { inset: auto 18px 18px auto; margin: 0; max-width: calc(100vw - 36px); max-height: calc(100dvh - 36px); overflow: auto; color: inherit; }
   dialog.wsparcie:focus { outline: none; }
-  body.bauhaus dialog.wsparcie { color: var(--cream); }
+  body.ad dialog.wsparcie { color: var(--kr); }
   dialog.wsparcie::backdrop { background: rgb(17 17 17 / 0); transition: background-color .3s ease-out; }
-  dialog.wsparcie.widac::backdrop { background: rgb(17 17 17 / .35); }
+  dialog.wsparcie.widac::backdrop { background: rgb(0 0 0 / .6); }
   @media (max-width: 560px) { dialog.wsparcie { inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px; max-width: none; } }
   @media (prefers-reduced-motion: reduce) { dialog.wsparcie::backdrop { transition-duration: .1s; } }
 
   /* 3b. Pas kształtów: każdy kształt osobno, przy przewijaniu przesuwają się w różnym tempie (tylko ozdoba – bez zapasu) */
-  body.bauhaus .line { position: relative; background: none; overflow: visible; }
-  body.bauhaus .line i { position: absolute; top: 0; width: 56px; height: 56px; }
-  body.bauhaus .line i:nth-child(1) { left: 0; border-radius: 50%; background: var(--red); }
-  body.bauhaus .line i:nth-child(2) { left: 68px; background: var(--bblue); }
-  body.bauhaus .line i:nth-child(3) { left: 136px; background: var(--byellow); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-  body.bauhaus .line i:nth-child(4) { left: 204px; right: 0; width: auto; top: 23px; height: 10px; background: var(--ink); transform-origin: right; }
+  body.ad .line { position: relative; background: none; overflow: visible; }
+  body.ad .line i { position: absolute; top: 0; width: 56px; height: 56px; }
+  body.ad .line i:nth-child(1) { left: 0; border-radius: 50%;
+    background: radial-gradient(circle, var(--co) 0 9px, transparent 9.5px), repeating-conic-gradient(var(--co) 0 10deg, transparent 10deg 30deg);
+    -webkit-mask: radial-gradient(circle, #000 27.5px, transparent 28px); mask: radial-gradient(circle, #000 27.5px, transparent 28px); }
+  body.ad .line i:nth-child(2) { left: 68px; background: var(--em);
+    clip-path: polygon(0 100%, 0 70%, 16% 70%, 16% 40%, 33% 40%, 33% 10%, 67% 10%, 67% 40%, 84% 40%, 84% 70%, 100% 70%, 100% 100%); }
+  body.ad .line i:nth-child(3) { left: 136px;
+    background: repeating-radial-gradient(circle at 0 100%, var(--gold) 0 5px, transparent 5px 10px); -webkit-mask: radial-gradient(circle at 0 100%, #000 55.5px, transparent 56px); mask: radial-gradient(circle at 0 100%, #000 55.5px, transparent 56px); }
+  body.ad .line i:nth-child(4) { left: 204px; right: 0; width: auto; top: 20px; height: 16px; transform-origin: right;
+    border-block: 4px solid var(--gold); background: linear-gradient(var(--gold), var(--gold)) 0 50% / 100% 2px no-repeat; }
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @media (prefers-reduced-motion: no-preference) {
-      body.bauhaus .line i { animation: linear both; animation-timeline: scroll(root); animation-range: 0 55vh; }
-      body.bauhaus .line i:nth-child(1) { animation-name: pas1; }
-      body.bauhaus .line i:nth-child(2) { animation-name: pas2; }
-      body.bauhaus .line i:nth-child(3) { animation-name: pas3; }
-      body.bauhaus .line i:nth-child(4) { animation-name: pas4; }
+      body.ad .line i { animation: linear both; animation-timeline: scroll(root); animation-range: 0 55vh; }
+      body.ad .line i:nth-child(1) { animation-name: pas1; }
+      body.ad .line i:nth-child(2) { animation-name: pas2; }
+      body.ad .line i:nth-child(3) { animation-name: pas3; }
+      body.ad .line i:nth-child(4) { animation-name: pas4; }
     }
   }
-  @keyframes pas1 { to { transform: translateX(10px); } }
-  @keyframes pas2 { to { transform: translateX(34px) rotate(90deg); } }
-  @keyframes pas3 { to { transform: translateX(60px) rotate(-90deg); } }
+  @keyframes pas1 { to { transform: translateX(10px) rotate(120deg); } }
+  @keyframes pas2 { to { transform: translateX(34px); } }
+  @keyframes pas3 { to { transform: translateX(60px); } }
   @keyframes pas4 { to { transform: scaleX(.6); } }
 
-  /* 4. Listy wyboru (język, instrument) w stylu Bauhaus – Chrome / Edge / Safari 27; inne przeglądarki: zwykła lista */
+  /* 4. Listy wyboru (język, instrument) w stylu strony – Chrome / Edge / Safari 27; inne przeglądarki: zwykła lista */
   @supports (appearance: base-select) {
-    body.bauhaus select.jezyk, body.bauhaus select.jezyk::picker(select),
-    body.bauhaus select.instr, body.bauhaus select.instr::picker(select) { appearance: base-select; }
-    body.bauhaus select.instr { background-image: none; display: flex; align-items: center; padding-right: 14px; }
-    body.bauhaus select.jezyk { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 10px; border-width: 3px; }
-    body.bauhaus select.jezyk::picker-icon, body.bauhaus select.instr::picker-icon { color: var(--ink); transition: rotate .2s; }
-    body.bauhaus select:open::picker-icon { rotate: 180deg; }
-    body.bauhaus select.jezyk::picker(select), body.bauhaus select.instr::picker(select) {
-      margin-top: 6px; padding: 0; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 0;
-      box-shadow: 6px 6px 0 var(--byellow); }
-    body.bauhaus select.jezyk option, body.bauhaus select.instr option { padding: 11px 14px; font: 700 15px/1.25 Montserrat, sans-serif; white-space: normal; cursor: pointer; }
-    body.bauhaus select.jezyk option + option, body.bauhaus select.instr option + option { border-top: 1.5px solid rgb(17 17 17 / .15); }
-    body.bauhaus select option:hover, body.bauhaus select option:focus-visible { background: var(--ink); color: var(--cream); outline: none; }
-    body.bauhaus select option:checked { background: var(--byellow); color: var(--ink); }
-    body.bauhaus select option::checkmark { color: var(--red); }
+    body.ad select.jezyk, body.ad select.jezyk::picker(select),
+    body.ad select.instr, body.ad select.instr::picker(select) { appearance: base-select; }
+    body.ad select.instr { background-image: none; display: flex; align-items: center; padding-right: 14px; }
+    body.ad select.jezyk { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 10px; border-width: 2px; }
+    body.ad select.jezyk::picker-icon, body.ad select.instr::picker-icon { color: var(--gold); transition: rotate .2s; }
+    body.ad select:open::picker-icon { rotate: 180deg; }
+    body.ad select.jezyk::picker(select), body.ad select.instr::picker(select) {
+      margin-top: 6px; padding: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--gold); border-radius: 0;
+      box-shadow: none; }
+    body.ad select.jezyk option, body.ad select.instr option { padding: 11px 14px; font: 700 15px/1.25 var(--txt); white-space: normal; cursor: pointer; }
+    body.ad select.jezyk option + option, body.ad select.instr option + option { border-top: 1px solid var(--line); }
+    body.ad select option:hover, body.ad select option:focus-visible { background: var(--kr); color: var(--czern); outline: none; }
+    body.ad select option:checked { background: var(--gold); color: var(--czern); }
+    body.ad select option::checkmark { color: var(--czern); }
   }
   /* 6. Wyszukiwarka = jedno pole z lupą (nie nagłówek); pod nią wyraźny nagłówek „Wszystkie ćwiczenia” */
   .szukajka { position: relative; margin: 0 0 30px; }
   .szukajka label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  body.bauhaus .szukajka .szukaj { margin: 0; padding-left: 50px; font-weight: 600; border-width: 3px;
-    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M15 15l6 6' stroke='%23111' stroke-width='3.2'/%3E%3C/svg%3E") no-repeat 16px center / 22px; }
-  body.bauhaus .lista-tytul { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(26px, 6vw, 36px); line-height: 1; }
-  body.bauhaus .lista-tytul::after { content: ""; flex: 1; height: 10px; background: var(--ink); }
+  body.ad .szukajka .szukaj { margin: 0; padding-left: 50px; font-weight: 600; border-width: 2px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23D4A72C' stroke-width='3'/%3E%3Cpath d='M15 15l6 6' stroke='%23D4A72C' stroke-width='3.2'/%3E%3C/svg%3E") no-repeat 16px center / 22px; }
+  body.ad .lista-tytul { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(26px, 6vw, 36px); line-height: 1; }
+  body.ad .lista-tytul::after { content: ""; flex: 1; height: 10px; border-block: 3px solid var(--gold); }
 
   /* 7. Przycisk „na górę” – pojawia się po zjechaniu w dół, nad żółtym paskiem */
   .na-gore { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 8; display: grid; place-items: center;
-    width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--cream, #F2EBDD); box-shadow: 4px 4px 0 var(--red, #B81D17);
+    width: 52px; height: 52px; border-radius: 0; background: var(--gold); color: var(--czern); box-shadow: none;
     opacity: 0; transform: translateY(12px) scale(.8); pointer-events: none; transition: opacity .25s ease-out, transform .25s ease-out; }
   .na-gore svg { width: 24px; height: 24px; }
   .na-gore.widac { opacity: 1; transform: none; pointer-events: auto; }
-  .na-gore:hover, .na-gore:focus-visible { background: var(--red, #B81D17); box-shadow: 4px 4px 0 var(--ink); outline: none; }
+  .na-gore:hover, .na-gore:focus-visible { background: var(--kr); outline: none; }
   body.zaplacil .na-gore { bottom: calc(16px + env(safe-area-inset-bottom)); }
   @media (prefers-reduced-motion: reduce) { .na-gore { transition: opacity .15s; transform: none; } }
 </style>
 </head>
-<body class="bauhaus">
+<body class="ad">
 <div class="wrap">
   <h1 data-t="h1">Free jazz improvisation exercises</h1>
   <p class="lead" data-t="lead">Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
@@ -393,7 +405,7 @@
   <p class="jak"></p>
 </dialog>
 <a class="na-gore" href="#" data-ta="gora" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></a>
-<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#F2B705" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
+<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#D4A72C" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
 <script>
 {
   // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
@@ -608,7 +620,12 @@
     }
     return "usd";
   })();
-  const AKCENTY = ["#e58aa0", "#e8d152", "#7899e9", "#a6d989", "#eba14c", "#c896df", "#90cfe5"];
+  // Art déco: kolor karty = rodzina akordu (jak w książce ćwiczeń: nuty/ksiazki_artdeco.py RODZINA_CW); nowe ćwiczenie – wg słów w id
+  const KOLOR_RODZINY = { major: "#2FA38A", minor: "#D0553A", dominant: "#D4A72C", diminished: "#91c6ae", blues: "#F3EAD3" };
+  const RODZINA_CW = { "pentatonic-shape-1": "minor", "minor-ii-v-i": "minor", "maj6": "major", "major-blues-lick-dominant-7": "blues" };
+  const rodzina = c => c.rodzina || RODZINA_CW[c.id] || (/blues/.test(c.id) ? "blues" : /dimin/.test(c.id) ? "diminished"
+    : /minor/.test(c.id) ? "minor" : /dominant|altered/.test(c.id) ? "dominant" : "major");
+  const kolor = c => KOLOR_RODZINY[rodzina(c)] || KOLOR_RODZINY.major;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lista = document.getElementById("lista");
   // instrument -> pliki z nutami do wyboru (pierwszy dostępny); klucze pdf: C, Bb, Eb, Tpt (trąbka, niższy rejestr),
@@ -669,7 +686,7 @@
     return `${d(Math.floor(s / 3600))}:${d(Math.floor(s / 60) % 60)}:${d(s % 60)}`;
   };
   const KLODKA = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="12" width="20" height="15" fill="currentColor"/><path d="M6.5 12V8a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
+  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
       ${c.poster ? `<div class="mini"><img class="poster" src="${esc(c.poster)}" alt="" loading="lazy">${KLODKA}</div>` : ""}
       <div class="head">
         ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}
@@ -693,7 +710,7 @@
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">${esc(t.chart)} <small>${esc(t.opensApp)}</small></a>`);
     const ireal = c.ireal_file ? `<p class="note">${esc(t.wont)} <a href="${esc(c.ireal_file)}">${esc(t.dlChart)}</a> ${esc(t.ios)}</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
-    return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${AKCENTY[i % AKCENTY.length]}">
+    return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
       ${c.poster ? (c.reel || (przed(c) && c.film)
         ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
         : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}

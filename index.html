@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antoni Kuzak – free jazz improvisation exercises</title>
+<meta name="description" content="Free jazz improvisation exercises for all instruments: sheet music and backing tracks, every exercise in all 12 keys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B7%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Free jazz improvisation exercises – Antoni Kuzak">
+<meta property="og:description" content="Sheet music (PDF) and backing tracks for jazz improvisation exercises – sax, trumpet, clarinet, bass and C instruments.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<!-- czcionki u siebie (od 10.12.2026; Art déco od 12.12.2026): Alfa Slab One + Work Sans (+ Edwin Bold tylko dla ♭ ♮ ♯) -->
+<link rel="preload" href="fonty/alfa-slab-one-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonty/work-sans-lat-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Alfa Slab One"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(fonty/alfa-slab-one-lat.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Alfa Slab One"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(fonty/alfa-slab-one-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/work-sans-lat-wght.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Work Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/work-sans-ext-wght.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Edwin AD"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonty/edwin-bold-znaki.woff2) format("woff2"); unicode-range: U+266D-266F; }
+  /* WYGLĄD: Art déco (12.12.2026, jedyny styl – jak rolki, okładki, książki i tablica): czarne tło #111111, krem #F3EAD3,
+     złoto #D4A72C (marka i główne przyciski), szmaragd #2FA38A, koral #D0553A (drugi kolor – przyciski pomocnicze, akordy).
+     Kolor karty = rodzina akordu (Major szmaragd · Minor koral · Dominant złoto · Diminished jasny szmaragd · Blues krem).
+     Płaskie kanciaste pola, bez cieni i zaokrągleń. Czcionki: Alfa Slab One (tytuły) + Work Sans (reszta, 800 na etykietach).
+     Uwaga: w tej palecie --ink = krem (tekst), --cream = czerń (tło), --paper = ciemna powierzchnia karty, --czern = tekst na kolorze. */
+  :root { --ink: #F3EAD3; --paper: #1a1814; --grey: #b3a98f; --cream: #111111; --czern: #111111; --kr: #F3EAD3;
+          --gold: #D4A72C; --em: #2FA38A; --co: #D0553A; --lem: #91c6ae; --line: #3b362c;
+          --tyt: "Edwin AD", "Alfa Slab One", Georgia, serif; --txt: "Edwin AD", "Work Sans", system-ui, sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1, h2, .btn, .hand { font-family: var(--tyt); font-weight: normal; }
+  h1 { font-size: clamp(34px, 7vw, 48px); line-height: 1.05; margin: 0 0 10px; }
+  .lead { font-size: 17px; margin: 0 0 14px; max-width: 60ch; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .social a { color: var(--ink); font-size: 15px; }
+  .line { height: 0; border-top: 2.5px solid var(--ink); border-radius: 40% 60% 50% 50% / 100% 100% 0 0; margin: 6px 0 26px; transform: rotate(-.4deg); }
+  /* karta: miniatura | nagłówek (numer, tytuł, progresja, tempo) / materiały; na telefonie materiały pod spodem na całą szerokość */
+  .card { display: grid; grid-template-columns: 170px 1fr; grid-template-areas: "mini head" "mini body"; column-gap: 20px;
+          align-items: start;
+          border: 2.5px solid var(--ink); border-radius: 22px 8px 20px 10px; padding: 16px; margin-bottom: 26px;
+          box-shadow: 4px 5px 0 var(--accent, var(--gold)); scroll-margin-top: 20px; }
+  .card.hl { animation: hl 1.6s ease-out 1; }
+  @keyframes hl { from { box-shadow: 4px 5px 0 var(--accent), 0 0 0 8px var(--accent); } }
+  /* miniatura z linkiem do rolki: ikonka ▶ na środku */
+  .card > .poster, .card > .rolka { grid-area: mini; }
+  .rolka { position: relative; display: block; }
+  .rolka::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%);
+    border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; box-shadow: 2px 3px 0 var(--accent, var(--gold));
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23161616'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
+  .rolka:hover::after, .rolka:focus-visible::after { background-color: var(--accent, var(--gold)); }
+  .reel { display: inline-block; font-family: var(--tyt); font-size: 19px; color: var(--ink); margin: -6px 0 14px; }
+  .poster { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px 4px 10px 6px; display: block; }
+  .head { grid-area: head; } .body { grid-area: body; }
+  /* nuty: wybór instrumentu tuż obok przycisku pobierania (wspólny dla wszystkich kart) */
+  .nuty { margin: 0 0 14px; }
+  .nuty .hand { display: block; font-size: 19px; margin: 0 0 4px; }
+  /* lista + Download i Backing track + iReal: dwie równe kolumny, wszystko kończy się w tym samym miejscu */
+  .body .pdfrow, .body .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .body .btns { margin-bottom: 12px; }
+  .pdfrow select { width: 100%; margin: 0; min-height: 46px; font-size: 16px; }
+  .body .btn { justify-content: center; text-align: center; flex-wrap: wrap; column-gap: 8px; row-gap: 0; line-height: 1.15; }
+  .pdfrow .note { grid-column: 1 / -1; }
+  .body .btn, .pdfrow select { min-height: 54px; }
+  h2 { font-size: 30px; line-height: 1.1; margin: 0 0 4px; }
+  .prog { font-family: var(--tyt); font-size: 21px; margin: 0 0 4px; }
+  .meta { color: var(--grey); font-size: 14px; margin: 0 0 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px;
+         font-size: 21px; color: var(--ink); text-decoration: none; background: var(--paper);
+         border: 2.5px solid var(--ink); border-radius: 20px 6px 18px 7px; }
+  .btn:hover, .btn:focus-visible { background: var(--accent, var(--gold)); outline: none; }
+  .btn small { font-family: var(--txt); font-size: 12px; color: var(--grey); }
+  audio { width: 100%; height: 40px; }
+  .note { font-size: 13px; color: var(--grey); margin: 6px 0 10px; }
+  .note a { color: var(--ink); }
+  footer a { color: var(--ink); }
+  footer { font-size: 13px; color: var(--grey); border-top: 1.5px solid var(--ink); padding-top: 12px; margin-top: 10px; }
+  .empty { color: var(--grey); }
+  select.szukaj { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2.5 L10 10 L18 2' fill='none' stroke='%23D4A72C' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 11px; }
+  .btn.off { color: var(--grey); border-style: dashed; cursor: default; }
+  .btn.off:hover { background: var(--paper); }
+  .podglad { display: block; width: fit-content; font-size: 13px; margin: 0 0 6px; padding: 1px 8px; border: 1.5px dashed var(--ink); border-radius: 10px; }
+  .szukaj { display: block; width: 100%; font: inherit; font-size: 17px; min-height: 48px; padding: 10px 14px; margin: 0 0 22px;
+            color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 18px 6px 16px 8px; }
+  .szukaj:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .nr { display: inline-block; font-family: var(--tyt); font-size: 17px; padding: 0 10px; margin-bottom: 6px;
+        border: 2px solid var(--ink); border-radius: 14px 5px 12px 6px; background: var(--accent, var(--gold)); }
+  @media (max-width: 560px) {
+    .card { grid-template-columns: 84px 1fr; grid-template-areas: "mini head" "body body"; column-gap: 14px; padding: 14px; }
+    .head h2 { font-size: 25px; }
+    .head .prog { font-size: 18px; }
+    .head .meta { margin-bottom: 12px; }
+    .rolka::after { width: 32px; height: 32px; background-size: 14px; }
+    .reel { font-size: 17px; margin: -4px 0 10px; }
+    .body { padding-top: 4px; }
+    .body .pdfrow, .body .btns { grid-template-columns: 1fr; }
+  }
+  /* wsparcie (donate): okienko z boku po kliknięciu w materiały – pobieranie idzie normalnie, nic nie zasłania środka,
+     samo znika po kilku sekundach (pauza, gdy kursor/palec na nim albo karta w tle) */
+  .wsparcie { position: fixed; right: 18px; bottom: 18px; z-index: 10; width: 330px; padding: 14px 16px 16px;
+    background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px 7px 18px 9px;
+    box-shadow: 4px 5px 0 var(--accent, var(--gold)); visibility: hidden; opacity: 0;
+    transform: translateX(calc(100% + 40px)) rotate(1.5deg);
+    transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), opacity .25s, visibility 0s .4s; }
+  .wsparcie.widac { visibility: visible; opacity: 1; transform: rotate(-.6deg); transition-delay: 0s; }
+  .wsparcie .tytul { font-size: 22px; line-height: 1.15; margin: 0 26px 4px 0; }
+  .wsparcie p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+  .wsparcie-btns { display: grid; gap: 8px; }
+  .wsparcie .btn { width: 100%; justify-content: center; font-size: 21px; min-height: 48px; }
+  .wsparcie .zamknij { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; padding: 0; cursor: pointer;
+    font: 26px/1 var(--tyt); color: var(--ink); background: none; border: 0; border-radius: 50%; }
+  .wsparcie .zamknij:hover, .wsparcie .zamknij:focus-visible { background: var(--accent, var(--gold)); outline: none; }
+  /* kreska pod spodem kurczy się – widać, że okienko zniknie samo */
+  .wsparcie .czas { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 0; border-top: 2px solid var(--ink);
+    border-radius: 50%; transform-origin: left; opacity: .35; }
+  .wsparcie.widac .czas { animation: czas var(--czas, 12s) linear forwards; }
+  .wsparcie.pauza .czas { animation-play-state: paused; }
+  @keyframes czas { to { transform: scaleX(0); } }
+  /* telefon / przeglądarka Instagrama: plik otwiera się dopiero po kilku sekundach – odliczanie + „Open now” */
+  .wsparcie .otwieram { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0;
+    font-size: 14px; color: var(--grey); }
+  .wsparcie .otwieram[hidden] { display: none; }
+  .wsparcie .otwieram b { color: var(--ink); font-weight: 600; }
+  .wsparcie .teraz { min-height: 40px; padding: 2px 10px; cursor: pointer; font: 20px/1 var(--tyt);
+    color: var(--ink); background: none; border: 0; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; }
+  .wsparcie .teraz:hover, .wsparcie .teraz:focus-visible { background: var(--accent, var(--gold)); outline: none; }
+  @media (max-width: 560px) {
+    .wsparcie { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 12px 14px 14px;
+      transform: translateY(calc(100% + 40px)); }
+    .wsparcie.widac { transform: none; }
+    .wsparcie .tytul { font-size: 20px; }
+    .wsparcie p { font-size: 14px; margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } .wsparcie { transition: opacity .2s, visibility 0s .2s; transform: none !important; } .wsparcie.widac .czas { animation: none; } }
+  /* ===== Wygląd strony (Art déco od 12.12.2026; reguły body.ad) */
+  body.ad { background: var(--cream); font-family: var(--txt); font-weight: 450; }
+  ::selection { background: var(--gold); color: var(--czern); }
+  body.ad h1, body.ad h2, body.ad .nr, body.ad .hand { font-family: var(--tyt); font-weight: 400; text-transform: uppercase; }
+  body.ad h1 { font-size: clamp(34px, 8.2vw, 62px); line-height: 1; margin-bottom: 16px; color: var(--gold); }
+  body.ad h1::before { content: "LICK OF THE DAY"; display: block; width: fit-content; margin-bottom: 16px; padding: 8px 14px;
+    font-size: 15px; line-height: 1; letter-spacing: 2px; background: var(--kr); color: var(--czern); font-family: var(--txt); font-weight: 800; }
+  body.ad .social { gap: 10px; }
+  body.ad .social a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; font: 800 13px var(--txt);
+    letter-spacing: .5px; text-decoration: none; color: var(--czern); background: var(--co); }
+  body.ad .social a:nth-child(2) { background: var(--em); }
+  body.ad .social a.wspieraj { background: var(--gold); color: var(--czern); }
+  body.ad .social a[hidden] { display: none; }
+  /* pas kształtów zamiast odręcznej kreski: koło, kwadrat, trójkąt, belka */
+  body.ad .line { height: 56px; border: 0; border-radius: 0; transform: none; margin: 0 0 26px;
+    background: radial-gradient(circle at 28px 28px, var(--co) 27.5px, transparent 28px) 0 0 / 56px 56px no-repeat,
+      linear-gradient(var(--em), var(--em)) 68px 0 / 56px 56px no-repeat,
+      linear-gradient(to top left, var(--gold) 50%, transparent 50.5%) 136px 0 / 56px 56px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 204px 23px / calc(100% - 204px) 10px no-repeat; }
+  body.ad label.hand { font-size: 18px !important; display: block; margin-bottom: 6px; }
+  body.ad .szukaj { border: 2px solid var(--line); border-radius: 0; font-weight: 600; background-color: var(--paper); }
+  body.ad .szukaj:focus-visible { outline: 0; border-color: var(--gold); }
+  body.ad .card { position: relative; overflow: hidden; border: 0; border-top: 6px solid var(--bh); border-radius: 0; box-shadow: none; background: var(--paper); --bh: var(--em); }
+  body.ad .card.hl { animation: bhhl 1.6s ease-out 1; }
+  @keyframes bhhl { from { box-shadow: 0 0 0 8px var(--bh); } }
+  /* kształt déco w prawym górnym rogu karty (kolor rodziny): łuki · wachlarz · schodki – wg numeru ćwiczenia */
+  body.ad .card::after { content: ""; position: absolute; top: 0; right: 0; width: 48px; height: 48px;
+    background: repeating-radial-gradient(circle at 100% 0, var(--bh) 0 4px, transparent 4px 9px);
+    -webkit-mask: radial-gradient(circle at 100% 0, #000 47.5px, transparent 48px); mask: radial-gradient(circle at 100% 0, #000 47.5px, transparent 48px); }
+  body.ad .card[data-k="1"]::after { background: repeating-conic-gradient(from 180deg at 100% 0, var(--bh) 0 9deg, transparent 9deg 18deg); }
+  body.ad .card[data-k="2"]::after { -webkit-mask: none; mask: none; background: var(--bh);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 67% 100%, 67% 67%, 33% 67%, 33% 33%, 0 33%); }
+  body.ad .nr { border: 0; border-radius: 0; padding: 6px 10px; font-size: 13px; line-height: 1; letter-spacing: 2px; background: var(--kr); color: var(--czern); margin-bottom: 8px; }
+  body.ad .podglad { border-radius: 0; font-weight: 700; }
+  body.ad .head { padding-right: 34px; }
+  body.ad h2 { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+  body.ad .prog { font: 800 15px/1.3 var(--txt); letter-spacing: .5px; color: var(--co); }
+  body.ad .meta { font-size: 13px; }
+  body.ad .reel { font: 800 13px var(--txt); letter-spacing: .5px; text-transform: uppercase; margin: 0 0 14px; color: var(--gold); }
+  body.ad .poster { border: 0; border-radius: 0; }
+  body.ad .rolka::after { border: 0; border-radius: 0; box-shadow: none;
+    background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3.5 L16 10 L6 16.5 Z' fill='%23111111'/%3E%3C/svg%3E") 56% 50% / 20px no-repeat; }
+  body.ad .rolka:hover::after, body.ad .rolka:focus-visible::after { background-color: var(--co); }
+  body.ad .nuty .hand { font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
+  body.ad .btn { font: 800 14px/1.15 var(--txt); letter-spacing: .5px; text-transform: uppercase; border: 0; border-radius: 0; background: var(--co); color: var(--czern); }
+  body.ad .btn small { font: 700 11px var(--txt); text-transform: none; letter-spacing: 0; color: inherit; opacity: .75; }
+  body.ad .btn:hover, body.ad .btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .btn.off, body.ad .btn.off:hover { background: none; color: var(--grey); border: 2px dashed var(--line); }
+  body.ad footer { border-top: 3px solid var(--gold); font-weight: 600; color: var(--grey); }
+  body.ad .wsparcie, body.ad .wsparcie.widac { border: 2px solid var(--gold); border-radius: 0; box-shadow: none; background: var(--paper); color: var(--kr); }
+  body.ad .wsparcie { transform: translateX(calc(100% + 40px)); }
+  body.ad .wsparcie.widac { transform: none; }
+  body.ad .wsparcie .tytul { font-size: 19px; }
+  body.ad .wsparcie .btn { font-size: 15px; background: var(--gold); color: var(--czern); border-radius: 0; }
+  body.ad .wsparcie .btn:hover, body.ad .wsparcie .btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .wsparcie .zamknij, body.ad .wsparcie .teraz { font-family: var(--txt); font-weight: 800; color: var(--kr); border-radius: 0; }
+  body.ad .wsparcie .teraz { font-size: 14px; text-transform: uppercase; }
+  body.ad .wsparcie .zamknij:hover, body.ad .wsparcie .zamknij:focus-visible, body.ad .wsparcie .teraz:hover, body.ad .wsparcie .teraz:focus-visible { background: var(--co); }
+  body.ad .wsparcie .otwieram { color: var(--kr); } body.ad .wsparcie .otwieram b { color: var(--gold); }
+  body.ad .wsparcie .czas { border-top: 4px solid var(--gold); border-radius: 0; opacity: 1; left: 0; right: 0; bottom: 0; }
+  @media (max-width: 560px) {
+    body.ad .head h2 { font-size: 23px; } body.ad .head .prog { font-size: 13px; }
+    body.ad .wsparcie { transform: translateY(calc(100% + 40px)); } body.ad .wsparcie.widac { transform: none; }
+  }
+
+  /* ===== „Buy me a reed” (od 6.12.2026): 4 kafelki (Applause – Free / Reed / Mouthpiece / Saxophone) zamiast odliczania,
+     okienko nie znika samo, duży żółty pasek na dole (każde urządzenie), po wpłacie 30 dni bez pytania */
+  .wsparcie p.malo { margin: 0 0 10px; font-size: 13px; line-height: 1.4; opacity: .85; }
+  .wsparcie.dzieki .ile, .wsparcie.dzieki .jak { display: none; }
+  .ile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
+  .wsparcie.bezzera .ile { grid-template-columns: repeat(3, 1fr); } .wsparcie.bezzera .ile .zero { display: none; }
+  .ile button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 92px; padding: 8px 2px; cursor: pointer;
+    font: 800 10.5px/1.1 var(--txt); letter-spacing: .3px; text-transform: uppercase;
+    color: var(--czern); background: var(--gold); border: 2px solid var(--gold); border-radius: 0; }
+  .ile button svg { height: 26px; width: auto; max-width: 100%; }
+  .ile .brawa { font-size: 22px; line-height: 26px; filter: grayscale(1) brightness(1.6); }
+  .ile button b { font: 400 16px/1 var(--tyt); letter-spacing: 0; text-transform: none; }
+  /* szersze okienko (6.12 23:11): nazwy kafelków w jednej linii; na wąskim telefonie mniejsze litery */
+  .wsparcie { width: 480px; } .ile { gap: 8px; } .ile button span { white-space: nowrap; }
+  .ile button { font-size: 12px; }
+  @media (max-width: 560px) { .wsparcie { width: auto; } .ile { gap: 6px; } .ile button { font-size: 10px; letter-spacing: 0; } }
+  @media (max-width: 370px) { .ile button { font-size: 9px; } }
+  .ile button:hover, .ile button:focus-visible { background: var(--kr); border-color: var(--kr); outline: none; }
+  .ile button.zero { color: var(--kr); background: none; border-color: var(--line); }
+  .ile button.zero:hover, .ile button.zero:focus-visible { border-color: var(--kr); background: none; }
+  .wsparcie.widac .ile button:nth-child(2) svg { transform-origin: 50% 90%; animation: drgnij .7s ease-in-out 1s 1; }
+  @keyframes drgnij { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-7deg); } 100% { transform: none; } }
+  /* kafelek „własna kwota” (11.12.2026): szeroki pas pod kafelkami, Stripe z kwotą wpisywaną przez wpłacającego */
+  .ile button.wlasna { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 10px; min-height: 50px; padding: 8px 12px;
+    color: var(--gold); background: none; border: 2px dashed var(--gold); }
+  .ile button.wlasna svg { height: 22px; }
+  .ile button.wlasna b { font-size: 15px; text-transform: uppercase; }
+  .ile button.wlasna span { opacity: .8; }
+  .ile button.wlasna:hover, .ile button.wlasna:focus-visible { color: var(--czern); background: var(--gold); border-style: solid; }
+  .wsparcie .jak { margin: 6px 0 0; font-size: 11px; text-align: center; letter-spacing: .4px; opacity: .65; }
+  .pasek { display: flex; align-items: center; justify-content: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: 100%;
+    min-height: 76px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); cursor: pointer; text-align: left;
+    border: 0; border-top: 3px solid var(--czern); color: var(--czern); background: var(--gold); font-family: var(--txt); }
+  .pasek svg { height: 40px; width: auto; flex: none; }
+  .pasek .t { display: grid; gap: 3px; }
+  .pasek .t b { font: 400 20px/1 var(--tyt); text-transform: uppercase; letter-spacing: .5px; }
+  .pasek .t small { font: 700 12px/1.25 var(--txt); }
+  .pasek .od { flex: none; padding: 9px 12px; font: 800 13px/1 var(--txt); letter-spacing: .5px; text-transform: uppercase; color: var(--kr); background: var(--czern); }
+  .pasek:hover .od, .pasek:focus-visible .od { background: var(--co); }
+  body.okno .pasek, body.zaplacil .pasek { display: none; }
+  .wrap { padding-bottom: 120px; }
+  @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
+  /* dymek „ile to trwa” (9.12.2026): delikatna prośba nad kafelkami, wyskakuje chwilę po otwarciu okienka */
+  .wsparcie .dymek { position: relative; margin: 2px 0 14px; padding: 10px 12px 11px; color: var(--czern); background: var(--kr);
+    border-radius: 0; opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 18% 100%; }
+  .wsparcie .dymek::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--kr); }
+  .wsparcie .dymek b { display: block; margin: 0 0 3px; font: 400 14px/1.2 var(--tyt); letter-spacing: .2px; }
+  .wsparcie .dymek span { display: block; font: 500 13px/1.42 var(--txt); }
+  .wsparcie.widac .dymek { animation: dymek .45s cubic-bezier(.2,.8,.3,1) .7s forwards; }
+  @keyframes dymek { to { opacity: 1; transform: none; } }
+  .wsparcie.dzieki .dymek { display: none; }
+  @media (prefers-reduced-motion: reduce) { .wsparcie.widac .dymek { animation: none; opacity: 1; transform: none; } }
+  /* Early access (7.12.2026): ćwiczenie do 24 h przed publikacją rolki – karta zablokowana; „zapłacił” (reed, 30 dni) widzi całość */
+  body.ad .card.zamek .poster { filter: blur(7px) grayscale(1); opacity: .55; }
+  body.ad .card.zamek .mini { grid-area: mini; position: relative; overflow: hidden; border: 0; align-self: start; }
+  body.ad .card.zamek .mini .poster { border: 0; transform: scale(1.15); }
+  body.ad .card.zamek .mini svg { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%, -50%); color: var(--ink); }
+  body.ad .card.zamek .mgla { filter: blur(5px); opacity: .45; user-select: none; pointer-events: none; }
+  body.ad .card.zamek .btn.duch { background: none; border: 2px dashed var(--line); color: var(--grey); opacity: .6; cursor: default; pointer-events: none; }
+  body.ad .odlicz { display: block; width: fit-content; font: 400 13px/1 var(--tyt); letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; margin: 0 0 12px; background: var(--gold); color: var(--czern); }
+  /* dotyk (8.12): natychmiastowa odpowiedź, jeden przycisk główny, potwierdzenie pobrania */
+  body.ad .btn { transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body.ad a.btn:active { transform: scale(.96); background: var(--kr); color: var(--czern); }
+  body.ad .pobierz a.btn { background: var(--gold); color: var(--czern); }
+  body.ad .pobierz a.btn:hover, body.ad .pobierz a.btn:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad a.btn.poszlo, body.ad .pobierz a.btn.poszlo { background: var(--accent, var(--gold)); color: var(--czern); }
+  body.ad a.btn.poszlo::before { content: "\2713"; font-size: 18px; line-height: 1; }
+  body.ad .reel { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 6px; }
+  @media (prefers-reduced-motion: reduce) { body.ad .btn { transition: none; } body.ad a.btn:active { transform: none; } }
+  body.ad .btn.early { width: 100%; justify-content: center; background: var(--gold); color: var(--czern); margin-bottom: 8px; }
+  body.ad .btn.early:hover, body.ad .btn.early:focus-visible { background: var(--kr); color: var(--czern); }
+  body.ad .wczesniej { background: var(--co) !important; }
+  /* wybór języka (7.12.2026) */
+  .jezyk { font: 700 14px/1 var(--txt); padding: 7px 8px; color: var(--ink); background: none; border: 2px solid var(--line); border-radius: 0; cursor: pointer; }
+  /* mikroanimacje (8.12, podgląd): okienko wyrasta z przycisku, bez sprężynowania; ✓ z pulsem; karty wchodzą po kolei */
+  body.ad a.btn:active { transform: scale(.93); }
+  body.ad .wsparcie, body.ad .wsparcie.widac { transform-origin: var(--ox, 100%) var(--oy, 100%); }
+  body.ad .wsparcie { transform: scale(.4); opacity: 0; transition: transform .28s cubic-bezier(.5, 0, .75, 0), opacity .28s ease-in, visibility 0s .28s; }
+  body.ad .wsparcie.widac { transform: none; opacity: 1; transition: transform .4s cubic-bezier(.23, 1, .32, 1), opacity .3s ease-out, visibility 0s 0s; }
+  @media (max-width: 560px) { body.ad .wsparcie { transform: scale(.4); } body.ad .wsparcie.widac { transform: none; } }
+  body.ad a.btn.poszlo { animation: puls .5s ease-out; }
+  body.ad a.btn.poszlo::before { font-size: 24px; animation: ikona .45s ease-out; }
+  @keyframes puls { 35% { transform: scale(1.12); } }
+  @keyframes ikona { from { opacity: 0; filter: blur(8px); transform: scale(2.2); } }
+  body.ad .pobierz .btn.nowy { animation: nowy .4s ease-out; }
+  @keyframes nowy { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+  body.ad #lista.wejscie > .card { animation: wejscie .6s cubic-bezier(.23, 1, .32, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+  @keyframes wejscie { from { opacity: 0; transform: translateY(48px); } }
+  @media (prefers-reduced-motion: reduce) {
+    body.ad .wsparcie, body.ad .wsparcie.widac { transform: none !important; transition: opacity .15s, visibility 0s .15s; }
+    body.ad a.btn.poszlo, body.ad a.btn.poszlo::before, body.ad .pobierz .btn.nowy, body.ad #lista.wejscie > .card { animation: none; }
+  }
+  /* ===== 10.12.2026 – poprawki z Modern Web Guidance ===== */
+  /* 1. „Buy me a reed” jako natywny <dialog> (showModal): pozycja jak dotąd – z boku na komputerze, na dole na telefonie */
+  dialog.wsparcie { inset: auto 18px 18px auto; margin: 0; max-width: calc(100vw - 36px); max-height: calc(100dvh - 36px); overflow: auto; color: inherit; }
+  dialog.wsparcie:focus { outline: none; }
+  body.ad dialog.wsparcie { color: var(--kr); }
+  dialog.wsparcie::backdrop { background: rgb(17 17 17 / 0); transition: background-color .3s ease-out; }
+  dialog.wsparcie.widac::backdrop { background: rgb(0 0 0 / .6); }
+  @media (max-width: 560px) { dialog.wsparcie { inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px; max-width: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog.wsparcie::backdrop { transition-duration: .1s; } }
+
+  /* 3b. Pas kształtów: każdy kształt osobno, przy przewijaniu przesuwają się w różnym tempie (tylko ozdoba – bez zapasu) */
+  body.ad .line { position: relative; background: none; overflow: visible; }
+  body.ad .line i { position: absolute; top: 0; width: 56px; height: 56px; }
+  body.ad .line i:nth-child(1) { left: 0; border-radius: 50%;
+    background: radial-gradient(circle, var(--co) 0 9px, transparent 9.5px), repeating-conic-gradient(var(--co) 0 10deg, transparent 10deg 30deg);
+    -webkit-mask: radial-gradient(circle, #000 27.5px, transparent 28px); mask: radial-gradient(circle, #000 27.5px, transparent 28px); }
+  body.ad .line i:nth-child(2) { left: 68px; background: var(--em);
+    clip-path: polygon(0 100%, 0 70%, 16% 70%, 16% 40%, 33% 40%, 33% 10%, 67% 10%, 67% 40%, 84% 40%, 84% 70%, 100% 70%, 100% 100%); }
+  body.ad .line i:nth-child(3) { left: 136px;
+    background: repeating-radial-gradient(circle at 0 100%, var(--gold) 0 5px, transparent 5px 10px); -webkit-mask: radial-gradient(circle at 0 100%, #000 55.5px, transparent 56px); mask: radial-gradient(circle at 0 100%, #000 55.5px, transparent 56px); }
+  body.ad .line i:nth-child(4) { left: 204px; right: 0; width: auto; top: 20px; height: 16px; transform-origin: right;
+    border-block: 4px solid var(--gold); background: linear-gradient(var(--gold), var(--gold)) 0 50% / 100% 2px no-repeat; }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      body.ad .line i { animation: linear both; animation-timeline: scroll(root); animation-range: 0 55vh; }
+      body.ad .line i:nth-child(1) { animation-name: pas1; }
+      body.ad .line i:nth-child(2) { animation-name: pas2; }
+      body.ad .line i:nth-child(3) { animation-name: pas3; }
+      body.ad .line i:nth-child(4) { animation-name: pas4; }
+    }
+  }
+  @keyframes pas1 { to { transform: translateX(10px) rotate(120deg); } }
+  @keyframes pas2 { to { transform: translateX(34px); } }
+  @keyframes pas3 { to { transform: translateX(60px); } }
+  @keyframes pas4 { to { transform: scaleX(.6); } }
+
+  /* 4. Listy wyboru (język, instrument) w stylu strony – Chrome / Edge / Safari 27; inne przeglądarki: zwykła lista */
+  @supports (appearance: base-select) {
+    body.ad select.jezyk, body.ad select.jezyk::picker(select),
+    body.ad select.instr, body.ad select.instr::picker(select) { appearance: base-select; }
+    body.ad select.instr { background-image: none; display: flex; align-items: center; padding-right: 14px; }
+    body.ad select.jezyk { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 10px; border-width: 2px; }
+    body.ad select.jezyk::picker-icon, body.ad select.instr::picker-icon { color: var(--gold); transition: rotate .2s; }
+    body.ad select:open::picker-icon { rotate: 180deg; }
+    body.ad select.jezyk::picker(select), body.ad select.instr::picker(select) {
+      margin-top: 6px; padding: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--gold); border-radius: 0;
+      box-shadow: none; }
+    body.ad select.jezyk option, body.ad select.instr option { padding: 11px 14px; font: 700 15px/1.25 var(--txt); white-space: normal; cursor: pointer; }
+    body.ad select.jezyk option + option, body.ad select.instr option + option { border-top: 1px solid var(--line); }
+    body.ad select option:hover, body.ad select option:focus-visible { background: var(--kr); color: var(--czern); outline: none; }
+    body.ad select option:checked { background: var(--gold); color: var(--czern); }
+    body.ad select option::checkmark { color: var(--czern); }
+  }
+  /* 6. Wyszukiwarka = jedno pole z lupą (nie nagłówek); pod nią wyraźny nagłówek „Wszystkie ćwiczenia” */
+  .szukajka { position: relative; margin: 0 0 30px; }
+  .szukajka label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.ad .szukajka .szukaj { margin: 0; padding-left: 50px; font-weight: 600; border-width: 2px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23D4A72C' stroke-width='3'/%3E%3Cpath d='M15 15l6 6' stroke='%23D4A72C' stroke-width='3.2'/%3E%3C/svg%3E") no-repeat 16px center / 22px; }
+  body.ad .lista-tytul { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(26px, 6vw, 36px); line-height: 1; }
+  body.ad .lista-tytul::after { content: ""; flex: 1; height: 10px; border-block: 3px solid var(--gold); }
+
+  /* 7. Przycisk „na górę” – pojawia się po zjechaniu w dół, nad żółtym paskiem */
+  .na-gore { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 8; display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 0; background: var(--gold); color: var(--czern); box-shadow: none;
+    opacity: 0; transform: translateY(12px) scale(.8); pointer-events: none; transition: opacity .25s ease-out, transform .25s ease-out; }
+  .na-gore svg { width: 24px; height: 24px; }
+  .na-gore.widac { opacity: 1; transform: none; pointer-events: auto; }
+  .na-gore:hover, .na-gore:focus-visible { background: var(--kr); outline: none; }
+  body.zaplacil .na-gore { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: reduce) { .na-gore { transition: opacity .15s; transform: none; } }
+  /* Sklep „Download all exercises” + upsell w karcie (12.12.2026) – Art déco: płaskie pola, złoto = kup, szmaragd = za darmo */
+  .sklep { margin: 22px 0 26px; padding: 20px 18px 18px; background: var(--paper); border: 2px solid var(--gold); }
+  .sklep .wolne, .upsell .u1 { margin: 0 0 14px; padding: 10px 12px; background: var(--em); color: var(--czern); font: 400 17px/1.3 var(--tyt); text-align: center; }
+  .sklep .wolne::before, .sklep .wolne::after { content: "◆"; font-size: 10px; vertical-align: 3px; margin: 0 8px; }
+  .sklep h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.1; color: var(--gold); }
+  .sklep .pod { margin: 0 0 14px; font-size: 15px; line-height: 1.4; }
+  .sklep .opcje { display: grid; gap: 10px; }
+  .sklep a.opcja { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px; text-decoration: none;
+    color: var(--ink); background: var(--cream); border: 2px solid var(--line); }
+  .sklep a.opcja.glowna { background: var(--gold); color: var(--czern); border-color: var(--gold); }
+  .sklep a.opcja:hover, .sklep a.opcja:focus-visible { background: var(--kr); color: var(--czern); border-color: var(--kr); outline: none; }
+  .sklep .on { font: 400 16px/1.15 var(--tyt); text-transform: uppercase; }
+  .sklep .co { grid-column: 1; font-size: 13px; line-height: 1.35; }
+  .sklep .opcja .gratis { font-weight: 700; }
+  .sklep .cena { grid-column: 2; grid-row: 1 / -1; text-align: right; font: 400 22px var(--tyt); white-space: nowrap; }
+  .sklep .cena s { display: block; font: 500 13px var(--txt); opacity: .7; }
+  .sklep .znaczek { display: inline-block; margin-left: 6px; padding: 2px 6px; font: 800 11px var(--txt); vertical-align: 2px; background: var(--czern); color: var(--gold); }
+  .sklep .info { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--grey); }
+  .upsell { flex-basis: 100%; width: 100%; margin: 14px 0 0; padding: 14px 14px 12px; border: 2px solid var(--gold); background: var(--cream); }
+  .upsell .u1 { margin-bottom: 8px; font-size: 15px; }
+  .upsell .u2 { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+  .upsell .ur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  body.ad .upsell a.ubuy { background: var(--gold); color: var(--czern); }
+  body.ad .upsell a.ubuy:hover, body.ad .upsell a.ubuy:focus-visible { background: var(--kr); }
+  .upsell a.ubuy s { opacity: .65; margin-right: 4px; }
+  .upsell a.umore { color: var(--gold); font-size: 14px; }
+</style>
+</head>
+<body class="ad">
+<div class="wrap">
+  <h1 data-t="h1">Free jazz improvisation exercises</h1>
+  <p class="lead" data-t="lead">Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.</p>
+  <div class="social hand">
+    <a href="https://www.instagram.com/antoni.kuzak/">Instagram @antoni.kuzak</a>
+    <a href="https://www.tiktok.com/@antonikuzak">TikTok @antonikuzak</a>
+    <a class="wspieraj reed-otworz" data-gdzie="naglowek" href="#" data-t="reed" data-pre="🎷 ">🎷 Buy me a reed</a>
+    <select id="jezyk" class="jezyk" data-ta="lang" aria-label="Language"></select>
+  </div>
+  <div class="line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="sklep" id="sklep" aria-labelledby="sklep-t"></section>
+  <div class="szukajka" role="search">
+    <label for="szukaj" data-t="find">Find an exercise</label>
+    <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
+  </div>
+  <h2 class="lista-tytul" data-t="wszystkie">All exercises</h2>
+  <main id="lista"><p class="empty" data-t="loading">Loading exercises…</p></main>
+  <footer data-th="foot">
+    Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
+  </footer>
+</div>
+<dialog class="wsparcie" id="wsparcie" closedby="any" data-ta="support" aria-label="Support my work">
+  <button class="zamknij" type="button" data-ta="close" aria-label="Close">×</button>
+  <p class="hand tytul" aria-live="polite"></p>
+  <p class="malo" data-t="malo">It's free – you choose. What is this one worth to you?</p>
+  <p class="dymek"><b data-t="dymekT">Every reel takes me hours</b><span data-t="dymek">…</span></p>
+  <div class="ile" role="group" data-ta="howmany" aria-label="How many reeds"></div>
+  <p class="jak"></p>
+</dialog>
+<a class="na-gore" href="#" data-ta="gora" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></a>
+<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#D4A72C" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
+<script>
+{
+  // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
+  // + FR (8. kraj) = 7 języków. Wybór: zapisany w przeglądarce → pierwszy pasujący język przeglądarki → angielski.
+  const T = {
+    en: { nazwa: "English", gora: "Back to top", wszystkie: "All exercises", title: "Antoni Kuzak – free jazz improvisation exercises", h1: "Free jazz improvisation exercises",
+      lead: "Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.",
+      reed: "Buy me a reed", find: "Find an exercise", ph: "Number or name, e.g. 1 or Maj6", loading: "Loading exercises…",
+      foot: "Backing tracks created with {a}. Sheet music © Antoni Kuzak.", support: "Support my work", close: "Close",
+      malo: "It's free – you choose. What is this one worth to you?", howmany: "How many reeds",
+      barSmall: "Everything here is free – a reed keeps it coming.", lang: "Language",
+      instr: ["Alto sax (E♭)", "Tenor sax (B♭)", "Trumpet (B♭)", "Soprano sax (B♭)", "Baritone sax (E♭)", "Clarinet (B♭)", "C instruments – piano, guitar, flute, violin…", "Bass – double bass, bass guitar (bass clef)"],
+      tpt: "B♭ trumpet", bassclef: "C bass clef", myInstr: "My instrument", soon: "New exercises coming soon.",
+      download: "Download", notYet: "Not yet", forX: "for {x}", avail: "Available now:", sheet: "Sheet music",
+      sheetFor: "Sheet music for my instrument", ex: "Exercise {n}", fog1: "Chords moving through all twelve keys",
+      fog2: "Sheet music for every instrument, a backing track and the iReal Pro chart – all in one place",
+      unlocks: "Unlocks in", earlyTitle: "Early access 🎷", getEarly: "Get early access", anyReed: "any reed unlocks it now",
+      freeFrom: "Free for everyone from {t}. Buy me a reed and get the sheet music, backing track and the reel before it's out.",
+      backing: "Backing track", chart: "iReal Pro chart", opensApp: "opens in the app", wont: "Chart won't open?",
+      dlChart: "Download the chart file", ios: "(iOS: Share → iReal Pro).", watchAria: "Watch the reel on Instagram",
+      reelPrev: "reel preview", early: "Early access", watch: "▶ Watch the reel", watchEarly: "▶ Watch the reel early",
+      loadErr: "Could not load the exercises – please refresh the page.",
+      notFound: "No exercise found – try the number from the reel (e.g. 1) or its name.",
+      wayPdf: "Sheet music on its way 🎷", wayAudio: "Backing track on its way 🎧", wayChart: "Chart file on its way 🎶",
+      opening: "Opening the chart in iReal Pro… 🎶", tiles: ["Applause", "Reed", "Mouthpiece", "Saxophone"], free: "Free", own: "Your amount", ownB: "you choose",
+      from: "from {p}", thanks: "Thank you! 🎷",
+      thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.",
+      dymekT: "Every reel takes me hours", dymek: "I play, record, edit, write. Your donation lets me keep going. Thank you 🎷" },
+    pl: { nazwa: "Polski", gora: "Na górę", wszystkie: "Wszystkie ćwiczenia", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
+      lead: "Nuty na saksofon, trąbkę, klarnet, bas i instrumenty w stroju C oraz podkłady do moich ćwiczeń z improwizacji jazzowej. Każde ćwiczenie przechodzi przez wszystkie 12 tonacji – pobierz, włącz podkład i ćwicz razem ze mną.",
+      reed: "Kup mi stroik", find: "Znajdź ćwiczenie", ph: "Numer albo nazwa, np. 1 albo Maj6", loading: "Wczytuję ćwiczenia…",
+      foot: "Podkłady przygotowane w {a}. Nuty © Antoni Kuzak.", support: "Wesprzyj moją pracę", close: "Zamknij",
+      malo: "To jest darmowe – Ty decydujesz. Ile to ćwiczenie jest dla Ciebie warte?", howmany: "Ile stroików",
+      barSmall: "Wszystko tutaj jest darmowe – stroik pomaga tworzyć kolejne.", lang: "Język",
+      instr: ["Saksofon altowy (E♭)", "Saksofon tenorowy (B♭)", "Trąbka (B♭)", "Saksofon sopranowy (B♭)", "Saksofon barytonowy (E♭)", "Klarnet (B♭)", "Instrumenty w C – fortepian, gitara, flet, skrzypce…", "Bas – kontrabas, gitara basowa (klucz basowy)"],
+      tpt: "B♭ trąbka", bassclef: "C klucz basowy", myInstr: "Mój instrument", soon: "Nowe ćwiczenia już wkrótce.",
+      download: "Pobierz", notYet: "Jeszcze nie ma", forX: "{x}", avail: "Dostępne teraz:", sheet: "Nuty",
+      sheetFor: "Nuty na mój instrument", ex: "Ćwiczenie {n}", fog1: "Akordy przez wszystkie dwanaście tonacji",
+      fog2: "Nuty na każdy instrument, podkład i akordy iReal Pro – wszystko w jednym miejscu",
+      unlocks: "Odblokuje się za", earlyTitle: "Wcześniejszy dostęp 🎷", getEarly: "Odblokuj wcześniej", anyReed: "dowolny stroik otwiera od razu",
+      freeFrom: "Za darmo dla wszystkich od {t}. Kup mi stroik, a nuty, podkład i rolkę dostaniesz przed premierą.",
+      backing: "Podkład", chart: "Akordy iReal Pro", opensApp: "otwiera się w aplikacji", wont: "Akordy się nie otwierają?",
+      dlChart: "Pobierz plik z akordami", ios: "(iOS: Udostępnij → iReal Pro).", watchAria: "Zobacz rolkę na Instagramie",
+      reelPrev: "podgląd rolki", early: "Wcześniejszy dostęp", watch: "▶ Zobacz rolkę", watchEarly: "▶ Zobacz rolkę przed premierą",
+      loadErr: "Nie udało się wczytać ćwiczeń – odśwież stronę.",
+      notFound: "Nie znaleziono ćwiczenia – wpisz numer z rolki (np. 1) albo nazwę.",
+      wayPdf: "Nuty już do Ciebie lecą 🎷", wayAudio: "Podkład już do Ciebie leci 🎧", wayChart: "Plik z akordami już do Ciebie leci 🎶",
+      opening: "Otwieram akordy w iReal Pro… 🎶", tiles: ["Brawa", "Stroik", "Ustnik", "Saksofon"], free: "Za darmo", own: "Własna kwota", ownB: "Ty wybierasz",
+      from: "od {p}", thanks: "Dziękuję! 🎷",
+      thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu.",
+      dymekT: "Każda rolka to godziny pracy", dymek: "Gram, nagrywam, montuję, piszę. Twoja dotacja pozwala mi kontynuować. Dziękuję 🎷" },
+    pt: { nazwa: "Português", gora: "Voltar ao topo", wszystkie: "Todos os exercícios", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
+      lead: "Partituras para sax, trompete, clarinete, baixo e instrumentos em Dó, além de playbacks para os meus exercícios de improvisação no jazz. Cada exercício passa pelos 12 tons – baixe, aperte o play e toque junto.",
+      reed: "Me dê uma palheta", find: "Encontre um exercício", ph: "Número ou nome, ex.: 1 ou Maj6", loading: "Carregando exercícios…",
+      foot: "Playbacks criados com {a}. Partituras © Antoni Kuzak.", support: "Apoie o meu trabalho", close: "Fechar",
+      malo: "É grátis – você decide. Quanto este exercício vale para você?", howmany: "Quantas palhetas",
+      barSmall: "Tudo aqui é grátis – uma palheta ajuda a continuar.", lang: "Idioma",
+      instr: ["Sax alto (E♭)", "Sax tenor (B♭)", "Trompete (B♭)", "Sax soprano (B♭)", "Sax barítono (E♭)", "Clarinete (B♭)", "Instrumentos em C (Dó) – piano, violão, flauta, violino…", "Baixo – contrabaixo, baixo elétrico (clave de fá)"],
+      tpt: "trompete B♭", bassclef: "C clave de fá", myInstr: "Meu instrumento", soon: "Novos exercícios em breve.",
+      download: "Baixar", notYet: "Ainda não", forX: "para {x}", avail: "Disponível agora:", sheet: "Partitura",
+      sheetFor: "Partitura para o meu instrumento", ex: "Exercício {n}", fog1: "Acordes passando pelos doze tons",
+      fog2: "Partituras para todos os instrumentos, playback e cifra do iReal Pro – tudo em um só lugar",
+      unlocks: "Libera em", earlyTitle: "Acesso antecipado 🎷", getEarly: "Quero acesso antecipado", anyReed: "qualquer palheta libera agora",
+      freeFrom: "Grátis para todos a partir de {t}. Me dê uma palheta e receba a partitura, o playback e o reel antes do lançamento.",
+      backing: "Playback", chart: "Cifra no iReal Pro", opensApp: "abre no app", wont: "A cifra não abre?",
+      dlChart: "Baixe o arquivo da cifra", ios: "(iOS: Compartilhar → iReal Pro).", watchAria: "Assista ao reel no Instagram",
+      reelPrev: "prévia do reel", early: "Acesso antecipado", watch: "▶ Assistir ao reel", watchEarly: "▶ Assistir ao reel antes",
+      loadErr: "Não foi possível carregar os exercícios – atualize a página.",
+      notFound: "Nenhum exercício encontrado – tente o número do reel (ex.: 1) ou o nome.",
+      wayPdf: "A partitura está a caminho 🎷", wayAudio: "O playback está a caminho 🎧", wayChart: "O arquivo da cifra está a caminho 🎶",
+      opening: "Abrindo a cifra no iReal Pro… 🎶", tiles: ["Aplauso", "Palheta", "Boquilha", "Saxofone"], free: "Grátis", own: "Seu valor", ownB: "você escolhe",
+      from: "a partir de {p}", thanks: "Obrigado! 🎷",
+      thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora.",
+      dymekT: "Cada reel me leva horas", dymek: "Toco, gravo, edito, escrevo. Sua doação me permite continuar. Obrigado 🎷" },
+    es: { nazwa: "Español", gora: "Volver arriba", wszystkie: "Todos los ejercicios", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
+      lead: "Partituras para saxo, trompeta, clarinete, bajo e instrumentos en Do, además de pistas de acompañamiento para mis ejercicios de improvisación de jazz. Cada ejercicio pasa por las 12 tonalidades: descarga, dale al play y toca conmigo.",
+      reed: "Regálame una caña", find: "Busca un ejercicio", ph: "Número o nombre, p. ej. 1 o Maj6", loading: "Cargando ejercicios…",
+      foot: "Pistas creadas con {a}. Partituras © Antoni Kuzak.", support: "Apoya mi trabajo", close: "Cerrar",
+      malo: "Es gratis: tú decides. ¿Cuánto vale este ejercicio para ti?", howmany: "Cuántas cañas",
+      barSmall: "Todo aquí es gratis: una caña ayuda a que siga llegando.", lang: "Idioma",
+      instr: ["Saxo alto (E♭)", "Saxo tenor (B♭)", "Trompeta (B♭)", "Saxo soprano (B♭)", "Saxo barítono (E♭)", "Clarinete (B♭)", "Instrumentos en C (Do) – piano, guitarra, flauta, violín…", "Bajo – contrabajo, bajo eléctrico (clave de fa)"],
+      tpt: "trompeta B♭", bassclef: "C clave de fa", myInstr: "Mi instrumento", soon: "Pronto habrá nuevos ejercicios.",
+      download: "Descargar", notYet: "Aún no", forX: "para {x}", avail: "Disponible ahora:", sheet: "Partitura",
+      sheetFor: "Partitura para mi instrumento", ex: "Ejercicio {n}", fog1: "Acordes por las doce tonalidades",
+      fog2: "Partituras para cada instrumento, pista de acompañamiento y cifrado de iReal Pro: todo en un solo lugar",
+      unlocks: "Se desbloquea en", earlyTitle: "Acceso anticipado 🎷", getEarly: "Quiero acceso anticipado", anyReed: "cualquier caña lo desbloquea ya",
+      freeFrom: "Gratis para todos desde {t}. Regálame una caña y recibe la partitura, la pista y el reel antes del estreno.",
+      backing: "Pista de acompañamiento", chart: "Cifrado en iReal Pro", opensApp: "se abre en la app", wont: "¿No se abre el cifrado?",
+      dlChart: "Descarga el archivo del cifrado", ios: "(iOS: Compartir → iReal Pro).", watchAria: "Ver el reel en Instagram",
+      reelPrev: "vista previa del reel", early: "Acceso anticipado", watch: "▶ Ver el reel", watchEarly: "▶ Ver el reel antes",
+      loadErr: "No se pudieron cargar los ejercicios: actualiza la página.",
+      notFound: "No se encontró ningún ejercicio: prueba con el número del reel (p. ej. 1) o su nombre.",
+      wayPdf: "La partitura va en camino 🎷", wayAudio: "La pista va en camino 🎧", wayChart: "El archivo del cifrado va en camino 🎶",
+      opening: "Abriendo el cifrado en iReal Pro… 🎶", tiles: ["Aplauso", "Caña", "Boquilla", "Saxofón"], free: "Gratis", own: "Tu importe", ownB: "tú eliges",
+      from: "desde {p}", thanks: "¡Gracias! 🎷",
+      thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante.",
+      dymekT: "Cada reel me lleva horas", dymek: "Toco, grabo, edito, escribo. Tu donación me permite seguir. Gracias 🎷" },
+    it: { nazwa: "Italiano", gora: "Torna su", wszystkie: "Tutti gli esercizi", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
+      lead: "Spartiti per sax, tromba, clarinetto, basso e strumenti in Do, più le basi per i miei esercizi di improvvisazione jazz. Ogni esercizio passa per tutte le 12 tonalità: scarica, premi play e suona insieme a me.",
+      reed: "Offrimi un'ancia", find: "Trova un esercizio", ph: "Numero o nome, es. 1 o Maj6", loading: "Carico gli esercizi…",
+      foot: "Basi create con {a}. Spartiti © Antoni Kuzak.", support: "Sostieni il mio lavoro", close: "Chiudi",
+      malo: "È gratis: decidi tu. Quanto vale per te questo esercizio?", howmany: "Quante ance",
+      barSmall: "Qui è tutto gratis: un'ancia mi aiuta a continuare.", lang: "Lingua",
+      instr: ["Sax contralto (E♭)", "Sax tenore (B♭)", "Tromba (B♭)", "Sax soprano (B♭)", "Sax baritono (E♭)", "Clarinetto (B♭)", "Strumenti in C (Do) – pianoforte, chitarra, flauto, violino…", "Basso – contrabbasso, basso elettrico (chiave di basso)"],
+      tpt: "tromba B♭", bassclef: "C chiave di basso", myInstr: "Il mio strumento", soon: "Nuovi esercizi in arrivo.",
+      download: "Scarica", notYet: "Non ancora", forX: "per {x}", avail: "Disponibile ora:", sheet: "Spartito",
+      sheetFor: "Spartito per il mio strumento", ex: "Esercizio {n}", fog1: "Accordi in tutte e dodici le tonalità",
+      fog2: "Spartiti per ogni strumento, base e griglia iReal Pro: tutto in un unico posto",
+      unlocks: "Si sblocca tra", earlyTitle: "Accesso anticipato 🎷", getEarly: "Voglio l'accesso anticipato", anyReed: "qualsiasi ancia lo sblocca subito",
+      freeFrom: "Gratis per tutti da {t}. Offrimi un'ancia e ricevi lo spartito, la base e il reel prima dell'uscita.",
+      backing: "Base", chart: "Griglia iReal Pro", opensApp: "si apre nell'app", wont: "La griglia non si apre?",
+      dlChart: "Scarica il file della griglia", ios: "(iOS: Condividi → iReal Pro).", watchAria: "Guarda il reel su Instagram",
+      reelPrev: "anteprima del reel", early: "Accesso anticipato", watch: "▶ Guarda il reel", watchEarly: "▶ Guarda il reel in anteprima",
+      loadErr: "Impossibile caricare gli esercizi: aggiorna la pagina.",
+      notFound: "Nessun esercizio trovato: prova con il numero del reel (es. 1) o con il nome.",
+      wayPdf: "Lo spartito è in arrivo 🎷", wayAudio: "La base è in arrivo 🎧", wayChart: "Il file della griglia è in arrivo 🎶",
+      opening: "Apro la griglia in iReal Pro… 🎶", tiles: ["Applauso", "Ancia", "Bocchino", "Sassofono"], free: "Gratis", own: "Importo libero", ownB: "scegli tu",
+      from: "da {p}", thanks: "Grazie! 🎷",
+      thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito.",
+      dymekT: "Ogni reel mi costa ore", dymek: "Suono, registro, monto, scrivo. La tua donazione mi permette di continuare. Grazie 🎷" },
+    ja: { nazwa: "日本語", gora: "ページの先頭へ", wszystkie: "すべてのエクササイズ", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
+      lead: "サックス、トランペット、クラリネット、ベース、C管楽器のための楽譜と、ジャズ・アドリブ練習用のバッキングトラックです。すべてのエクササイズを12キーで練習できます。ダウンロードして、再生しながら一緒に吹いてみてください。",
+      reed: "リードを1枚おごる", find: "エクササイズを探す", ph: "番号または名前（例：1、Maj6）", loading: "エクササイズを読み込み中…",
+      foot: "バッキングトラックは{a}で作成。楽譜 © Antoni Kuzak", support: "活動を応援する", close: "閉じる",
+      malo: "無料です。金額はあなたが決めてください。このエクササイズにはどのくらいの価値がありますか？", howmany: "リードの枚数",
+      barSmall: "ここにあるものはすべて無料です。リード1枚が次の教材につながります。", lang: "言語",
+      instr: ["アルトサックス (E♭)", "テナーサックス (B♭)", "トランペット (B♭)", "ソプラノサックス (B♭)", "バリトンサックス (E♭)", "クラリネット (B♭)", "C管楽器 – ピアノ、ギター、フルート、バイオリンなど", "ベース – コントラバス、エレキベース (ヘ音記号)"],
+      tpt: "B♭ トランペット", bassclef: "C ヘ音記号", myInstr: "自分の楽器", soon: "新しいエクササイズを準備中です。",
+      download: "ダウンロード", notYet: "準備中", forX: "{x}用", avail: "現在ダウンロードできるもの：", sheet: "楽譜",
+      sheetFor: "自分の楽器の楽譜", ex: "エクササイズ {n}", fog1: "12キーすべてを巡るコード進行",
+      fog2: "全楽器の楽譜、バッキングトラック、iReal Proのコード譜をまとめて",
+      unlocks: "公開まで", earlyTitle: "先行アクセス 🎷", getEarly: "先行アクセスする", anyReed: "リード1枚で今すぐ解除",
+      freeFrom: "{t}から誰でも無料。リードを1枚おごると、楽譜・バッキングトラック・リールを公開前に入手できます。",
+      backing: "バッキングトラック", chart: "iReal Pro コード譜", opensApp: "アプリで開きます", wont: "コード譜が開かない場合：",
+      dlChart: "コード譜ファイルをダウンロード", ios: "（iOS：共有 → iReal Pro）", watchAria: "Instagramでリールを見る",
+      reelPrev: "リールのプレビュー", early: "先行アクセス", watch: "▶ リールを見る", watchEarly: "▶ リールを先に見る",
+      loadErr: "エクササイズを読み込めませんでした。ページを更新してください。",
+      notFound: "エクササイズが見つかりません。リールの番号（例：1）または名前で試してください。",
+      wayPdf: "楽譜をお届けします 🎷", wayAudio: "バッキングトラックをお届けします 🎧", wayChart: "コード譜ファイルをお届けします 🎶",
+      opening: "iReal Proでコード譜を開いています… 🎶", tiles: ["拍手", "リード", "マウスピース", "サックス"], free: "無料", own: "金額を自由に", ownB: "自分で決める",
+      from: "{p}から", thanks: "ありがとうございます！🎷",
+      thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。",
+      dymekT: "1本のリールに何時間もかかります", dymek: "演奏、録音、編集、譜面づくり。あなたの寄付が、続ける力になります。ありがとう 🎷" },
+    fr: { nazwa: "Français", gora: "Haut de page", wszystkie: "Tous les exercices", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
+      lead: "Partitions pour saxophone, trompette, clarinette, basse et instruments en ut, avec des playbacks pour mes exercices d'improvisation jazz. Chaque exercice passe par les 12 tonalités : télécharge, lance la lecture et joue avec moi.",
+      reed: "Offre-moi une anche", find: "Trouver un exercice", ph: "Numéro ou nom, p. ex. 1 ou Maj6", loading: "Chargement des exercices…",
+      foot: "Playbacks créés avec {a}. Partitions © Antoni Kuzak.", support: "Soutenir mon travail", close: "Fermer",
+      malo: "C'est gratuit : c'est toi qui choisis. Que vaut cet exercice pour toi ?", howmany: "Combien d'anches",
+      barSmall: "Tout ici est gratuit : une anche m'aide à continuer.", lang: "Langue",
+      instr: ["Sax alto (E♭)", "Sax ténor (B♭)", "Trompette (B♭)", "Sax soprano (B♭)", "Sax baryton (E♭)", "Clarinette (B♭)", "Instruments en C (ut) – piano, guitare, flûte, violon…", "Basse – contrebasse, basse électrique (clé de fa)"],
+      tpt: "trompette B♭", bassclef: "C clé de fa", myInstr: "Mon instrument", soon: "De nouveaux exercices arrivent bientôt.",
+      download: "Télécharger", notYet: "Pas encore", forX: "pour {x}", avail: "Disponible maintenant :", sheet: "Partition",
+      sheetFor: "Partition pour mon instrument", ex: "Exercice {n}", fog1: "Des accords dans les douze tonalités",
+      fog2: "Partitions pour chaque instrument, playback et grille iReal Pro : tout au même endroit",
+      unlocks: "Débloqué dans", earlyTitle: "Accès anticipé 🎷", getEarly: "Obtenir l'accès anticipé", anyReed: "n'importe quelle anche le débloque tout de suite",
+      freeFrom: "Gratuit pour tous à partir de {t}. Offre-moi une anche et reçois la partition, le playback et le reel avant sa sortie.",
+      backing: "Playback", chart: "Grille iReal Pro", opensApp: "s'ouvre dans l'appli", wont: "La grille ne s'ouvre pas ?",
+      dlChart: "Télécharge le fichier de la grille", ios: "(iOS : Partager → iReal Pro).", watchAria: "Voir le reel sur Instagram",
+      reelPrev: "aperçu du reel", early: "Accès anticipé", watch: "▶ Voir le reel", watchEarly: "▶ Voir le reel en avance",
+      loadErr: "Impossible de charger les exercices : actualise la page.",
+      notFound: "Aucun exercice trouvé : essaie le numéro du reel (p. ex. 1) ou son nom.",
+      wayPdf: "La partition arrive 🎷", wayAudio: "Le playback arrive 🎧", wayChart: "Le fichier de la grille arrive 🎶",
+      opening: "Ouverture de la grille dans iReal Pro… 🎶", tiles: ["Bravo", "Anche", "Bec", "Saxophone"], free: "Gratuit", own: "Ton montant", ownB: "tu choisis",
+      from: "dès {p}", thanks: "Merci ! 🎷",
+      thanksText: "Ton anche est en route : merci ! Pendant les 30 prochains jours, chaque téléchargement s'ouvre tout de suite.",
+      dymekT: "Chaque reel me prend des heures", dymek: "Je joue, j'enregistre, je monte, j'écris. Ton don me permet de continuer. Merci 🎷" },
+  };
+  const KOLEJNOSC = ["en", "pl", "pt", "es", "it", "fr", "ja"], LOCALE = { pt: "pt-BR" };
+  let jezyk = "en";
+  try { const z = localStorage.getItem("jezyk"); if (T[z]) jezyk = z; else throw 0; } catch (e) {
+    for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])) {
+      const j = String(l).split(/[-_]/)[0].toLowerCase(); if (T[j]) { jezyk = j; break; }
+    }
+  }
+  let t = T[jezyk];
+  const f = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+  const tlumacz = () => {
+    document.documentElement.lang = LOCALE[jezyk] || jezyk; document.title = t.title;
+    for (const el of document.querySelectorAll("[data-t]")) el.textContent = (el.dataset.pre || "") + t[el.dataset.t];
+    for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = t[el.dataset.tp];
+    for (const el of document.querySelectorAll("[data-ta]")) el.setAttribute("aria-label", t[el.dataset.ta]);
+    for (const el of document.querySelectorAll("[data-th]")) el.innerHTML = f(t[el.dataset.th], { a: '<a href="https://www.irealpro.com/">iReal Pro</a>' });
+  };
+  const wybor = document.getElementById("jezyk");
+  wybor.innerHTML = KOLEJNOSC.map(k => `<option value="${k}"${k === jezyk ? " selected" : ""}>${T[k].nazwa}</option>`).join("");
+  tlumacz();
+  // „Buy me a reed” (od 6.12.2026): jedna waluta wg języka przeglądarki – 5 krajów z góry listy obserwujących
+  // (kraje.json 6.12: PL, BR, US, JP, IT → Europa). Linki Stripe (konto acct_1UicCkIvZaW4n0DM, metadane
+  // source: strona_reed, tile, currency; „wlasna” = kwota wpisywana, min. = cena Reed, na start 2× Saxophone) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
+  const WALUTY = {
+    usd: { wlasna: "https://buy.stripe.com/7sY5kE3cT7S2g3ua5LfAc0B", cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [1, "https://buy.stripe.com/7sY4gA9Bh7S24kMcdTfAc0c"], [3, "https://buy.stripe.com/8x24gA8xd5JU3gI0vbfAc0d"], [5, "https://buy.stripe.com/dRmaEY8xd1tE18Aa5LfAc0e"]] },
+    pln: { wlasna: "https://buy.stripe.com/6oU4gA7t92xI6sUfq5fAc0A", cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
+      [3, "https://buy.stripe.com/3cIaEYfZF1tE5oQdhXfAc06"], [5, "https://buy.stripe.com/8x29AU14Lgoy7wY91HfAc07"], [10, "https://buy.stripe.com/14AcN600H1tE3gIem1fAc08"]] },
+    brl: { wlasna: "https://buy.stripe.com/aFa3cw5l16NYeZq4LrfAc0D", cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
+      [5, "https://buy.stripe.com/14AaEY4gXa0a2cE2DjfAc09"], [15, "https://buy.stripe.com/6oU3cw5l11tEeZqem1fAc0a"], [25, "https://buy.stripe.com/dRmbJ200Hc8i7wY2DjfAc0b"]] },
+    eur: { wlasna: "https://buy.stripe.com/cNiaEY14Lb4e3gIem1fAc0C", cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [1, "https://buy.stripe.com/7sY5kEdRxb4eg3u91HfAc0f"], [3, "https://buy.stripe.com/7sY8wQcNtc8i9F6fq5fAc0g"], [5, "https://buy.stripe.com/4gMaEYfZF7S25oQ6TzfAc0h"]] },
+    jpy: { wlasna: "https://buy.stripe.com/dRmfZi14L2xI5oQem1fAc0E", cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+      [150, "https://buy.stripe.com/aFadRa4gX4FQeZq5PvfAc0i"], [450, "https://buy.stripe.com/5kQ7sMaFl8W68B25PvfAc0j"], [750, "https://buy.stripe.com/aFa6oIcNt4FQ6sU91HfAc0k"]] },
+  };
+  // waluta: pierwszy pasujący język z listy przeglądarki; region (pl-PL, pt-BR, it-IT, en-IE…) ma pierwszeństwo,
+  // potem sam język (pl, pt → Brazylia, ja, języki strefy euro; es / en bez regionu strefy euro → USD)
+  const EURO = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+  const waluta = (() => {
+    for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])) {
+      const [j, r = ""] = String(l).split(/[-_]/), jj = j.toLowerCase(), rr = r.toUpperCase();
+      if (rr === "PL") return "pln"; if (rr === "BR") return "brl"; if (rr === "JP") return "jpy"; if (EURO.includes(rr)) return "eur";
+      if (rr) { if (jj === "pl") return "pln"; if (jj === "ja") return "jpy"; continue; }
+      if (jj === "pl") return "pln"; if (jj === "pt") return "brl"; if (jj === "ja") return "jpy";
+      if (["it", "de", "fr", "nl", "fi", "el", "sk", "sl", "et", "lv", "lt", "hr", "mt", "ga", "lb"].includes(jj)) return "eur";
+    }
+    return "usd";
+  })();
+  // Art déco: kolor karty = rodzina akordu (jak w książce ćwiczeń: nuty/ksiazki_artdeco.py RODZINA_CW); nowe ćwiczenie – wg słów w id
+  const KOLOR_RODZINY = { major: "#2FA38A", minor: "#D0553A", dominant: "#D4A72C", diminished: "#91c6ae", blues: "#F3EAD3" };
+  const RODZINA_CW = { "pentatonic-shape-1": "minor", "minor-ii-v-i": "minor", "maj6": "major", "major-blues-lick-dominant-7": "blues" };
+  const rodzina = c => c.rodzina || RODZINA_CW[c.id] || (/blues/.test(c.id) ? "blues" : /dimin/.test(c.id) ? "diminished"
+    : /minor/.test(c.id) ? "minor" : /dominant|altered/.test(c.id) ? "dominant" : "major");
+  const kolor = c => KOLOR_RODZINY[rodzina(c)] || KOLOR_RODZINY.major;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lista = document.getElementById("lista");
+  // instrument -> pliki z nutami do wyboru (pierwszy dostępny); klucze pdf: C, Bb, Eb, Tpt (trąbka, niższy rejestr),
+  // Bass (klucz basowy – kontrabas, gitara basowa; od 30.11.2026)
+  const INSTRUMENTY = [
+    ["alto", "Alto sax (E♭)", ["Eb"]],
+    ["tenor", "Tenor sax (B♭)", ["Bb"]],
+    ["trumpet", "Trumpet (B♭)", ["Tpt", "Bb"]],
+    ["soprano", "Soprano sax (B♭)", ["Bb"]],
+    ["bari", "Baritone sax (E♭)", ["Eb"]],
+    ["clarinet", "Clarinet (B♭)", ["Bb"]],
+    ["c", "C instruments – piano, guitar, flute, violin…", ["C"]],
+    ["bass", "Bass – double bass, bass guitar (bass clef)", ["Bass"]],
+  ];
+  const STROJ = { C: "C", Bb: "B♭", Eb: "E♭", Tpt: "B♭ trumpet", Bass: "C bass clef" };  // do licznika (po angielsku)
+  const stroj = k => ({ Tpt: t.tpt, Bass: t.bassclef })[k] || STROJ[k];
+  // wybrany instrument – jeden dla całej strony (każda karta ma swoją listę, zmiana w jednej zmienia wszystkie)
+  let instrument = "c";  // domyślnie C – klucz wiolinowy (12.12.2026)
+  try { const z = localStorage.getItem("instrument"); if (INSTRUMENTY.some(i => i[0] === z)) instrument = z; } catch (e) {}
+  const lista_instr = id => `<select class="szukaj instr" id="instr-${esc(id)}" aria-label="${esc(t.myInstr)}">`
+    + INSTRUMENTY.map(([k], n) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(t.instr[n])}</option>`).join("") + "</select>";
+  const podglad = new URLSearchParams(location.search).has("preview");
+  let cwiczenia = [], wszystkie = [];
+  // „publish” = chwila publikacji rolki; wcześniej niż 24 h przed nią ćwiczenia nie widać wcale
+  const rysuj = () => {
+    const teraz = Date.now();
+    const ex = cwiczenia = wszystkie.filter(c => podglad || !c.publish || Date.parse(c.publish) - teraz <= WCZESNIEJ).sort((a, b) => (b.nr || 0) - (a.nr || 0));  // kolejność wg numeru ćwiczenia (najnowsze na górze)
+    lista.innerHTML = ex.length ? ex.map(karta).join("") : `<p class="empty">${esc(t.soon)}</p>`;
+    if (!rysuj.bylo) {  // tylko pierwsze wejście: karty po kolei co 30 ms
+      rysuj.bylo = true; [...lista.children].slice(0, 12).forEach((k, n) => k.style.setProperty("--i", n));
+      lista.classList.add("wejscie"); setTimeout(() => lista.classList.remove("wejscie"), 2000);
+    }
+  };
+
+  // przycisk pobierania nut dla wybranego instrumentu
+  const przycisk = c => {
+    const ktory = Math.max(0, INSTRUMENTY.findIndex(i => i[0] === instrument)), klucze = INSTRUMENTY[ktory][2], nazwa = t.instr[ktory];
+    const k = klucze.find(k => c.pdf[k]);
+    if (k) return `<a class="btn" href="${esc(c.pdf[k])}" download>${esc(t.download)} <small>PDF · ${esc(stroj(k))}</small></a>`;
+    const inne = Object.keys(c.pdf).map(k => `<a href="${esc(c.pdf[k])}" download>${esc(stroj(k) || k)}</a>`).join(", ");
+    return `<span class="btn off">${esc(t.notYet)} <small>${esc(f(t.forX, { x: nazwa.replace(/ \(.*/, "") }))}</small></span>`
+      + `<p class="note" style="flex-basis:100%;margin:0">${esc(t.avail)} ${inne}</p>`;
+  };
+  const nuty = c => {
+    if (!c.pdf) return "";
+    if (typeof c.pdf === "string") return `<div class="nuty"><a class="btn" href="${esc(c.pdf)}" download>${esc(t.sheet)} <small>PDF</small></a></div>`;
+    return `<div class="nuty"><label class="hand" for="instr-${esc(c.id)}">${esc(t.sheetFor)}</label>`
+      + `<div class="pdfrow">${lista_instr(c.id)}<span class="pobierz" style="display:contents">${przycisk(c)}</span></div></div>`;
+  };
+
+  // Early access: od 24 h przed „publish” ćwiczenie widać jako kartę zablokowaną (tytuł + odliczanie, bez linków do plików);
+  // kto kupił stroik („zaplacil”, 30 dni) – widzi pełną kartę z plakietką „Early access” i rolką z pliku „film”.
+  // 13.12.2026 (decyzja użytkownika): Early access WYŁĄCZONY – pliki są ciągle podmieniane. Kod zostaje;
+  // żeby włączyć z powrotem: WCZESNIEJ = 24 * 3600 * 1000. Przy 0 ćwiczenie pojawia się dopiero w chwili „publish” (?preview nadal pokazuje wszystko).
+  const WCZESNIEJ = 0;
+  const przed = c => !!c.publish && Date.parse(c.publish) > Date.now();
+  const kiedy = c => new Date(c.publish).toLocaleString(LOCALE[jezyk] || jezyk, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const zostalo = c => {
+    const s = Math.max(0, Math.floor((Date.parse(c.publish) - Date.now()) / 1000)), d = n => String(n).padStart(2, "0");
+    return `${d(Math.floor(s / 3600))}:${d(Math.floor(s / 60) % 60)}:${d(s % 60)}`;
+  };
+  const KLODKA = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="12" width="20" height="15" fill="currentColor"/><path d="M6.5 12V8a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  const zamknieta = (c, i) => `<section class="card zamek" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc([c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title].join(" ").toLowerCase())}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
+      ${c.poster ? `<div class="mini"><img class="poster" src="${esc(c.poster)}" alt="" loading="lazy">${KLODKA}</div>` : ""}
+      <div class="head">
+        ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}
+        <h2>${esc(c.title)}</h2>
+        <p class="prog mgla" aria-hidden="true">${esc(t.fog1)}</p>
+        <p class="meta mgla" aria-hidden="true">${esc(t.fog2)}</p>
+      </div>
+      <div class="body">
+        <span class="odlicz">${esc(t.unlocks)} <span class="zegar" data-id="${esc(c.id)}">${zostalo(c)}</span></span>
+        <a class="btn early reed-otworz" href="#" data-gdzie="early">${esc(t.getEarly)} <small>${esc(t.anyReed)}</small></a>
+        <p class="note">${esc(f(t.freeFrom, { t: kiedy(c) }))}</p>
+        <div class="btns" aria-hidden="true"><span class="btn duch">${esc(t.download)} <small>PDF</small></span><span class="btn duch">${esc(t.backing)}</span></div>
+      </div>
+    </section>`;
+
+  const karta = (c, i) => {
+    if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
+    const btns = [];
+    const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
+    if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>${esc(t.backing)} <small>${esc(fmt)}</small></a>`);
+    if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">${esc(t.chart)} <small>${esc(t.opensApp)}</small></a>`);
+    const ireal = c.ireal_file ? `<p class="note">${esc(t.wont)} <a href="${esc(c.ireal_file)}">${esc(t.dlChart)}</a> ${esc(t.ios)}</p>` : "";
+    const szukane = [c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
+    return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
+      ${c.poster ? (c.reel || (przed(c) && c.film)
+        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
+        : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}
+      <div class="head">
+        ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">${esc(t.early)}</span>`) : ""}
+        <h2>${esc(c.title)}</h2>
+        ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
+        <p class="meta">${esc(c.details)}</p>
+        ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">${esc(t.watch)}</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">${esc(t.watchEarly)}</a>` : "")}
+      </div>
+      <div class="body">
+        ${nuty(c)}
+        <div class="btns">${btns.join("")}</div>
+        ${ireal}
+        ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio>` : ""}
+      </div>
+    </section>`;
+  };
+
+  const pokazHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepUpsell?.(el); }
+  };
+
+  const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      wszystkie = d.exercises || [];
+      rysuj();
+      pokazHash();
+      // odliczanie co sekundę; w chwili publikacji karta odblokowuje się sama
+      setInterval(() => {
+        let koniec = false;
+        for (const z of document.querySelectorAll(".zegar")) {
+          const c = cwiczenia.find(c => c.id === z.dataset.id); if (!c) continue;
+          if (przed(c)) z.textContent = zostalo(c); else koniec = true;
+        }
+        if (koniec || wszystkie.some(c => c.publish && !cwiczenia.includes(c) && Date.parse(c.publish) - Date.now() <= WCZESNIEJ)) rysuj();
+      }, 1000);
+    })
+    .catch(() => { lista.innerHTML = `<p class="empty">${esc(t.loadErr)}</p>`; });
+
+  addEventListener("hashchange", pokazHash);
+  lista.addEventListener("change", e => {
+    if (!e.target.classList.contains("instr")) return;
+    instrument = e.target.value;
+    try { localStorage.setItem("instrument", instrument); } catch (err) {}
+    for (const c of cwiczenia) {
+      const k = document.getElementById(c.id);
+      if (!k || !c.pdf || typeof c.pdf === "string") continue;
+      const sel = k.querySelector(".instr"); if (sel) sel.value = instrument;
+      const p = k.querySelector(".pobierz"); if (p) { p.innerHTML = przycisk(c); p.querySelector(".btn")?.classList.add("nowy"); }
+    }
+  });
+
+  const pole = document.getElementById("szukaj");
+  const filtruj = () => {
+    const q = pole.value.trim().toLowerCase().replace(/^#/, "");
+    const karty = [...document.querySelectorAll(".card")];
+    let widac = 0;
+    for (const k of karty) {
+      const s = k.dataset.szukaj || "";
+      const ok = !q || (/^\d+$/.test(q) ? s.split(" ").includes(q) : s.includes(q));
+      k.hidden = !ok; if (ok) widac++;
+    }
+    let brak = document.getElementById("brak");
+    if (!widac && karty.length) {
+      if (!brak) { brak = document.createElement("p"); brak.id = "brak"; brak.className = "empty"; lista.after(brak); }
+      brak.textContent = t.notFound;
+    } else if (brak) brak.remove();
+  };
+  pole.addEventListener("input", filtruj);
+
+  // Licznik GoatCounter (panel: antonikuzak.goatcounter.com): wejścia na stronę liczy sam skrypt,
+  // a tu – kliknięcia w materiały jako zdarzenia „<id>/<co>”, np. maj6/pdf-eb, maj6/podklad, maj6/odsluch.
+  // Własne wejścia: raz w każdej przeglądarce otworzyć https://antonikuzak.github.io/#toggle-goatcounter
+  const zlicz = (c, co, opis) => {
+    try { window.goatcounter?.count?.({ path: `${c.id}/${co}`, title: `${c.title} · ${opis}`, event: true }); } catch (e) {}
+  };
+  const cwiczenie = el => { const k = el.closest(".card"); return k && cwiczenia.find(c => c.id === k.id); };
+  // „Buy me a reed” (od 6.12.2026, „ok” użytkownika – zastępuje okienko z odliczaniem i Ko-fi):
+  // - Pobranie z karty (PDF, podkład, plik iReala): plik NIE otwiera się od razu – okienko z 4 kafelkami
+  //   (Applause – Free / Reed / Mouthpiece / Saxophone). Applause i × (Esc) = plik od razu; płatny kafelek = płatność
+  //   Stripe w nowej karcie + plik. Ponowny klik w ten sam przycisk pobierania też otwiera plik. Okienko nie znika samo.
+  // - Link do aplikacji iReal Pro otwiera się od razu (okienko pokazuje się obok).
+  // - Nagłówek i duży żółty pasek na dole otwierają to samo okienko bez kafelka Applause.
+  // - „Zapłacił” = dopiero po powrocie z udanej płatności (#thanks-<kafelek>-<waluta>) – zapis w localStorage na 30 dni:
+  //   pobrania bez okienka, pasek znika. Kto wybrał Applause – pytanie przy każdym kolejnym pobraniu.
+  // Licznik (GoatCounter): <id>/reed-pokaz, <id>/reed-<wybor> (applause, reed, mouthpiece, saxophone, zamknij),
+  // naglowek|pasek/reed-pokaz i /reed-<wybor>, strona/reed-dzieki-<kafelek>-<waluta> (powrót po płatności),
+  // <id>/reed-bez-pytania (pobranie osoby, która zapłaciła). Tytuł zdarzenia zawiera walutę.
+  const okno = document.getElementById("wsparcie");
+  const tytul = okno.querySelector(".tytul"), malo = okno.querySelector(".malo");
+  const ZAPLACIL = "reed-zaplacil", DNI30 = 30 * 24 * 3600 * 1000;
+  const OPCJE = ["applause", "reed", "mouthpiece", "saxophone", "wlasna"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone", "Your amount"];
+  let zaplacil = false;
+  try { const z = JSON.parse(localStorage.getItem(ZAPLACIL) || "null"); zaplacil = !!(z && Date.now() - z.t < DNI30); } catch (e) {}
+  let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" | "pasek" }
+  const zliczSkad = (co, opis) => {
+    const sciezka = skad && skad.c ? skad.c.id : (skad && skad.gdzie) || "strona";
+    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "pasek" ? "Bottom bar" : skad && skad.gdzie === "naglowek" ? "Header" : skad && skad.gdzie === "early" ? "Early access" : "Page");
+    try { window.goatcounter?.count?.({ path: `${sciezka}/reed-${co}`, title: `${nazwa} · ${opis} (${waluta})`, event: true }); } catch (e) {}
+  };
+  // otwarcie pliku, na który czeka okienko (kliknięcie przepuszczone przez obsługę kliknięć karty)
+  const poszlo = a => { a.classList.add("poszlo"); setTimeout(() => a.classList.remove("poszlo"), 2500); };
+  const otworz = a => {
+    czekam = null;
+    if (!a.isConnected) { location.href = a.href; return; }
+    przepusc = a; a.click();
+  };
+  // okienko = natywny <dialog> (10.12.2026): warstwa nad stroną, fokus w środku, Esc i dotknięcie obok zamykają (closedby="any")
+  const ukryj = () => {
+    okno.classList.remove("widac", "dzieki"); document.body.classList.remove("okno"); malo.textContent = t.malo;
+    clearTimeout(ukryj.t); ukryj.t = setTimeout(() => { if (!okno.classList.contains("widac") && okno.open) okno.close(); }, 300);  // po animacji wyjścia
+  };
+  // okienko wyrasta z miejsca, w które dotknięto (i tam się chowa)
+  let dotyk = null;
+  document.addEventListener("pointerdown", e => { dotyk = { x: e.clientX, y: e.clientY }; }, true);
+  const zrodlo = () => {
+    okno.style.transition = "none"; okno.style.transform = "none";  // pozycja bez skalowania
+    const r = okno.getBoundingClientRect();
+    okno.style.transform = ""; void okno.offsetWidth; okno.style.transition = "";
+    if (!dotyk || !r.width) return;
+    okno.style.setProperty("--ox", `${Math.round(dotyk.x - r.left)}px`); okno.style.setProperty("--oy", `${Math.round(dotyk.y - r.top)}px`);
+  };
+  const pokaz = (napis, akcent, zero) => {
+    clearTimeout(ukryj.t);
+    if (!okno.open) { if (okno.showModal) okno.showModal(); else okno.setAttribute("open", ""); }
+    zrodlo();
+    okno.style.setProperty("--accent", akcent || "");
+    tytul.textContent = napis;
+    okno.classList.remove("widac", "dzieki"); void okno.offsetWidth; okno.classList.add("widac");
+    okno.classList.toggle("bezzera", !zero);
+    document.body.classList.add("okno");
+  };
+  const zamknij = () => {
+    if (okno.classList.contains("widac") && !okno.classList.contains("dzieki")) zliczSkad("zamknij", "closed (×)");
+    const a = czekam; ukryj(); if (a) otworz(a);
+  };
+
+  lista.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); const c = a && cwiczenie(a); if (!c) return;
+    if (a === przepusc) { przepusc = null; poszlo(a); return; }  // plik po wyborze w okienku – już policzony, pobieranie normalnie
+    if (czekam === a) { e.preventDefault(); ukryj(); otworz(a); return; }  // ponowny klik w ten sam przycisk = plik
+    const h = a.getAttribute("href");
+    const pdf = c.pdf && typeof c.pdf === "object" ? Object.keys(c.pdf).find(k => c.pdf[k] === h) : (c.pdf === h ? "pdf" : null);
+    let napis = "";
+    if (pdf) { zlicz(c, `pdf-${pdf.toLowerCase()}`, `PDF ${STROJ[pdf] || ""}`.trim()); napis = t.wayPdf; }
+    else if (h === c.audio) { zlicz(c, "podklad", "backing track (download)"); napis = t.wayAudio; }
+    else if (h === c.ireal_file) { zlicz(c, "ireal-plik", "iReal Pro (file)"); napis = t.wayChart; }
+    else if (h === c.ireal) {
+      zlicz(c, "ireal", "iReal Pro (app)");
+      if (!zaplacil) { czekam = null; skad = { c }; pokaz(t.opening, getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true); zliczSkad("pokaz", "reed box shown"); }
+      return;  // aplikacja otwiera się od razu
+    }
+    else if (h === c.reel) { zlicz(c, "rolka", "reel on Instagram"); return; }
+    else return;
+    if (zaplacil) { zlicz(c, "reed-bez-pytania", "download without asking (paid)"); poszlo(a); return; }
+    e.preventDefault();
+    czekam = a; skad = { c };
+    pokaz(napis, getComputedStyle(a.closest(".card")).getPropertyValue("--accent"), true);
+    zliczSkad("pokaz", "reed box shown");
+  });
+
+  // kafelki: Applause = plik od razu; płatny = Stripe w nowej karcie + plik
+  const ile = okno.querySelector(".ile"), jak = okno.querySelector(".jak");
+  const w = WALUTY[waluta];
+  const S = '<path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+  const IKONY = [
+    `<span class="brawa" aria-hidden="true">👏</span>`,
+    `<svg viewBox="0 0 12 28" aria-hidden="true">${S}</svg>`,
+    `<svg viewBox="0 0 16 28" aria-hidden="true"><path d="M3 27V13L9 1c3 3 4 7 4 12v14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 17h10M3 22h10" stroke="currentColor" stroke-width="2"/></svg>`,
+    `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h5l3 3v13c0 7 10 7 10 0v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12h10l-2.5 4h-5z" fill="currentColor"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>`,
+  ];
+  const kafelki = () => {
+    ile.innerHTML = NAZWY.slice(0, 4).map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("")
+      + `<button type="button" data-i="4" class="wlasna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2.2"/></svg><b>${esc(t.own)}</b><span>${esc(t.ownB)}</span></button>`;
+    document.querySelector(".pasek .od").textContent = f(t.from, { p: w.cena(w.linki[0][0]) });
+  };
+  kafelki();
+  jak.textContent = w.jak;
+  wybor.addEventListener("change", () => {
+    if (!T[wybor.value]) return;
+    jezyk = wybor.value; t = T[jezyk];
+    try { localStorage.setItem("jezyk", jezyk); } catch (e) {}
+    try { window.goatcounter?.count?.({ path: `strona/jezyk-${jezyk}`, title: `Language · ${jezyk}`, event: true }); } catch (e) {}
+    tlumacz(); kafelki(); if (wszystkie.length) { rysuj(); filtruj(); }
+  });
+  if (zaplacil) document.body.classList.add("zaplacil");
+  ile.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = +b.dataset.i, a = czekam;
+    const wl = k === 4;
+    zliczSkad(OPCJE[k], wl ? "Your amount" : k ? `${NAZWY[k]} ${w.cena(w.linki[k - 1][0])}` : "Applause (free)");
+    ukryj();
+    const link = wl ? w.wlasna : k ? w.linki[k - 1][1] : null;
+    if (link) window.open(link, "_blank", "noopener");
+    // plik: od razu (Applause); po płatnym – gdy strona znów widoczna (karta z płatnością zasłania stronę)
+    if (a && !k) otworz(a);
+    else if (a) setTimeout(() => {
+      if (!document.hidden) return otworz(a);
+      const wroc = () => { if (document.hidden) return; document.removeEventListener("visibilitychange", wroc); otworz(a); };
+      document.addEventListener("visibilitychange", wroc);
+    }, 400);
+  });
+  okno.querySelector(".zamknij").addEventListener("click", zamknij);
+  // Esc / dotknięcie obok: z animacją i jak × (plik otwiera się); gdy przeglądarka zamknęła sama – to samo po fakcie
+  okno.addEventListener("cancel", e => { e.preventDefault(); zamknij(); });
+  okno.addEventListener("close", () => { if (okno.classList.contains("widac")) zamknij(); });
+  // Safari bez closedby: dotknięcie tła poza okienkiem
+  if (!("closedBy" in HTMLDialogElement.prototype)) okno.addEventListener("click", e => {
+    if (e.target !== okno) return;
+    const r = okno.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) zamknij();
+  });
+  // nagłówek i pasek na dole – to samo okienko, bez Applause
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".reed-otworz"); if (!b) return;
+    e.preventDefault();
+    czekam = null; skad = { gdzie: b.dataset.gdzie || "strona" };
+    pokaz(b.dataset.gdzie === "early" ? t.earlyTitle : `${t.reed} 🎷`, "", false);
+    zliczSkad("pokaz", "reed box shown");
+  });
+  // powrót po udanej płatności: #thanks-<kafelek>-<waluta> → 30 dni bez pytania + podziękowanie
+  const poPlatnosci = () => {
+    const dzieki = /^#thanks-([a-z]+)-([a-z]{3})$/.exec(location.hash);
+    if (!dzieki) return;
+    try { localStorage.setItem(ZAPLACIL, JSON.stringify({ t: Date.now(), tile: dzieki[1], cur: dzieki[2] })); } catch (e) {}
+    zaplacil = true; document.body.classList.add("zaplacil");
+    if (wszystkie.length) rysuj();  // early access: zablokowane karty otwierają się od razu
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    skad = null;
+    const licz = () => { try { window.goatcounter?.count?.({ path: `strona/reed-dzieki-${dzieki[1]}-${dzieki[2]}`, title: `Paid · ${dzieki[1]} (${dzieki[2]})`, event: true }); } catch (e) {} };
+    if (window.goatcounter?.count) licz(); else addEventListener("load", () => setTimeout(licz, 300));
+    pokaz(t.thanks, "", false);
+    okno.classList.add("dzieki");
+    malo.textContent = t.thanksText;
+  };
+  poPlatnosci(); addEventListener("hashchange", poPlatnosci);
+  // odsłuch podkładu na stronie – raz na ćwiczenie
+  const sluchane = new Set();
+  lista.addEventListener("play", e => {
+    if (e.target.tagName !== "AUDIO") return;
+    const c = cwiczenie(e.target); if (!c || sluchane.has(c.id)) return;
+    sluchane.add(c.id); zlicz(c, "odsluch", "backing track (played on page)");
+  }, true);
+  // Sklep „Download all exercises” (12.12.2026): 3 opcje, ceny wg waluty (jak „Buy me a reed”), Payment Links Stripe
+  // (planer/worker-sklep/linki.json w rolki-studio) + ?client_reference_id=<język> → język strony pobierania.
+  const SKLEP_LINKI = {"pln": {"paczka": "https://buy.stripe.com/dRm00k5l1egqg3ub9PfAc0F", "cwiczenia": "https://buy.stripe.com/bJe00k00H8W62cE6TzfAc0G", "skale": "https://buy.stripe.com/7sY3cwaFla0ag3u4LrfAc0H"}, "brl": {"paczka": "https://buy.stripe.com/28EbJ25l12xIdVm1zffAc0I", "cwiczenia": "https://buy.stripe.com/aFaeVe6p52xI8B25PvfAc0J", "skale": "https://buy.stripe.com/cNifZi14Ldcm8B26TzfAc0K"}, "usd": {"paczka": "https://buy.stripe.com/00w28saFlc8i04wcdTfAc0L", "cwiczenia": "https://buy.stripe.com/3cI9AU14La0adVm91HfAc0M", "skale": "https://buy.stripe.com/4gM8wQbJp8W6eZqgu9fAc0N"}, "eur": {"paczka": "https://buy.stripe.com/dRm14odRx5JU3gI5PvfAc0O", "cwiczenia": "https://buy.stripe.com/dRm4gA6p56NYeZqfq5fAc0P", "skale": "https://buy.stripe.com/fZudRabJpb4e3gIcdTfAc0Q"}, "jpy": {"paczka": "https://buy.stripe.com/5kQ00k8xdfku9F63HnfAc0R", "cwiczenia": "https://buy.stripe.com/aFa28s8xd1tEaJa6TzfAc0S", "skale": "https://buy.stripe.com/5kQ6oI4gX0pA6sUb9PfAc0T"}};
+  const SKLEP_CENY = { usd: [19, 17, 12], pln: [49, 45, 32], brl: [39.9, 34.9, 24.9], eur: [17, 15, 11], jpy: [2500, 2200, 1600] };
+  const sklepCena = n => ({ usd: `$${n}`, pln: `${n} zł`, brl: `R$ ${n.toFixed(2).replace(".", ",")}`, eur: `€${n}`, jpy: `¥${n.toLocaleString("en")}` }[waluta]);
+  const SKLEP_T = {
+    en: { u1: "Free – the sheet music and backing track are yours!", u2: "Want every exercise in one book, plus the scale book to practise with?", ub: "Get the bundle", um: "See all options", gr: "+ all backing tracks (ZIP) and the iReal Pro playlist – free", t: "Download all exercises", w: "All exercises are free – every PDF and backing track below, one by one.", pod: "You only pay if you want the scale book or all exercises in one download.", p: "Bundle", pc: "Exercise book + scale book", z: "Best value",
+      c: "Exercise book", cc: "Every exercise in one PDF – 5 editions: E♭, B♭, B♭ trumpet, C, bass clef", s: "Scale book", sc: "Scales in all 12 keys – 7 languages",
+      info: "Pay once – download for any instrument. Free updates with every new exercise. After payment you get your download page – bookmark it." },
+    pl: { u1: "Za darmo – nuty i podkład są Twoje!", u2: "Chcesz wszystkie ćwiczenia w jednej książce i do tego podręcznik skal do ćwiczenia?", ub: "Kup paczkę", um: "Zobacz wszystkie opcje", gr: "+ wszystkie podkłady (ZIP) i playlista iReal Pro – gratis", t: "Pobierz wszystkie ćwiczenia", w: "Wszystkie ćwiczenia są darmowe – każdy PDF i podkład poniżej, jedno po drugim.", pod: "Płacisz tylko wtedy, gdy chcesz podręcznik skal albo wszystkie ćwiczenia naraz, w jednym pobraniu.", p: "Paczka", pc: "Książka ćwiczeń + podręcznik skal", z: "Najtaniej",
+      c: "Książka ćwiczeń", cc: "Wszystkie ćwiczenia w jednym PDF – 5 wydań: E♭, B♭, trąbka B♭, C, klucz basowy", s: "Podręcznik skal", sc: "Skale we wszystkich 12 tonacjach – 7 języków",
+      info: "Płacisz raz – pobierasz na dowolny instrument. Aktualizacje z każdym nowym ćwiczeniem gratis. Po zapłacie dostajesz stronę pobierania – zapisz ją w zakładkach." },
+    pt: { u1: "Grátis – a partitura e o playback são seus!", u2: "Quer todos os exercícios num só livro, mais o livro de escalas para praticar?", ub: "Quero o pacote", um: "Ver todas as opções", gr: "+ todos os playbacks (ZIP) e a playlist do iReal Pro – grátis", t: "Baixe todos os exercícios", w: "Todos os exercícios são grátis – cada PDF e playback aqui embaixo, um por um.", pod: "Você só paga se quiser o livro de escalas ou todos os exercícios de uma vez, num único download.", p: "Pacote", pc: "Livro de exercícios + livro de escalas", z: "Melhor preço",
+      c: "Livro de exercícios", cc: "Todos os exercícios num só PDF – 5 edições: E♭, B♭, trompete B♭, C, clave de fá", s: "Livro de escalas", sc: "Escalas em todos os 12 tons – 7 idiomas",
+      info: "Pague uma vez – baixe para qualquer instrumento. Atualizações grátis a cada novo exercício. Depois do pagamento você recebe sua página de download – salve nos favoritos." },
+    es: { u1: "Gratis: la partitura y la pista son tuyas.", u2: "¿Quieres todos los ejercicios en un solo libro y además el libro de escalas para practicar?", ub: "Quiero el paquete", um: "Ver todas las opciones", gr: "+ todas las pistas (ZIP) y la playlist de iReal Pro – gratis", t: "Descarga todos los ejercicios", w: "Todos los ejercicios son gratis: cada PDF y pista aquí abajo, uno a uno.", pod: "Solo pagas si quieres el libro de escalas o todos los ejercicios de una vez, en una sola descarga.", p: "Paquete", pc: "Libro de ejercicios + libro de escalas", z: "Mejor precio",
+      c: "Libro de ejercicios", cc: "Todos los ejercicios en un solo PDF – 5 ediciones: E♭, B♭, trompeta B♭, C, clave de fa", s: "Libro de escalas", sc: "Escalas en los 12 tonos – 7 idiomas",
+      info: "Pagas una vez y descargas para cualquier instrumento. Actualizaciones gratis con cada ejercicio nuevo. Tras el pago recibes tu página de descarga: guárdala en favoritos." },
+    it: { u1: "Gratis: lo spartito e la base sono tuoi!", u2: "Vuoi tutti gli esercizi in un solo libro, più il libro delle scale per esercitarti?", ub: "Prendi il pacchetto", um: "Vedi tutte le opzioni", gr: "+ tutte le basi (ZIP) e la playlist iReal Pro – gratis", t: "Scarica tutti gli esercizi", w: "Tutti gli esercizi sono gratis: ogni PDF e base qui sotto, uno per uno.", pod: "Paghi solo se vuoi il libro delle scale o tutti gli esercizi in una volta, in un unico download.", p: "Pacchetto", pc: "Libro di esercizi + libro delle scale", z: "Più conveniente",
+      c: "Libro di esercizi", cc: "Tutti gli esercizi in un solo PDF – 5 edizioni: E♭, B♭, tromba B♭, C, chiave di basso", s: "Libro delle scale", sc: "Scale in tutte le 12 tonalità – 7 lingue",
+      info: "Paghi una volta e scarichi per qualsiasi strumento. Aggiornamenti gratuiti a ogni nuovo esercizio. Dopo il pagamento ricevi la tua pagina di download: salvala nei preferiti." },
+    fr: { u1: "Gratuit – la partition et le playback sont à vous !", u2: "Vous voulez tous les exercices dans un seul livre, plus le livre de gammes pour travailler ?", ub: "Prendre le pack", um: "Voir toutes les options", gr: "+ tous les playbacks (ZIP) et la playlist iReal Pro – offerts", t: "Télécharger tous les exercices", w: "Tous les exercices sont gratuits – chaque PDF et playback ci-dessous, un par un.", pod: "Vous ne payez que pour le livre de gammes ou pour tous les exercices d'un coup, en un seul téléchargement.", p: "Pack", pc: "Livre d'exercices + livre de gammes", z: "Meilleur prix",
+      c: "Livre d'exercices", cc: "Tous les exercices dans un seul PDF – 5 éditions : E♭, B♭, trompette B♭, C, clé de fa", s: "Livre de gammes", sc: "Gammes dans les 12 tonalités – 7 langues",
+      info: "Payez une fois, téléchargez pour n'importe quel instrument. Mises à jour gratuites à chaque nouvel exercice. Après le paiement, vous recevez votre page de téléchargement – ajoutez-la aux favoris." },
+    ja: { u1: "楽譜とバッキングトラックは無料です！", u2: "全エクササイズを1冊にまとめた本と、練習に役立つスケール本もいかがですか？", ub: "セットを購入", um: "すべてのオプションを見る", gr: "+ 全バッキングトラック（ZIP）とiReal Proプレイリスト – 無料", t: "全エクササイズをダウンロード", w: "エクササイズはすべて無料。下のPDFとバッキングトラックを1つずつどうぞ。", pod: "有料なのは、スケール本と、全エクササイズの一括ダウンロードだけです。", p: "セット", pc: "エクササイズ本 + スケール本", z: "お得",
+      c: "エクササイズ本", cc: "全エクササイズを1つのPDFに – 5版：E♭、B♭、B♭トランペット、C、ヘ音記号", s: "スケール本", sc: "全12キーのスケール – 7言語",
+      info: "一度の支払いで、どの楽器用でもダウンロードできます。新しいエクササイズが加わるたびに無料で更新。支払い後にダウンロードページが開きます。ブックマークしてください。" },
+  };
+  const sklep = document.getElementById("sklep");
+  const rysujSklep = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta], ref = `?client_reference_id=${jezyk}`;
+    const opcja = (co, nazwa, opis, cena, ekstra = "") => `<a class="opcja${co === "paczka" ? " glowna" : ""}" data-co="${co}" href="${l[co]}${ref}" rel="noopener">` +
+      `<span class="on">${esc(nazwa)}${co === "paczka" ? `<span class="znaczek">${esc(k.z)} −${Math.round((1 - c[0] / (c[1] + c[2])) * 100)}%</span>` : ""}</span>` +
+      `<span class="co">${esc(opis)}</span>${co !== "skale" ? `<span class="co gratis">${esc(k.gr)}</span>` : ""}<span class="cena">${ekstra}${esc(sklepCena(cena))}</span></a>`;
+    sklep.innerHTML = `<p class="wolne">${esc(k.w)}</p><h2 id="sklep-t">${esc(k.t)}</h2><p class="pod">${esc(k.pod)}</p><div class="opcje">` +
+      opcja("paczka", k.p, k.pc, c[0], `<s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s>`) + opcja("cwiczenia", k.c, k.cc, c[1]) + opcja("skale", k.s, k.sc, c[2]) +
+      `</div><p class="info">${esc(k.info)} · ${esc(WALUTY[waluta].jak)}</p>`;
+  };
+  // upsell w karcie ćwiczenia (12.12.2026): wejście z linku (np. wiadomość „PDF”: ?z=dm#<id>) albo klik w darmowy PDF
+  // → pod plikami: „za darmo” + paczka (cena, przekreślona suma) + link do wszystkich opcji (#sklep)
+  const upsellHTML = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta];
+    return `<p class="u1">${esc(k.u1)}</p><p class="u2">${esc(k.u2)}</p><div class="ur">` +
+      `<a class="btn ubuy" data-co="paczka" href="${l.paczka}?client_reference_id=${jezyk}" rel="noopener">${esc(k.ub)} ` +
+      `<small><s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s> ${esc(sklepCena(c[0]))}</small></a>` +
+      `<a class="umore" href="#sklep">${esc(k.um)}</a></div>`;
+  };
+  window.sklepUpsell = karta => {
+    if (!karta || !karta.classList.contains("card") || karta.classList.contains("zamek")) return;
+    let u = karta.querySelector(".upsell");
+    if (!u) { u = document.createElement("div"); u.className = "upsell"; (karta.querySelector(".body") || karta).append(u);
+      try { window.goatcounter?.count?.({ path: `upsell-pokaz-${waluta}`, title: "Upsell · pokazany", event: true }); } catch (x) {} }
+    u.innerHTML = upsellHTML();
+  };
+  document.addEventListener("click", e => {
+    const pdf = e.target.closest(".card a.btn[download]");
+    if (pdf) setTimeout(() => window.sklepUpsell(pdf.closest(".card")), 400);
+    const kup = e.target.closest(".upsell a.ubuy");
+    if (kup) try { window.goatcounter?.count?.({ path: `upsell-paczka-${waluta}`, title: `Upsell · paczka (${waluta})`, event: true }); } catch (x) {}
+    const wiecej = e.target.closest(".upsell a.umore");
+    if (wiecej) { e.preventDefault(); sklep.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => u.innerHTML = upsellHTML());
+  rysujSklep();
+  wybor.addEventListener("change", () => { rysujSklep(); odswiezUpsell(); });
+  sklep.addEventListener("click", e => { const a = e.target.closest("a.opcja");
+    if (a) try { window.goatcounter?.count?.({ path: `sklep-${a.dataset.co}-${waluta}`, title: `Sklep · ${a.dataset.co} (${waluta})`, event: true }); } catch (x) {} });
+}
+</script>
+<script>
+  // przycisk „na górę” (10.12.2026): widać go, gdy nagłówek strony zniknie z ekranu
+  {
+    const g = document.querySelector(".na-gore"), h = document.querySelector("h1");
+    g.hidden = false;
+    new IntersectionObserver(([w]) => g.classList.toggle("widac", !w.isIntersecting && w.boundingClientRect.top < 0)).observe(h);
+    g.addEventListener("click", e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+  // strona jak aplikacja (10.12.2026): ikona na ekranie głównym + pobrane PDF-y bez internetu (sw.js)
+  if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+<script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

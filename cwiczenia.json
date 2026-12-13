@@ -236,6 +236,28 @@
       "audio": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-backing-track.m4a",
       "ireal": "irealb://II%20%2D%20V13b9%20%2D%20I69=Kuzak%20Antoni==Medium%20Swing=C==1r34LbKcu79b31F%2D7%20G1%7CQyX96FZL9b31C7%20%2DG%7CQyX96CZL9b3%7CC%2D7%20D44T%7CX96bA9XyQ%7C31bE%207%2DbB%7C%7CQyX69bEZL9b31bB%207%2DFb9%2CLZ6bBZL%2D%23C%7CQ%2D7%20AbGZL%2C9b31bD%207%2Db%7CA%7CQyX96bDZL9b31b69XybE%7CQy6AZL93b9LZ7%2DB%7CQyX96EZL9b13B%207%2D%23F%7C%7CQyX96B%20E13b1%23F%2079XyQ%7C%7CE%2D7%20A13b9%2CLZD69XyQ%7CA%2D7%20D13b9LZG69XyQZ%20=Brazilian%2DPartido%20Alto=200=3",
       "ireal_file": "cwiczenia/dominant-13b9-pattern-1/dominant-13b9-pattern-1-ireal-pro.html"
+    },
+    {
+      "nr": 16,
+      "id": "blues-lick-2",
+      "title": "Blues - Lick 2",
+      "progression": "Dominant 7 chords around the circle of fourths",
+      "details": "3rd to 5th by half steps, then three sixths with passing tones, landing on the root; blues ♯4 as a passing tone · alto sax (E♭) · iReal 200 BPM",
+      "date": "2026-12-13",
+      "publish": "2026-12-13T23:00:00+01:00",
+      "reel": "",
+      "film": "20261213-blues-lick-2.mp4",
+      "poster": "cwiczenia/blues-lick-2/poster.jpg",
+      "pdf": {
+        "Eb": "cwiczenia/blues-lick-2/blues-lick-2-sheet-music-eb.pdf",
+        "Bb": "cwiczenia/blues-lick-2/blues-lick-2-sheet-music-bb.pdf",
+        "Tpt": "cwiczenia/blues-lick-2/blues-lick-2-sheet-music-tpt.pdf",
+        "C": "cwiczenia/blues-lick-2/blues-lick-2-sheet-music-c.pdf",
+        "Bass": "cwiczenia/blues-lick-2/blues-lick-2-sheet-music-bass.pdf"
+      },
+      "audio": "cwiczenia/blues-lick-2/blues-lick-2-backing-track.m4a",
+      "ireal": "irealb://Dominant%207%20Fast=Exercise==Medium%20Swing=C=3=1r34LbKcu7QyX7b7XyQ%7C7bD%7CQyX7bA%7CQyXb7E%7CQyX7bB%7CQyX7FXyQ%7CGC44T%5B%7CB7XyQ%7CE7XyQ%7CA7XyQ%7CD7XyQ%7CG7XyQZ%20=Blues%2DFunky=100=3",
+      "ireal_file": "cwiczenia/blues-lick-2/blues-lick-2-ireal-pro.html"
     }
   ]
 }

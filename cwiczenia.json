@@ -342,6 +342,27 @@
    "audio": "cwiczenia/blues-lick-2/blues-lick-2-backing-track.m4a",
    "ireal": "irealb://Dominant%207%20Fast=Exercise==Medium%20Swing=C=3=1r34LbKcu7QyX7b7XyQ%7C7bD%7CQyX7bA%7CQyXb7E%7CQyX7bB%7CQyX7FXyQ%7CGC44T%5B%7CB7XyQ%7CE7XyQ%7CA7XyQ%7CD7XyQ%7CG7XyQZ%20=Blues%2DFunky=100=3",
    "ireal_file": "cwiczenia/blues-lick-2/blues-lick-2-ireal-pro.html"
+  },
+  {
+    "nr": 17,
+    "id": "pentatonic-pattern-1",
+    "title": "Pentatonic - Pattern 1",
+    "progression": "Major 7 chords in all 12 keys, up in minor thirds",
+    "details": "Minor pentatonic from the 3rd over a major 7 chord: start on the 5th, one shape (step, skip, step), same shape again, then down the Em7 chord · tenor sax · iReal Pop-Virtual Funk",
+    "date": "2026-12-15",
+    "publish": "2026-12-15T23:00:00+01:00",
+    "film": "20261215-pentatonic-pattern-1-ig.mp4",
+    "poster": "cwiczenia/pentatonic-pattern-1/poster.jpg",
+    "pdf": {
+      "Eb": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-sheet-music-eb.pdf",
+      "Bb": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-sheet-music-bb.pdf",
+      "Tpt": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-sheet-music-tpt.pdf",
+      "C": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-sheet-music-c.pdf",
+      "Bass": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-sheet-music-bass.pdf"
+    },
+    "audio": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-backing-track.m4a",
+    "ireal": "irealb://Major%207%20%281%20Bar%29%20In%20Minor%203rds=Kuzak%20Antoni==Medium%20Swing=C=5=1r34LbKcu7G%7CQyX%5E7XyQyX7%5EbD%7CQyX7%5EA%7CyQX7%5EbG%7CQyX7%5EbE%7CQ%7CE%5E7C44T%5B%5E7XyQ%7CBb%5E7XyQ%7C%7CD%5E7XyQ%7CF%5E7XyQ%7CAb%5E7XyQ%7CB%5E7XyQZ%20=Pop%2DVirtual%20Funk=0=3",
+    "ireal_file": "cwiczenia/pentatonic-pattern-1/pentatonic-pattern-1-ireal-pro.html"
   }
  ]
 }

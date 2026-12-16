@@ -399,6 +399,60 @@
   body.ad .upsell a.ubuy:hover, body.ad .upsell a.ubuy:focus-visible { background: var(--kr); }
   .upsell a.ubuy s { opacity: .65; margin-right: 4px; }
   .upsell a.umore { color: var(--gold); font-size: 14px; }
+  /* „Look inside” (17.12.2026): okładka 3D (płasko, bez cieni), kartkowanie PRAWDZIWYCH stron z PDF-ów (ksiazka-podglad/), liczby, miniatury przy opcjach */
+  .sklep .scena3d { display: block; width: 100%; padding: 6px 0 14px; margin: 0; background: none; border: 0; cursor: pointer; perspective: 900px; color: inherit; }
+  .sklep .ks3d { position: relative; display: block; width: min(168px, 44vw); margin: 0 auto; transform-style: preserve-3d; transform: rotateY(-26deg) rotateX(3deg); transition: transform .6s; }
+  .sklep .scena3d:hover .ks3d, .sklep .scena3d:focus-visible .ks3d { transform: rotateY(-8deg) rotateX(1deg); }
+  .sklep .scena3d:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .ks3d img { display: block; width: 100%; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); }
+  .ks3d .grzb { position: absolute; top: 0; left: 0; width: 20px; height: 100%; background: var(--gold); transform-origin: left; transform: rotateY(90deg) translateX(-20px); }
+  .ks3d .kart2 { position: absolute; top: 1.5%; right: -11px; width: 11px; height: 97%; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, #cfc4a8 1px 2px); transform-origin: left; transform: rotateY(90deg); }
+  .sklep .zajrzyj { display: block; margin: 0 auto 16px; padding: 10px 16px; background: var(--co); color: var(--czern); border: 0; font: 800 12px/1 var(--txt); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+  .sklep .zajrzyj:hover, .sklep .zajrzyj:focus-visible { background: var(--kr); outline: none; }
+  .sklep .liczby { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 0 14px; }
+  .sklep .liczby div { padding: 10px 6px; text-align: center; background: var(--czern); }
+  .sklep .liczby b { display: block; font: 400 24px/1 var(--tyt); color: var(--gold); }
+  .sklep .liczby small { font: 800 10px/1.2 var(--txt); letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  .sklep .liczby .dod { grid-column: 1 / -1; font: 800 11px/1.3 var(--txt); letter-spacing: .06em; color: var(--grey); }
+  .sklep a.opcja { grid-template-columns: 68px 1fr auto; }
+  .sklep .opcja .on, .sklep .opcja .co { grid-column: 2; }
+  .sklep .opcja .cena { grid-column: 3; }
+  .sklep .mini { grid-column: 1; grid-row: 1 / -1; position: relative; width: 56px; align-self: center; cursor: zoom-in; }
+  .sklep .mini.dwie { width: 66px; padding: 0 0 10px; }
+  .sklep .mini img { display: block; width: 56px; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); }
+  .sklep .mini.dwie img + img { position: absolute; left: 10px; top: 10px; }
+  .mod { position: fixed; inset: 0; z-index: 50; background: #111; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; overscroll-behavior: contain; }
+  .mod.on { display: flex; }
+  .mod .top { width: min(420px, 100%); display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mod .mt { font: 800 11px/1 var(--txt); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .mod .x { background: none; border: 0; color: var(--ink); font-size: 28px; line-height: 1; padding: 4px 10px; cursor: pointer; }
+  .mod .ksz, .mod .instr { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-bottom: 8px; }
+  .mod .ksz button, .mod .instr button { border: 0; background: var(--paper); color: var(--ink); padding: 9px 14px; font: 800 12px/1 var(--txt); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .mod .instr button { padding: 8px 11px; letter-spacing: .04em; }
+  .mod .ksz button.on { background: var(--co); color: var(--czern); }
+  .mod .instr button.on { background: var(--gold); color: var(--czern); }
+  .mod .instr { min-height: 30px; }
+  .mod .instr.ukryj { visibility: hidden; }
+  .mod .ksiega { width: min(340px, 82vw, 54vh); touch-action: pan-y; }
+  .mod .ksiega img { display: block; width: 100%; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); transition: opacity .25s; }
+  .mod .ksiega img.wy { opacity: 0; }
+  .mod .nav { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .mod .nav button { background: var(--paper); border: 0; color: var(--gold); width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+  .mod .kropki { display: flex; gap: 6px; }
+  .mod .kropki i { width: 8px; height: 8px; background: var(--line); display: block; }
+  .mod .kropki i.on { background: var(--gold); }
+  .mod .pod { margin: 10px 0 0; font-size: 13px; color: var(--grey); text-align: center; max-width: 340px; min-height: 2.8em; }
+  .upsell .scena { position: relative; height: 230px; margin: 0 0 10px; background: var(--czern); overflow: hidden; }
+  .upsell .scena .kart { position: absolute; width: 70px; top: 50%; left: 50%; translate: -50% -50%; transform: translate(var(--x), var(--y)) rotate(var(--r)); transition: transform .9s cubic-bezier(.5, 0, .2, 1), opacity .4s .5s; }
+  .upsell .scena .ksiazka { position: absolute; width: 132px; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; scale: .6; transition: opacity .4s .9s, scale .5s .9s cubic-bezier(.2, 1.2, .4, 1); }
+  .upsell .scena .twoja { position: absolute; width: 88px; right: 14px; top: 50%; translate: 0 -50%; opacity: 0; outline: 3px solid var(--gold); transition: opacity .4s 1.6s, translate .5s 1.6s; }
+  .upsell .scena .tag { position: absolute; right: 12px; bottom: 8px; font: 800 10px/1.2 var(--txt); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); opacity: 0; text-align: right; transition: opacity .4s 1.9s; }
+  .upsell .scena.zlozone .kart { transform: translate(-60px, 0) rotate(0) scale(.5); opacity: 0; }
+  .upsell .scena.zlozone .ksiazka { opacity: 1; scale: 1; }
+  .upsell .scena.zlozone .twoja { opacity: 1; translate: 0 -54%; }
+  .upsell .scena.zlozone .tag { opacity: 1; }
+  .upsell .scena img, .scena .twoja img { display: block; width: 100%; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { .upsell .scena *, .sklep .ks3d, .mod .ksiega img { transition: none !important; } }
 </style>
 </head>
 <body class="ad">
@@ -995,51 +1049,124 @@
   const SKLEP_T = {
     en: { u1: "Free – the sheet music and backing track are yours!", u2: "Want every exercise in one book, plus the scale book to practise with?", ub: "Get the bundle", um: "See all options", gr: "+ all backing tracks (ZIP) and the iReal Pro playlist – free", t: "Download all exercises", w: "All exercises are free – every PDF and backing track below, one by one.", pod: "You only pay if you want the scale book or all exercises in one download.", p: "Bundle", pc: "Exercise book + scale book", z: "Best value",
       c: "Exercise book", cc: "Every exercise in one PDF – 5 editions: E♭, B♭, B♭ trumpet, C, bass clef", s: "Scale book", sc: "Scales in all 12 keys – 7 languages",
-      info: "Pay once – download for any instrument. Free updates with every new exercise. After payment you get your download page – bookmark it." },
+      info: "Pay once – download for any instrument. Free updates with every new exercise. After payment you get your download page – bookmark it.",
+      lk: "Look inside", ne: "exercises", nk: "keys each", nw: "editions", ns: "+ 42 scales · backing tracks · iReal Pro playlist", ut: "This page is one of {n} exercises in the book – every one of them in your instrument's edition.", uy: "Your page = page {n}", mp1: "Contents – every exercise, one tap to its page", mp2: "Every exercise: sheet music in your edition, with links to the reel and backing track", ms1: "Scale diagram – every scale in every key, with chord symbols", ms2: "The same scale in notation, key by key", cl: "Close", pv: "Previous page", nx: "Next page", ed: "Edition" },
     pl: { u1: "Za darmo – nuty i podkład są Twoje!", u2: "Chcesz wszystkie ćwiczenia w jednej książce i do tego podręcznik skal do ćwiczenia?", ub: "Kup paczkę", um: "Zobacz wszystkie opcje", gr: "+ wszystkie podkłady (ZIP) i playlista iReal Pro – gratis", t: "Pobierz wszystkie ćwiczenia", w: "Wszystkie ćwiczenia są darmowe – każdy PDF i podkład poniżej, jedno po drugim.", pod: "Płacisz tylko wtedy, gdy chcesz podręcznik skal albo wszystkie ćwiczenia naraz, w jednym pobraniu.", p: "Paczka", pc: "Książka ćwiczeń + podręcznik skal", z: "Najtaniej",
       c: "Książka ćwiczeń", cc: "Wszystkie ćwiczenia w jednym PDF – 5 wydań: E♭, B♭, trąbka B♭, C, klucz basowy", s: "Podręcznik skal", sc: "Skale we wszystkich 12 tonacjach – 7 języków",
-      info: "Płacisz raz – pobierasz na dowolny instrument. Aktualizacje z każdym nowym ćwiczeniem gratis. Po zapłacie dostajesz stronę pobierania – zapisz ją w zakładkach." },
+      info: "Płacisz raz – pobierasz na dowolny instrument. Aktualizacje z każdym nowym ćwiczeniem gratis. Po zapłacie dostajesz stronę pobierania – zapisz ją w zakładkach.",
+      lk: "Zajrzyj do środka", ne: "ćwiczeń", nk: "tonacji w każdym", nw: "wydań", ns: "+ 42 skale · podkłady · playlista iReal Pro", ut: "Ta strona to jedno z {n} ćwiczeń w książce – każde w wydaniu na Twój instrument.", uy: "Twoja strona = str. {n}", mp1: "Spis treści – każde ćwiczenie, jeden dotyk do jego strony", mp2: "Każde ćwiczenie: nuty w Twoim wydaniu, z linkami do rolki i podkładu", ms1: "Diagram skali – każda skala w każdej tonacji, z symbolami akordów", ms2: "Ta sama skala w nutach, tonacja po tonacji", cl: "Zamknij", pv: "Poprzednia strona", nx: "Następna strona", ed: "Wydanie" },
     pt: { u1: "Grátis – a partitura e o playback são seus!", u2: "Quer todos os exercícios num só livro, mais o livro de escalas para praticar?", ub: "Quero o pacote", um: "Ver todas as opções", gr: "+ todos os playbacks (ZIP) e a playlist do iReal Pro – grátis", t: "Baixe todos os exercícios", w: "Todos os exercícios são grátis – cada PDF e playback aqui embaixo, um por um.", pod: "Você só paga se quiser o livro de escalas ou todos os exercícios de uma vez, num único download.", p: "Pacote", pc: "Livro de exercícios + livro de escalas", z: "Melhor preço",
       c: "Livro de exercícios", cc: "Todos os exercícios num só PDF – 5 edições: E♭, B♭, trompete B♭, C, clave de fá", s: "Livro de escalas", sc: "Escalas em todos os 12 tons – 7 idiomas",
-      info: "Pague uma vez – baixe para qualquer instrumento. Atualizações grátis a cada novo exercício. Depois do pagamento você recebe sua página de download – salve nos favoritos." },
+      info: "Pague uma vez – baixe para qualquer instrumento. Atualizações grátis a cada novo exercício. Depois do pagamento você recebe sua página de download – salve nos favoritos.",
+      lk: "Ver por dentro", ne: "exercícios", nk: "tons em cada um", nw: "edições", ns: "+ 42 escalas · playbacks · playlist do iReal Pro", ut: "Esta página é um dos {n} exercícios do livro – cada um na edição do seu instrumento.", uy: "Sua página = pág. {n}", mp1: "Índice – cada exercício, um toque até a página", mp2: "Cada exercício: partitura na sua edição, com links para o reel e o playback", ms1: "Diagrama da escala – cada escala em cada tom, com cifras", ms2: "A mesma escala em notação, tom por tom", cl: "Fechar", pv: "Página anterior", nx: "Próxima página", ed: "Edição" },
     es: { u1: "Gratis: la partitura y la pista son tuyas.", u2: "¿Quieres todos los ejercicios en un solo libro y además el libro de escalas para practicar?", ub: "Quiero el paquete", um: "Ver todas las opciones", gr: "+ todas las pistas (ZIP) y la playlist de iReal Pro – gratis", t: "Descarga todos los ejercicios", w: "Todos los ejercicios son gratis: cada PDF y pista aquí abajo, uno a uno.", pod: "Solo pagas si quieres el libro de escalas o todos los ejercicios de una vez, en una sola descarga.", p: "Paquete", pc: "Libro de ejercicios + libro de escalas", z: "Mejor precio",
       c: "Libro de ejercicios", cc: "Todos los ejercicios en un solo PDF – 5 ediciones: E♭, B♭, trompeta B♭, C, clave de fa", s: "Libro de escalas", sc: "Escalas en los 12 tonos – 7 idiomas",
-      info: "Pagas una vez y descargas para cualquier instrumento. Actualizaciones gratis con cada ejercicio nuevo. Tras el pago recibes tu página de descarga: guárdala en favoritos." },
+      info: "Pagas una vez y descargas para cualquier instrumento. Actualizaciones gratis con cada ejercicio nuevo. Tras el pago recibes tu página de descarga: guárdala en favoritos.",
+      lk: "Echa un vistazo", ne: "ejercicios", nk: "tonalidades en cada uno", nw: "ediciones", ns: "+ 42 escalas · pistas · playlist de iReal Pro", ut: "Esta página es uno de los {n} ejercicios del libro, cada uno en la edición de tu instrumento.", uy: "Tu página = pág. {n}", mp1: "Índice: cada ejercicio, un toque hasta su página", mp2: "Cada ejercicio: partitura en tu edición, con enlaces al reel y a la pista", ms1: "Diagrama de la escala: cada escala en cada tonalidad, con cifrados", ms2: "La misma escala en notación, tonalidad por tonalidad", cl: "Cerrar", pv: "Página anterior", nx: "Página siguiente", ed: "Edición" },
     it: { u1: "Gratis: lo spartito e la base sono tuoi!", u2: "Vuoi tutti gli esercizi in un solo libro, più il libro delle scale per esercitarti?", ub: "Prendi il pacchetto", um: "Vedi tutte le opzioni", gr: "+ tutte le basi (ZIP) e la playlist iReal Pro – gratis", t: "Scarica tutti gli esercizi", w: "Tutti gli esercizi sono gratis: ogni PDF e base qui sotto, uno per uno.", pod: "Paghi solo se vuoi il libro delle scale o tutti gli esercizi in una volta, in un unico download.", p: "Pacchetto", pc: "Libro di esercizi + libro delle scale", z: "Più conveniente",
       c: "Libro di esercizi", cc: "Tutti gli esercizi in un solo PDF – 5 edizioni: E♭, B♭, tromba B♭, C, chiave di basso", s: "Libro delle scale", sc: "Scale in tutte le 12 tonalità – 7 lingue",
-      info: "Paghi una volta e scarichi per qualsiasi strumento. Aggiornamenti gratuiti a ogni nuovo esercizio. Dopo il pagamento ricevi la tua pagina di download: salvala nei preferiti." },
+      info: "Paghi una volta e scarichi per qualsiasi strumento. Aggiornamenti gratuiti a ogni nuovo esercizio. Dopo il pagamento ricevi la tua pagina di download: salvala nei preferiti.",
+      lk: "Sfoglia il libro", ne: "esercizi", nk: "tonalità in ciascuno", nw: "edizioni", ns: "+ 42 scale · basi · playlist iReal Pro", ut: "Questa pagina è uno dei {n} esercizi del libro, ciascuno nell'edizione del tuo strumento.", uy: "La tua pagina = pag. {n}", mp1: "Indice – ogni esercizio, un tocco fino alla sua pagina", mp2: "Ogni esercizio: spartito nella tua edizione, con link al reel e alla base", ms1: "Diagramma della scala – ogni scala in ogni tonalità, con le sigle degli accordi", ms2: "La stessa scala in notazione, tonalità per tonalità", cl: "Chiudi", pv: "Pagina precedente", nx: "Pagina successiva", ed: "Edizione" },
     fr: { u1: "Gratuit – la partition et le playback sont à vous !", u2: "Vous voulez tous les exercices dans un seul livre, plus le livre de gammes pour travailler ?", ub: "Prendre le pack", um: "Voir toutes les options", gr: "+ tous les playbacks (ZIP) et la playlist iReal Pro – offerts", t: "Télécharger tous les exercices", w: "Tous les exercices sont gratuits – chaque PDF et playback ci-dessous, un par un.", pod: "Vous ne payez que pour le livre de gammes ou pour tous les exercices d'un coup, en un seul téléchargement.", p: "Pack", pc: "Livre d'exercices + livre de gammes", z: "Meilleur prix",
       c: "Livre d'exercices", cc: "Tous les exercices dans un seul PDF – 5 éditions : E♭, B♭, trompette B♭, C, clé de fa", s: "Livre de gammes", sc: "Gammes dans les 12 tonalités – 7 langues",
-      info: "Payez une fois, téléchargez pour n'importe quel instrument. Mises à jour gratuites à chaque nouvel exercice. Après le paiement, vous recevez votre page de téléchargement – ajoutez-la aux favoris." },
+      info: "Payez une fois, téléchargez pour n'importe quel instrument. Mises à jour gratuites à chaque nouvel exercice. Après le paiement, vous recevez votre page de téléchargement – ajoutez-la aux favoris.",
+      lk: "Feuilleter", ne: "exercices", nk: "tonalités chacun", nw: "éditions", ns: "+ 42 gammes · playbacks · playlist iReal Pro", ut: "Cette page est l'un des {n} exercices du livre – chacun dans l'édition de votre instrument.", uy: "Votre page = p. {n}", mp1: "Sommaire – chaque exercice, un toucher jusqu'à sa page", mp2: "Chaque exercice : partition dans votre édition, avec liens vers le reel et le playback", ms1: "Diagramme de la gamme – chaque gamme dans chaque tonalité, avec les accords", ms2: "La même gamme en notation, tonalité par tonalité", cl: "Fermer", pv: "Page précédente", nx: "Page suivante", ed: "Édition" },
     ja: { u1: "楽譜とバッキングトラックは無料です！", u2: "全エクササイズを1冊にまとめた本と、練習に役立つスケール本もいかがですか？", ub: "セットを購入", um: "すべてのオプションを見る", gr: "+ 全バッキングトラック（ZIP）とiReal Proプレイリスト – 無料", t: "全エクササイズをダウンロード", w: "エクササイズはすべて無料。下のPDFとバッキングトラックを1つずつどうぞ。", pod: "有料なのは、スケール本と、全エクササイズの一括ダウンロードだけです。", p: "セット", pc: "エクササイズ本 + スケール本", z: "お得",
       c: "エクササイズ本", cc: "全エクササイズを1つのPDFに – 5版：E♭、B♭、B♭トランペット、C、ヘ音記号", s: "スケール本", sc: "全12キーのスケール – 7言語",
-      info: "一度の支払いで、どの楽器用でもダウンロードできます。新しいエクササイズが加わるたびに無料で更新。支払い後にダウンロードページが開きます。ブックマークしてください。" },
+      info: "一度の支払いで、どの楽器用でもダウンロードできます。新しいエクササイズが加わるたびに無料で更新。支払い後にダウンロードページが開きます。ブックマークしてください。",
+      lk: "中を見る", ne: "エクササイズ", nk: "キー（各）", nw: "版", ns: "+ 42スケール ・ バッキングトラック ・ iReal Proプレイリスト", ut: "このページは本に収録された{n}エクササイズのひとつです。どれもあなたの楽器の版で。", uy: "あなたのページ = {n}ページ", mp1: "目次 – 各エクササイズのページへワンタップ", mp2: "各エクササイズ：あなたの版の楽譜、リールとバッキングトラックへのリンク付き", ms1: "スケール図 – 全キーのすべてのスケール、コードネーム付き", ms2: "同じスケールを楽譜で、キーごとに", cl: "閉じる", pv: "前のページ", nx: "次のページ", ed: "版" },
   };
   const sklep = document.getElementById("sklep");
+  // „Look inside” (17.12.2026): zrzuty PRAWDZIWYCH stron z gotowych PDF-ów (rolki-studio: tools/ksiazka_podglad.py → ksiazka-podglad/).
+  // Wydanie = wybrany instrument (jak przycisk „Download”); numer strony w książce ze spisu (ksiazka-podglad/spis.json).
+  const KS = "ksiazka-podglad/", EDYCJE = ["eb", "bb", "tpt", "c", "bass"];
+  const EDYCJA_INSTR = { alto: "eb", bari: "eb", tenor: "bb", soprano: "bb", clarinet: "bb", trumpet: "tpt", c: "c", bass: "bass" };
+  const nazwaEd = e => ({ eb: "E♭", bb: "B♭", tpt: t.tpt, c: "C", bass: t.bassclef })[e];
+  let edycja = EDYCJA_INSTR[instrument] || "c", spis = null, spisP = null;
+  const ladujSpis = () => spisP || (spisP = fetch(KS + "spis.json").then(r => (r.ok ? r.json() : null)).then(j => (spis = j)).catch(() => null));
+  const zdj = (sciezka, alt = "", lazy = true) => `<img src="${KS}${sciezka}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ""}>`;
+  const liczbaCw = () => cwiczenia.filter(c => !c.publish || Date.parse(c.publish) <= Date.now()).length || spis?.cwiczen || 0;
   const rysujSklep = () => {
-    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta], ref = `?client_reference_id=${jezyk}`;
-    const opcja = (co, nazwa, opis, cena, ekstra = "") => `<a class="opcja${co === "paczka" ? " glowna" : ""}" data-co="${co}" href="${l[co]}${ref}" rel="noopener">` +
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta], ref = `?client_reference_id=${jezyk}`, n = liczbaCw();
+    const mini = co => `<span class="mini${co === "paczka" ? " dwie" : ""}" data-ks="${co === "skale" ? "s" : "w"}">` +
+      (co === "skale" ? zdj(`skale/${jezyk}-okl.jpg`) : zdj(`${edycja}/okl.jpg`) + (co === "paczka" ? zdj(`skale/${jezyk}-okl.jpg`) : "")) + `</span>`;
+    const opcja = (co, nazwa, opis, cena, ekstra = "") => `<a class="opcja${co === "paczka" ? " glowna" : ""}" data-co="${co}" href="${l[co]}${ref}" rel="noopener">${mini(co)}` +
       `<span class="on">${esc(nazwa)}${co === "paczka" ? `<span class="znaczek">${esc(k.z)} −${Math.round((1 - c[0] / (c[1] + c[2])) * 100)}%</span>` : ""}</span>` +
       `<span class="co">${esc(opis)}</span>${co !== "skale" ? `<span class="co gratis">${esc(k.gr)}</span>` : ""}<span class="cena">${ekstra}${esc(sklepCena(cena))}</span></a>`;
-    sklep.innerHTML = `<p class="wolne">${esc(k.w)}</p><h2 id="sklep-t">${esc(k.t)}</h2><p class="pod">${esc(k.pod)}</p><div class="opcje">` +
-      opcja("paczka", k.p, k.pc, c[0], `<s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s>`) + opcja("cwiczenia", k.c, k.cc, c[1]) + opcja("skale", k.s, k.sc, c[2]) +
+    sklep.innerHTML = `<p class="wolne">${esc(k.w)}</p><h2 id="sklep-t">${esc(k.t)}</h2><p class="pod">${esc(k.pod)}</p>` +
+      `<button type="button" class="scena3d" data-ks="w" aria-label="${esc(k.lk)}"><span class="ks3d"><span class="grzb"></span><span class="kart2"></span>${zdj(`${edycja}/okl.jpg`, "12-Key Jazz Workouts", false)}</span></button>` +
+      `<button type="button" class="zajrzyj" data-ks="w">◆ ${esc(k.lk)} ◆</button>` +
+      `<div class="liczby">${n ? `<div><b>${n}</b><small>${esc(k.ne)}</small></div>` : ""}<div><b>12</b><small>${esc(k.nk)}</small></div><div><b>${EDYCJE.length}</b><small>${esc(k.nw)}</small></div><div class="dod">${esc(k.ns)}</div></div>` +
+      `<div class="opcje">` + opcja("paczka", k.p, k.pc, c[0], `<s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s>`) + opcja("cwiczenia", k.c, k.cc, c[1]) + opcja("skale", k.s, k.sc, c[2]) +
       `</div><p class="info">${esc(k.info)} · ${esc(WALUTY[waluta].jak)}</p>`;
   };
-  // upsell w karcie ćwiczenia (12.12.2026): wejście z linku (np. wiadomość „PDF”: ?z=dm#<id>) albo klik w darmowy PDF
-  // → pod plikami: „za darmo” + paczka (cena, przekreślona suma) + link do wszystkich opcji (#sklep)
-  const upsellHTML = () => {
-    const k = SKLEP_T[jezyk] || SKLEP_T.en, c = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta];
-    return `<p class="u1">${esc(k.u1)}</p><p class="u2">${esc(k.u2)}</p><div class="ur">` +
-      `<a class="btn ubuy" data-co="paczka" href="${l.paczka}?client_reference_id=${jezyk}" rel="noopener">${esc(k.ub)} ` +
-      `<small><s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s> ${esc(sklepCena(c[0]))}</small></a>` +
-      `<a class="umore" href="#sklep">${esc(k.um)}</a></div>`;
+  // przeglądarka stron: 2 strony z każdej książki (zakładki), przełącznik wydania przy książce ćwiczeń
+  const mod = document.createElement("div");
+  mod.className = "mod"; mod.setAttribute("role", "dialog"); mod.setAttribute("aria-modal", "true");
+  mod.innerHTML = `<div class="top"><b class="mt"></b><button class="x" type="button">×</button></div><div class="ksz"></div><div class="instr"></div><div class="ksiega"></div>` +
+    `<div class="nav"><button type="button" class="mp">←</button><div class="kropki"></div><button type="button" class="mn">→</button></div><p class="pod"></p>`;
+  document.body.append(mod);
+  let ksiazka = "w", strona = 0, opener = null;
+  const stronyKsiazki = k => ksiazka === "w" ? [[`${edycja}/spis.jpg`, k.mp1], [`${edycja}/4.jpg`, k.mp2]] : [[`skale/${jezyk}-d.jpg`, k.ms1], [`skale/${jezyk}-n.jpg`, k.ms2]];
+  const rysujMod = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, S = stronyKsiazki(k);
+    mod.querySelector(".mt").textContent = `${ksiazka === "w" ? "12-Key Jazz Workouts" : k.s} · ${strona + 1}/2`;
+    mod.querySelector(".x").setAttribute("aria-label", k.cl); mod.querySelector(".mp").setAttribute("aria-label", k.pv); mod.querySelector(".mn").setAttribute("aria-label", k.nx);
+    mod.querySelector(".ksz").innerHTML = [["w", k.c], ["s", k.s]].map(([x, n]) => `<button type="button" data-k="${x}" aria-pressed="${x === ksiazka}" class="${x === ksiazka ? "on" : ""}">${esc(n)}</button>`).join("");
+    const ins = mod.querySelector(".instr"); ins.classList.toggle("ukryj", ksiazka !== "w"); ins.setAttribute("aria-label", k.ed);
+    ins.innerHTML = EDYCJE.map(e => `<button type="button" data-e="${e}" aria-pressed="${e === edycja}" class="${e === edycja ? "on" : ""}">${esc(nazwaEd(e))}</button>`).join("");
+    mod.querySelector(".ksiega").innerHTML = zdj(S[strona][0], S[strona][1], false);
+    mod.querySelector(".kropki").innerHTML = S.map((_, i) => `<i class="${i === strona ? "on" : ""}"></i>`).join("");
+    mod.querySelector(".pod").textContent = S[strona][1];
+    new Image().src = KS + S[1 - strona][0]; // druga strona z góry
   };
-  window.sklepUpsell = karta => {
+  const kOtworz = (x, skad) => {
+    ksiazka = x; strona = 0; opener = document.activeElement; rysujMod();
+    mod.classList.add("on"); document.body.style.overflow = "hidden"; mod.querySelector(".x").focus();
+    try { window.goatcounter?.count?.({ path: `sklep-zajrzyj-${x}-${waluta}`, title: `Sklep · Look inside (${x}, ${waluta})`, event: true }); } catch (e) {}
+  };
+  const kZamknij = () => { mod.classList.remove("on"); document.body.style.overflow = ""; opener?.focus?.(); };
+  const kartkuj = d => { const im = mod.querySelector(".ksiega img"); im?.classList.add("wy"); setTimeout(() => { strona = (strona + d + 2) % 2; rysujMod(); }, 180); };
+  mod.addEventListener("click", e => {
+    if (e.target.closest(".x") || e.target === mod) return kZamknij();
+    if (e.target.closest(".mp")) return kartkuj(-1);
+    if (e.target.closest(".mn")) return kartkuj(1);
+    const z = e.target.closest(".ksz button"); if (z) { ksiazka = z.dataset.k; strona = 0; rysujMod(); try { window.goatcounter?.count?.({ path: `sklep-zakladka-${ksiazka}-${waluta}`, title: `Sklep · zakładka ${ksiazka}`, event: true }); } catch (x) {} return; }
+    const w = e.target.closest(".instr button"); if (w) { edycja = w.dataset.e; rysujMod(); rysujSklep(); odswiezUpsell(); }
+  });
+  let x0 = null;
+  mod.addEventListener("pointerdown", e => { if (e.target.closest(".ksiega")) x0 = e.clientX; });
+  mod.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 30) kartkuj(e.clientX < x0 ? 1 : -1); x0 = null; });
+  document.addEventListener("keydown", e => {
+    if (!mod.classList.contains("on")) return;
+    if (e.key === "Escape") kZamknij(); else if (e.key === "ArrowRight") kartkuj(1); else if (e.key === "ArrowLeft") kartkuj(-1);
+    else if (e.key === "Tab") { const b = [...mod.querySelectorAll("button")].filter(x => x.offsetParent); if (!b.length) return; const p = b[0], o = b[b.length - 1];
+      if (e.shiftKey && document.activeElement === p) { e.preventDefault(); o.focus(); } else if (!e.shiftKey && document.activeElement === o) { e.preventDefault(); p.focus(); } }
+  });
+  // upsell w karcie ćwiczenia (12.12.2026; 17.12: strony zlatują się w książkę + „Twoja strona = str. N”) – wejście z linku
+  // (np. wiadomość „PDF”: ?z=dm#<id>) albo klik w darmowy PDF → pod plikami: „za darmo” + paczka + link do wszystkich opcji (#sklep)
+  const POZ = [[-150, -80, -14], [-120, 40, 10], [-40, -95, -6], [30, 50, 12], [-170, -10, 6], [60, -70, -10]];
+  const upsellHTML = c => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, cn = SKLEP_CENY[waluta], l = SKLEP_LINKI[waluta], nr = c?.nr, str = spis?.strony?.[nr];
+    let scena = "";
+    if (spis && nr) {
+      const inne = Object.keys(spis.strony).map(Number).filter(n => n !== nr), krok = Math.max(1, Math.floor(inne.length / POZ.length));
+      scena = `<div class="scena" aria-hidden="true">` + POZ.map(([x, y, r], i) => inne[(i * krok) % inne.length] ? `<div class="kart" style="--x:${x}px;--y:${y}px;--r:${r}deg">${zdj(`${edycja}/${inne[(i * krok) % inne.length]}.jpg`)}</div>` : "").join("") +
+        `<div class="ksiazka">${zdj(`${edycja}/okl.jpg`)}</div>` + (str ? `<div class="twoja">${zdj(`${edycja}/${nr}.jpg`)}</div><div class="tag">${esc(f(k.uy, { n: str }))}</div>` : "") + `</div>`;
+    }
+    return `<p class="u1">${esc(k.u1)}</p>${scena}<p class="u2">${esc(scena ? f(k.ut, { n: liczbaCw() }) : k.u2)}</p><div class="ur">` +
+      `<a class="btn ubuy" data-co="paczka" href="${l.paczka}?client_reference_id=${jezyk}" rel="noopener">${esc(k.ub)} ` +
+      `<small><s>${esc(sklepCena(Math.round((cn[1] + cn[2]) * 100) / 100))}</s> ${esc(sklepCena(cn[0]))}</small></a>` +
+      `<a class="umore" href="#sklep">${esc(scena ? k.lk + " ↓" : k.um)}</a></div>`;
+  };
+  const animuj = u => { const s = u.querySelector(".scena"); if (s) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("zlozone"))); };
+  window.sklepUpsell = async karta => {
     if (!karta || !karta.classList.contains("card") || karta.classList.contains("zamek")) return;
     let u = karta.querySelector(".upsell");
     if (!u) { u = document.createElement("div"); u.className = "upsell"; (karta.querySelector(".body") || karta).append(u);
       try { window.goatcounter?.count?.({ path: `upsell-pokaz-${waluta}`, title: "Upsell · pokazany", event: true }); } catch (x) {} }
-    u.innerHTML = upsellHTML();
+    await Promise.race([ladujSpis(), new Promise(r => setTimeout(r, 900))]); // bez zrzutów, gdy spis się nie wczyta – stary upsell tekstowy
+    u.innerHTML = upsellHTML(cwiczenie(karta)); animuj(u);
   };
   document.addEventListener("click", e => {
     const pdf = e.target.closest(".card a.btn[download]");
@@ -1049,10 +1176,19 @@
     const wiecej = e.target.closest(".upsell a.umore");
     if (wiecej) { e.preventDefault(); sklep.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
-  const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => u.innerHTML = upsellHTML());
+  const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => { u.innerHTML = upsellHTML(cwiczenie(u)); animuj(u); });
   rysujSklep();
-  wybor.addEventListener("change", () => { rysujSklep(); odswiezUpsell(); });
-  sklep.addEventListener("click", e => { const a = e.target.closest("a.opcja");
+  ladujSpis().then(() => { rysujSklep(); odswiezUpsell(); });
+  zaladowane.then(() => { rysujSklep(); odswiezUpsell(); });
+  wybor.addEventListener("change", () => { rysujSklep(); odswiezUpsell(); if (mod.classList.contains("on")) rysujMod(); });
+  lista.addEventListener("change", e => { // zmiana instrumentu na stronie → wydanie książki w upsellu, okładce i podglądzie
+    if (!e.target.classList.contains("instr")) return;
+    edycja = EDYCJA_INSTR[instrument] || "c"; rysujSklep(); odswiezUpsell(); if (mod.classList.contains("on")) rysujMod();
+  });
+  sklep.addEventListener("click", e => {
+    const mi = e.target.closest(".mini, .scena3d, .zajrzyj");
+    if (mi) { e.preventDefault(); return kOtworz(mi.dataset.ks || "w"); } // miniatura / okładka / przycisk – podgląd, nie zakup
+    const a = e.target.closest("a.opcja");
     if (a) try { window.goatcounter?.count?.({ path: `sklep-${a.dataset.co}-${waluta}`, title: `Sklep · ${a.dataset.co} (${waluta})`, event: true }); } catch (x) {} });
 }
 </script>

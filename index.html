@@ -400,13 +400,21 @@
   .upsell a.ubuy s { opacity: .65; margin-right: 4px; }
   .upsell a.umore { color: var(--gold); font-size: 14px; }
   /* „Look inside” (17.12.2026): okładka 3D (płasko, bez cieni), kartkowanie PRAWDZIWYCH stron z PDF-ów (ksiazka-podglad/), liczby, miniatury przy opcjach */
-  .sklep .scena3d { display: block; width: 100%; padding: 6px 0 14px; margin: 0; background: none; border: 0; cursor: pointer; perspective: 900px; color: inherit; }
-  .sklep .ks3d { position: relative; display: block; width: min(168px, 44vw); margin: 0 auto; transform-style: preserve-3d; transform: rotateY(-26deg) rotateX(3deg); transition: transform .6s; }
-  .sklep .scena3d:hover .ks3d, .sklep .scena3d:focus-visible .ks3d { transform: rotateY(-8deg) rotateX(1deg); }
+  .sklep .scena3d { position: relative; display: block; width: 100%; padding: 22px 0 14px; margin: 0; background: none; border: 0; cursor: pointer; perspective: 1000px; color: inherit; --w: min(168px, 44vw); --h: calc(var(--w) * 1.4142); --d: 26px; }
+  .sklep .scena3d::before, .sklep .scena3d::after { content: ""; position: absolute; left: 50%; border-radius: 999px 999px 0 0; z-index: 0; }  /* płaskie łuki Art déco za książką */
+  .sklep .scena3d::before { bottom: 0; width: calc(var(--w) * 1.5); height: calc(var(--w) * .75); margin-left: calc(var(--w) * -.75); background: var(--gold); }
+  .sklep .scena3d::after { bottom: 0; width: calc(var(--w) * 1.2); height: calc(var(--w) * .6); margin-left: calc(var(--w) * -.6); background: var(--em); }
   .sklep .scena3d:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-  .ks3d img { display: block; width: 100%; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); }
-  .ks3d .grzb { position: absolute; top: 0; left: 0; width: 20px; height: 100%; background: var(--gold); transform-origin: left; transform: rotateY(90deg) translateX(-20px); }
-  .ks3d .kart2 { position: absolute; top: 1.5%; right: -11px; width: 11px; height: 97%; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, #cfc4a8 1px 2px); transform-origin: left; transform: rotateY(90deg); }
+  .sklep .ks3d { position: relative; z-index: 1; display: block; width: var(--w); height: var(--h); margin: 0 auto; transform-style: preserve-3d; transform: rotateX(-4deg) rotateY(32deg); transition: transform .6s; }
+  .sklep .scena3d:hover .ks3d, .sklep .scena3d:focus-visible .ks3d { transform: rotateX(-2deg) rotateY(12deg); }
+  .ks3d > * { position: absolute; display: block; }
+  .ks3d .f { inset: 0; transform: translateZ(calc(var(--d) / 2)); background: var(--czern); }
+  .ks3d .f img { display: block; width: 100%; height: 100%; }
+  .ks3d .t { inset: 0; transform: translateZ(calc(var(--d) / -2)); background: var(--czern); }
+  .ks3d .s { top: 0; left: calc(var(--d) / -2); width: var(--d); height: 100%; background: var(--gold); transform: rotateY(-90deg); display: flex; align-items: center; justify-content: center; }
+  .ks3d .s b { writing-mode: vertical-rl; font: 400 calc(var(--d) * .42) / 1 var(--tyt); letter-spacing: .1em; text-transform: uppercase; color: var(--czern); white-space: nowrap; }
+  .ks3d .p { top: 1.2%; left: calc(var(--w) - var(--d) / 2); width: var(--d); height: 97.6%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, #cfc4a8 2px 3px); transform: rotateY(90deg); }
+  .ks3d .g { left: 1.2%; top: calc(var(--d) / -2); width: 97.6%; height: var(--d); background: repeating-linear-gradient(0deg, var(--ink) 0 2px, #cfc4a8 2px 3px); transform: rotateX(90deg); }
   .sklep .zajrzyj { display: block; margin: 0 auto 16px; padding: 10px 16px; background: var(--co); color: var(--czern); border: 0; font: 800 12px/1 var(--txt); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
   .sklep .zajrzyj:hover, .sklep .zajrzyj:focus-visible { background: var(--kr); outline: none; }
   .sklep .liczby { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 0 14px; }
@@ -1094,7 +1102,7 @@
       `<span class="on">${esc(nazwa)}${co === "paczka" ? `<span class="znaczek">${esc(k.z)} −${Math.round((1 - c[0] / (c[1] + c[2])) * 100)}%</span>` : ""}</span>` +
       `<span class="co">${esc(opis)}</span>${co !== "skale" ? `<span class="co gratis">${esc(k.gr)}</span>` : ""}<span class="cena">${ekstra}${esc(sklepCena(cena))}</span></a>`;
     sklep.innerHTML = `<p class="wolne">${esc(k.w)}</p><h2 id="sklep-t">${esc(k.t)}</h2><p class="pod">${esc(k.pod)}</p>` +
-      `<button type="button" class="scena3d" data-ks="w" aria-label="${esc(k.lk)}"><span class="ks3d"><span class="grzb"></span><span class="kart2"></span>${zdj(`${edycja}/okl.jpg`, "12-Key Jazz Workouts", false)}</span></button>` +
+      `<button type="button" class="scena3d" data-ks="w" aria-label="${esc(k.lk)}"><span class="ks3d"><span class="t"></span><span class="s"><b>12-Key Jazz Workouts</b></span><span class="p"></span><span class="g"></span><span class="f">${zdj(`${edycja}/okl.jpg`, "12-Key Jazz Workouts", false)}</span></span></button>` +
       `<button type="button" class="zajrzyj" data-ks="w">◆ ${esc(k.lk)} ◆</button>` +
       `<div class="liczby">${n ? `<div><b>${n}</b><small>${esc(k.ne)}</small></div>` : ""}<div><b>12</b><small>${esc(k.nk)}</small></div><div><b>${EDYCJE.length}</b><small>${esc(k.nw)}</small></div><div class="dod">${esc(k.ns)}</div></div>` +
       `<div class="opcje">` + opcja("paczka", k.p, k.pc, c[0], `<s>${esc(sklepCena(Math.round((c[1] + c[2]) * 100) / 100))}</s>`) + opcja("cwiczenia", k.c, k.cc, c[1]) + opcja("skale", k.s, k.sc, c[2]) +

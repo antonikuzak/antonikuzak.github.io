@@ -434,6 +434,21 @@
    "audio": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-backing-track.m4a",
    "ireal": "irealb://Minor%20251s%20%282%20Bar%29=Kuzak%20Antoni==Medium%20Swing=C%2D=9=1r34LbKcu7ZL9b7h7%20G7%7CQyX96%2DFZL9b7C7%20hG%7CQyX96%2DCZL9bCh7%20FD44T%7CQyX96XyQ%7CF9b7bE%207hbB%7C%7CQy9X6%2DbEZL9b7bB%207hLZAb%2D96%2DbBF%207h%23%20Ab7b96%2DbGZL9b7bD%207bhA%7C%7CQyX96%2DbDZL9XyQ%7CC7hbE%7CyX96%2DZB%2D697E%207hB%7CQyX96%2DELZ9b7B%207h%23F%7C%7CQyXb9LZAL9b7%23Q%7C%7CEh7%20A7b9LZD%2D69XyQ%7CAh7%20D7b9LZG%2D69XyQZ%20=Salsa%2DCuba%3A%20Comparsa=0=3",
    "ireal_file": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-ireal-pro.html"
+  },
+  {
+   "nr": 19,
+   "id": "dominant-7-11",
+   "title": "Dominant 7#11 - Pattern 1",
+   "progression": "Jeden kształt z c-moll harmonicznej pasuje i do alterowanego, i do lidyjskiego dominantowego – zmieniają się tylko rozszerzenia.",
+   "details": "pattern · tenor sax · iReal 220 BPM",
+   "date": "2026-12-19",
+   "publish": "2026-12-20T03:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/dominant-7-11/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/dominant-7-11/dominant-7-11-backing-track.m4a",
+   "ireal": "irealb://Dominant%207%2311%20%281%20Bar%29=Kuzak%20Antoni==Pop=C=4=1r34LbKcu7X11%2399%2311XyX11%239bE%7CQyX119%23bB%7CQyX11%239F%7CQyQ%7C%7CAbC44T%5BQyX119%2311XyX11%239E%7C%7CQyX119%23B%7CQyX11%239bG%7CQyQ%7CA9%23bD%7CQy%7CD9%2311XyQ%7CG9%2311XyQZ%20=Pop%2DVirtual%20Funk=110=30",
+   "ireal_file": "cwiczenia/dominant-7-11/dominant-7-11-ireal-pro.html"
   }
  ]
 }

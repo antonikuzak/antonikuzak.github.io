@@ -821,6 +821,19 @@
     </section>`;
   };
 
+  // Układ strony zmienia się jeszcze po załadowaniu listy (sklep nad listą, czcionki, okładki) – dlatego po wejściu z linku
+  // do ćwiczenia przewijamy ponownie (bez animacji), dopóki użytkownik sam nie zacznie przewijać.
+  const start = Date.now(); let ruszyl = false;
+  for (const z of ["wheel", "touchstart", "keydown", "mousedown"]) addEventListener(z, () => { ruszyl = true; }, { passive: true, once: true });
+  window.przewinDoHasha = () => {
+    if (ruszyl || Date.now() - start > 5000) return;
+    let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    const el = id && document.getElementById(id);
+    if (el && el.classList.contains("card")) el.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  // Safari/WebView nie mają „scroll anchoring”: okładki i sklep nad kartą dociągają się później i spychają ją w dół –
+  // przy każdej zmianie wysokości strony (przez pierwsze 5 s) wracamy do karty z linku.
+  if (window.ResizeObserver) new ResizeObserver(() => window.przewinDoHasha()).observe(document.body);
   const pokazHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
@@ -1186,8 +1199,10 @@
   });
   const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => { u.innerHTML = upsellHTML(cwiczenie(u)); animuj(u); });
   rysujSklep();
-  ladujSpis().then(() => { rysujSklep(); odswiezUpsell(); });
-  zaladowane.then(() => { rysujSklep(); odswiezUpsell(); });
+  ladujSpis().then(() => { rysujSklep(); odswiezUpsell(); window.przewinDoHasha?.(); });
+  zaladowane.then(() => { rysujSklep(); odswiezUpsell(); window.przewinDoHasha?.(); });
+  addEventListener("load", () => window.przewinDoHasha?.());
+  document.fonts?.ready.then(() => window.przewinDoHasha?.());
   wybor.addEventListener("change", () => { rysujSklep(); odswiezUpsell(); if (mod.classList.contains("on")) rysujMod(); });
   lista.addEventListener("change", e => { // zmiana instrumentu na stronie → wydanie książki w upsellu, okładce i podglądzie
     if (!e.target.classList.contains("instr")) return;

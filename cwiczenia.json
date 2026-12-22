@@ -479,6 +479,21 @@
    "audio": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-backing-track.m4a",
    "ireal": "irealb://Dominant%207%20%289%29=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7ZL%20lc9XyQKbEZL%20lcKQyX9bBLZ%20lcKQyX9FZL%20lc9XyQKC44T%5B9EZL%20yQKclX9BZL%20lcKQyX9bZGL%20lcKQyX9bDZL%20yQKclX9bA%7CXyQKcl%20LZA9XyQKcl%20LZD9XyQKcl%20LZG9XyQKcl%20%20%5D%20=Jazz%2DBossa%20Nova=0=3",
    "ireal_file": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-ireal-pro.html"
+  },
+  {
+   "nr": 22,
+   "id": "v-i-pattern-1",
+   "title": "V-I - Pattern 1",
+   "progression": "C7 resolves to Fmaj7 with a scale, an enclosure and approach notes.",
+   "details": "pattern · alt sax · iReal 180 BPM",
+   "date": "2026-12-22",
+   "publish": "2026-12-23T14:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/v-i-pattern-1/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-eb.pdf", "Bb": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-tpt.pdf", "C": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-c.pdf", "Bass": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/v-i-pattern-1/v-i-pattern-1-backing-track.m4a",
+   "ireal": "irealb://V7%20%2D%20I=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7X7bE%7C7XyQ%7CbE%7CQyX7bB%7CQyX7b%5EB%7CQyX7F%7CQyX7%5EF%5E7XyQC44T%5BB%7CQyX%5E7XyQyX7%5EbG%7CQyX7bD%7CyQX7%5EbD%7CQyX7bA%7C%7CQ%7CF%237bA%7CQyQyX7D%7CB7Xy%5ED%7CQyX7A%7CQyX7%5E%7CAQyX7E%7CQyX7%5EE%7CQ7XyQ%7CQyX7%5E%7CG%5E7XyQ%7CG7XyQ%7CC%5E7XyQ%5D%20=Jazz%2DGypsy%20Jazz=180=3",
+   "ireal_file": "cwiczenia/v-i-pattern-1/v-i-pattern-1-ireal-pro.html"
   }
  ]
 }

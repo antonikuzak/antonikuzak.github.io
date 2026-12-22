@@ -494,6 +494,19 @@
    "audio": "cwiczenia/v-i-pattern-1/v-i-pattern-1-backing-track.m4a",
    "ireal": "irealb://V7%20%2D%20I=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7X7bE%7C7XyQ%7CbE%7CQyX7bB%7CQyX7b%5EB%7CQyX7F%7CQyX7%5EF%5E7XyQC44T%5BB%7CQyX%5E7XyQyX7%5EbG%7CQyX7bD%7CyQX7%5EbD%7CQyX7bA%7C%7CQ%7CF%237bA%7CQyQyX7D%7CB7Xy%5ED%7CQyX7A%7CQyX7%5E%7CAQyX7E%7CQyX7%5EE%7CQ7XyQ%7CQyX7%5E%7CG%5E7XyQ%7CG7XyQ%7CC%5E7XyQ%5D%20=Jazz%2DGypsy%20Jazz=180=3",
    "ireal_file": "cwiczenia/v-i-pattern-1/v-i-pattern-1-ireal-pro.html"
+  },
+  {
+   "id": "rocking-around-christmas-lick",
+   "title": "Rocking Around - Christmas Lick",
+   "progression": "Christmas lick from root to root.",
+   "details": "lick · tenor sax · 141 BPM",
+   "date": "2026-12-24",
+   "publish": "2026-12-24T23:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/rocking-around-christmas-lick/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-eb.pdf", "Bb": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-bb.pdf", "Tpt": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-tpt.pdf", "C": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-c.pdf", "Bass": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-backing-track.m4a",
+   "rodzina": "dominant"
   }
  ]
 }

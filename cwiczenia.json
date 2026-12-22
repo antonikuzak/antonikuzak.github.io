@@ -464,6 +464,21 @@
    "audio": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-backing-track.m4a",
    "ireal": "irealb://II%20%2D%20V%235%20%2D%20I=Kuzak%20Antoni==Medium%20Swing=Db=2=1r34LbKcu77E%209%2Db%2D9%20AX9%5EBZL5%237%23F%209%2DC%23%7CQyX9%5EbDZL5%237byQ%7C%7CBE44T%7C%209%2DF%7C%5E9XyQFZL5%237C%209%2DG%7C%7CQXy9%5EGZL5%237D%209%2DA%7C%5E9XyQAZL5%23QyX9%5ELZEb%5E%237F%209%2DC%7CQyX9%5ECLZ5%237G%209%2DD%7C%7CQyX95LZBb5%237bB7B%209%2D9%20Eb7yX9%5EbGZL5%237bD%20%2D9bA%7CQyX9%5EbAZL5%23Q%7C%7CF%23%2DbB%7C%7C%235LZE%5E9XyQ%7CE%2D9%20A7%235LZD%5E9XyQZ%20=Jazz%2DBlue%20Note=150=1",
    "ireal_file": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-ireal-pro.html"
+  },
+  {
+   "nr": 21,
+   "id": "dominant-7-triad-pair-1",
+   "title": "Dominant 7 - Triad Pair 1",
+   "progression": "Two major triads from E Mixolydian, D and E, played in turn over E7.",
+   "details": "pattern · alt sax · iReal 176 BPM",
+   "date": "2026-12-22",
+   "publish": "2026-12-22T14:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/dominant-7-triad-pair-1/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-backing-track.m4a",
+   "ireal": "irealb://Dominant%207%20%289%29=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7ZL%20lc9XyQKbEZL%20lcKQyX9bBLZ%20lcKQyX9FZL%20lc9XyQKC44T%5B9EZL%20yQKclX9BZL%20lcKQyX9bZGL%20lcKQyX9bDZL%20yQKclX9bA%7CXyQKcl%20LZA9XyQKcl%20LZD9XyQKcl%20LZG9XyQKcl%20%20%5D%20=Jazz%2DBossa%20Nova=0=3",
+   "ireal_file": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-ireal-pro.html"
   }
  ]
 }

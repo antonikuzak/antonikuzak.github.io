@@ -433,7 +433,12 @@
    "pdf": {"Eb": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-sheet-music-eb.pdf", "Bb": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-sheet-music-tpt.pdf", "C": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-sheet-music-c.pdf", "Bass": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-sheet-music-bass.pdf"},
    "audio": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-backing-track.m4a",
    "ireal": "irealb://Minor%20251s%20%282%20Bar%29=Kuzak%20Antoni==Medium%20Swing=C%2D=9=1r34LbKcu7ZL9b7h7%20G7%7CQyX96%2DFZL9b7C7%20hG%7CQyX96%2DCZL9bCh7%20FD44T%7CQyX96XyQ%7CF9b7bE%207hbB%7C%7CQy9X6%2DbEZL9b7bB%207hLZAb%2D96%2DbBF%207h%23%20Ab7b96%2DbGZL9b7bD%207bhA%7C%7CQyX96%2DbDZL9XyQ%7CC7hbE%7CyX96%2DZB%2D697E%207hB%7CQyX96%2DELZ9b7B%207h%23F%7C%7CQyXb9LZAL9b7%23Q%7C%7CEh7%20A7b9LZD%2D69XyQ%7CAh7%20D7b9LZG%2D69XyQZ%20=Salsa%2DCuba%3A%20Comparsa=0=3",
-   "ireal_file": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-ireal-pro.html"
+   "ireal_file": "cwiczenia/minor-ii-v-i-workout-1/minor-ii-v-i-workout-1-ireal-pro.html",
+   "skale": [
+    "Half-Diminished (Locrian ♮2)",
+    "Melodic Minor",
+    "Dominant Diminished (H-W)"
+   ]
   },
   {
    "nr": 19,
@@ -448,7 +453,10 @@
    "pdf": {"Eb": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-11/dominant-7-11-sheet-music-bass.pdf"},
    "audio": "cwiczenia/dominant-7-11/dominant-7-11-backing-track.m4a",
    "ireal": "irealb://Dominant%207%2311%20%281%20Bar%29=Kuzak%20Antoni==Pop=C=4=1r34LbKcu7X11%2399%2311XyX11%239bE%7CQyX119%23bB%7CQyX11%239F%7CQyQ%7C%7CAbC44T%5BQyX119%2311XyX11%239E%7C%7CQyX119%23B%7CQyX11%239bG%7CQyQ%7CA9%23bD%7CQy%7CD9%2311XyQ%7CG9%2311XyQZ%20=Pop%2DVirtual%20Funk=110=30",
-   "ireal_file": "cwiczenia/dominant-7-11/dominant-7-11-ireal-pro.html"
+   "ireal_file": "cwiczenia/dominant-7-11/dominant-7-11-ireal-pro.html",
+   "skale": [
+    "Lydian Dominant"
+   ]
   },
   {
    "nr": 20,
@@ -463,7 +471,12 @@
    "pdf": {"Eb": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-eb.pdf", "Bb": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-tpt.pdf", "C": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-c.pdf", "Bass": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-bass.pdf"},
    "audio": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-backing-track.m4a",
    "ireal": "irealb://II%20%2D%20V%235%20%2D%20I=Kuzak%20Antoni==Medium%20Swing=Db=2=1r34LbKcu77E%209%2Db%2D9%20AX9%5EBZL5%237%23F%209%2DC%23%7CQyX9%5EbDZL5%237byQ%7C%7CBE44T%7C%209%2DF%7C%5E9XyQFZL5%237C%209%2DG%7C%7CQXy9%5EGZL5%237D%209%2DA%7C%5E9XyQAZL5%23QyX9%5ELZEb%5E%237F%209%2DC%7CQyX9%5ECLZ5%237G%209%2DD%7C%7CQyX95LZBb5%237bB7B%209%2D9%20Eb7yX9%5EbGZL5%237bD%20%2D9bA%7CQyX9%5EbAZL5%23Q%7C%7CF%23%2DbB%7C%7C%235LZE%5E9XyQ%7CE%2D9%20A7%235LZD%5E9XyQZ%20=Jazz%2DBlue%20Note=150=1",
-   "ireal_file": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-ireal-pro.html"
+   "ireal_file": "cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-ireal-pro.html",
+   "skale": [
+    "Dorian",
+    "Whole Tone",
+    "Major (Ionian)"
+   ]
   },
   {
    "nr": 21,
@@ -478,7 +491,10 @@
    "pdf": {"Eb": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-sheet-music-bass.pdf"},
    "audio": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-backing-track.m4a",
    "ireal": "irealb://Dominant%207%20%289%29=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7ZL%20lc9XyQKbEZL%20lcKQyX9bBLZ%20lcKQyX9FZL%20lc9XyQKC44T%5B9EZL%20yQKclX9BZL%20lcKQyX9bZGL%20lcKQyX9bDZL%20yQKclX9bA%7CXyQKcl%20LZA9XyQKcl%20LZD9XyQKcl%20LZG9XyQKcl%20%20%5D%20=Jazz%2DBossa%20Nova=0=3",
-   "ireal_file": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-ireal-pro.html"
+   "ireal_file": "cwiczenia/dominant-7-triad-pair-1/dominant-7-triad-pair-1-ireal-pro.html",
+   "skale": [
+    "Mixolydian"
+   ]
   },
   {
    "nr": 22,
@@ -493,7 +509,11 @@
    "pdf": {"Eb": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-eb.pdf", "Bb": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-bb.pdf", "Tpt": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-tpt.pdf", "C": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-c.pdf", "Bass": "cwiczenia/v-i-pattern-1/v-i-pattern-1-sheet-music-bass.pdf"},
    "audio": "cwiczenia/v-i-pattern-1/v-i-pattern-1-backing-track.m4a",
    "ireal": "irealb://V7%20%2D%20I=Kuzak%20Antoni==Medium%20Swing=C=4=1r34LbKcu7X7bE%7C7XyQ%7CbE%7CQyX7bB%7CQyX7b%5EB%7CQyX7F%7CQyX7%5EF%5E7XyQC44T%5BB%7CQyX%5E7XyQyX7%5EbG%7CQyX7bD%7CyQX7%5EbD%7CQyX7bA%7C%7CQ%7CF%237bA%7CQyQyX7D%7CB7Xy%5ED%7CQyX7A%7CQyX7%5E%7CAQyX7E%7CQyX7%5EE%7CQ7XyQ%7CQyX7%5E%7CG%5E7XyQ%7CG7XyQ%7CC%5E7XyQ%5D%20=Jazz%2DGypsy%20Jazz=180=3",
-   "ireal_file": "cwiczenia/v-i-pattern-1/v-i-pattern-1-ireal-pro.html"
+   "ireal_file": "cwiczenia/v-i-pattern-1/v-i-pattern-1-ireal-pro.html",
+   "skale": [
+    "Bebop Dominant",
+    "Major (Ionian)"
+   ]
   },
   {
    "id": "rocking-around-christmas-lick",

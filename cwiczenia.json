@@ -527,6 +527,22 @@
    "pdf": {"Eb": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-eb.pdf", "Bb": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-bb.pdf", "Tpt": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-tpt.pdf", "C": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-c.pdf", "Bass": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-sheet-music-bass.pdf"},
    "audio": "cwiczenia/rocking-around-christmas-lick/rocking-around-christmas-lick-backing-track.m4a",
    "rodzina": "dominant"
+  },
+  {
+   "nr": 23,
+   "id": "dominant-7-workout-2",
+   "title": "Dominant 7 - Workout 2",
+   "progression": "Get the bebop dominant scale into your fingers: start on the 3rd and go down.",
+   "details": "workout · alt sax · iReal 122 BPM",
+   "date": "2026-12-28",
+   "publish": "2026-12-28T23:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/dominant-7-workout-2/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-sheet-music-eb.pdf", "Bb": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-sheet-music-bb.pdf", "Tpt": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-sheet-music-tpt.pdf", "C": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-sheet-music-c.pdf", "Bass": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-backing-track.m4a",
+   "ireal": "irealb://Dominant%207=Kuzak%20Antoni==Medium%20Swing=C=2=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Pop%2DGlam%20Funk%20%2E5x=122=3",
+   "ireal_file": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-ireal-pro.html",
+   "skale": ["Bebop Dominant"]
   }
  ]
 }

@@ -455,6 +455,10 @@
   .upsell .scena.zlozone .tag { opacity: 1; }
   .upsell .scena img, .scena .twoja img { display: block; width: 100%; aspect-ratio: 1 / 1.4142; background: var(--czern); outline: 1px solid var(--line); }
   @media (prefers-reduced-motion: reduce) { .upsell .scena *, .sklep .ks3d, .mod .ksiega img { transition: none !important; } }
+  /* miniaturka = same nuty (29.12.2026): pas na całą szerokość karty */
+  body.ad .card.pas { grid-template-columns: 1fr; grid-template-areas: "mini" "head" "body"; row-gap: 10px; }
+  body.ad .card.pas .poster { aspect-ratio: auto 1400 / 240; height: auto; object-fit: contain; }
+  body.ad .card.pas .rolka::after { display: none; }   /* zasłaniałby nuty albo narożnik karty; link „Watch the reel” jest niżej */
 </style>
 </head>
 <body class="ad">
@@ -788,16 +792,17 @@
 
   const karta = (c, i) => {
     if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
+    const mini = c.nuty || c.poster;
     const btns = [];
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>${esc(t.backing)} <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">${esc(t.chart)} <small>${esc(t.opensApp)}</small></a>`);
     const ireal = c.ireal_file ? `<p class="note">${esc(t.wont)} <a href="${esc(c.ireal_file)}">${esc(t.dlChart)}</a> ${esc(t.ios)}</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
-    return `<section class="card" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
-      ${c.poster ? (c.reel || (przed(c) && c.film)
-        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
-        : `<img class="poster" src="${esc(c.poster)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}
+    return `<section class="card${c.nuty ? " pas" : ""}" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
+      ${mini ? (c.reel || (przed(c) && c.film)
+        ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(mini)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
+        : `<img class="poster" src="${esc(mini)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}
       <div class="head">
         ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">${esc(t.early)}</span>`) : ""}
         <h2>${esc(c.title)}</h2>

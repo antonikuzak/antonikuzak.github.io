@@ -543,6 +543,22 @@
    "ireal": "irealb://Dominant%207=Kuzak%20Antoni==Medium%20Swing=C=2=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Pop%2DGlam%20Funk%20%2E5x=122=3",
    "ireal_file": "cwiczenia/dominant-7-workout-2/dominant-7-workout-2-ireal-pro.html",
    "skale": ["Bebop Dominant"]
+  },
+  {
+   "nr": 24,
+   "id": "major-6-workout-2",
+   "title": "Major 6 - Workout 2",
+   "progression": "One major sound: a C6 arpeggio (the same notes as Am7), then fourths and a passing tone from the 4th down to the 3rd.",
+   "details": "workout · alt sax · iReal 180 BPM",
+   "date": "2026-12-30",
+   "publish": "2026-12-30T23:00:00+01:00",
+   "reel": "",
+   "poster": "cwiczenia/major-6-workout-2/poster.jpg",
+   "pdf": {"Eb": "cwiczenia/major-6-workout-2/major-6-workout-2-sheet-music-eb.pdf", "Bb": "cwiczenia/major-6-workout-2/major-6-workout-2-sheet-music-bb.pdf", "Tpt": "cwiczenia/major-6-workout-2/major-6-workout-2-sheet-music-tpt.pdf", "C": "cwiczenia/major-6-workout-2/major-6-workout-2-sheet-music-c.pdf", "Bass": "cwiczenia/major-6-workout-2/major-6-workout-2-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/major-6-workout-2/major-6-workout-2-backing-track.m4a",
+   "ireal": "irealb://I%2DVI%2DII%2DV=Kuzak%20Antoni==Medium%20Swing=Eb=2=1r34LbKcu7bBZL7b6%20G%2DA%7CZL7E%207%2DBZL7%2DF%23%206AZL7F%207%2DCZL7b6%20F%2DB44T%5B%2DD%206F7LZG6%207%2DbAZL7%2DbE%206b%7CGZL7D%207%2DAZL7%2DE%20Db7LZbE%207%2DD%7CZL77%20C7LFZL7%2DC%206bEZL7B7%20%2D%23FZL7%2D%23C%206E%7CZ%2D7%20Bb%2DGZL77G%207%2DLZE%2D7A%206C%7CZL7bA%207%2DbZEL7%2DbB%206bDZL7A%20%2D7LZD7%2DB%206LZB6%20Ab%2D7LZDb%2D7%20Gb7%20Z%20=Salsa%2DCuba%3A%20Mambo=0=30",
+   "ireal_file": "cwiczenia/major-6-workout-2/major-6-workout-2-ireal-pro.html",
+   "skale": ["Major (Ionian)"]
   }
  ]
 }

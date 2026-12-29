@@ -1009,7 +1009,7 @@
     zliczSkad(OPCJE[k], wl ? "Your amount" : k ? `${NAZWY[k]} ${w.cena(w.linki[k - 1][0])}` : "Applause (free)");
     ukryj();
     const link = wl ? w.wlasna : k ? w.linki[k - 1][1] : null;
-    if (link) window.open(link, "_blank", "noopener");
+    if (link) window.open(window.zeZrodlem?.(link) || link, "_blank", "noopener");
     // plik: od razu (Applause); po płatnym – gdy strona znów widoczna (karta z płatnością zasłania stronę)
     if (a && !k) otworz(a);
     else if (a) setTimeout(() => {
@@ -1240,6 +1240,22 @@
   }
   // strona jak aplikacja (10.12.2026): ikona na ekranie głównym + pobrane PDF-y bez internetu (sw.js)
   if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+<script>
+  // źródło wejścia (?z=dm|fb|bio, 29.12) → doklejane do client_reference_id po kodzie języka (raport lejka w rolki-studio)
+  {
+    let z = new URLSearchParams(location.search).get("z");
+    try { if (/^(dm|fb|bio)$/.test(z)) sessionStorage.setItem("z", z); else z = sessionStorage.getItem("z"); } catch (e) {}
+    window.zeZrodlem = url => {
+      if (!/^(dm|fb|bio)$/.test(z) || !url.startsWith("https://buy.stripe.com/")) return url;
+      const u = new URL(url), j = (u.searchParams.get("client_reference_id") || document.documentElement.lang || "en").slice(0, 2);
+      u.searchParams.set("client_reference_id", `${j}-${z}`);
+      return u.href;
+    };
+    for (const zdarzenie of ["pointerdown", "click"]) document.addEventListener(zdarzenie, e => {
+      const a = e.target.closest?.('a[href^="https://buy.stripe.com/"]'); if (a) a.href = window.zeZrodlem(a.href);
+    }, true);
+  }
 </script>
 <script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -752,6 +752,15 @@
     }
   };
 
+  // miniaturka w stroju wybranego instrumentu: nuty.png = E♭, reszta nuty-<strój>.png (brak pliku -> E♭)
+  const miniatura = c => {
+    const k = c.pdf && typeof c.pdf === "object" && INSTRUMENTY.find(i => i[0] === instrument)[2].find(k => c.pdf[k]);
+    return k && k !== "Eb" ? c.nuty.replace(/nuty\.png$/, `nuty-${k.toLowerCase()}.png`) : c.nuty;
+  };
+  document.getElementById("lista").addEventListener("error", e => {
+    const i = e.target;
+    if (i.matches?.("img.poster") && /nuty-[a-z]+\.png$/.test(i.src)) i.src = i.src.replace(/nuty-[a-z]+\.png$/, "nuty.png");
+  }, true);
   // przycisk pobierania nut dla wybranego instrumentu
   const przycisk = c => {
     const ktory = Math.max(0, INSTRUMENTY.findIndex(i => i[0] === instrument)), klucze = INSTRUMENTY[ktory][2], nazwa = t.instr[ktory];
@@ -798,7 +807,7 @@
 
   const karta = (c, i) => {
     if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
-    const mini = c.nuty || c.poster;
+    const mini = c.nuty ? miniatura(c) : c.poster;
     const btns = [];
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>${esc(t.backing)} <small>${esc(fmt)}</small></a>`);
@@ -871,6 +880,7 @@
       const k = document.getElementById(c.id);
       if (!k || !c.pdf || typeof c.pdf === "string") continue;
       const sel = k.querySelector(".instr"); if (sel) sel.value = instrument;
+      const img = c.nuty && k.querySelector("img.poster"); if (img) img.src = miniatura(c);
       const p = k.querySelector(".pobierz"); if (p) { p.innerHTML = przycisk(c); p.querySelector(".btn")?.classList.add("nowy"); }
     }
   });

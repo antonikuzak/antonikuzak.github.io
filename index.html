@@ -212,7 +212,7 @@
   }
 
   /* ===== „Buy me a reed” (od 6.12.2026): 4 kafelki (Applause – Free / Reed / Mouthpiece / Saxophone) zamiast odliczania,
-     okienko nie znika samo, duży żółty pasek na dole (każde urządzenie), po wpłacie 30 dni bez pytania */
+     okienko nie znika samo, po wpłacie 30 dni bez pytania */
   .wsparcie p.malo { margin: 0 0 10px; font-size: 13px; line-height: 1.4; opacity: .85; }
   .wsparcie.dzieki .ile, .wsparcie.dzieki .jak { display: none; }
   .ile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
@@ -241,17 +241,7 @@
   .ile button.wlasna span { opacity: .8; }
   .ile button.wlasna:hover, .ile button.wlasna:focus-visible { color: var(--czern); background: var(--gold); border-style: solid; }
   .wsparcie .jak { margin: 6px 0 0; font-size: 11px; text-align: center; letter-spacing: .4px; opacity: .65; }
-  .pasek { display: flex; align-items: center; justify-content: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: 100%;
-    min-height: 76px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); cursor: pointer; text-align: left;
-    border: 0; border-top: 3px solid var(--czern); color: var(--czern); background: var(--gold); font-family: var(--txt); }
-  .pasek svg { height: 40px; width: auto; flex: none; }
-  .pasek .t { display: grid; gap: 3px; }
-  .pasek .t b { font: 400 20px/1 var(--tyt); text-transform: uppercase; letter-spacing: .5px; }
-  .pasek .t small { font: 700 12px/1.25 var(--txt); }
-  .pasek .od { flex: none; padding: 9px 12px; font: 800 13px/1 var(--txt); letter-spacing: .5px; text-transform: uppercase; color: var(--kr); background: var(--czern); }
-  .pasek:hover .od, .pasek:focus-visible .od { background: var(--co); }
-  body.okno .pasek, body.zaplacil .pasek { display: none; }
-  .wrap { padding-bottom: 120px; }
+  .wrap { padding-bottom: 80px; }
   @media (prefers-reduced-motion: reduce) { .wsparcie.widac .ile svg { animation: none !important; } }
   /* dymek „ile to trwa” (9.12.2026): delikatna prośba nad kafelkami, wyskakuje chwilę po otwarciu okienka */
   .wsparcie .dymek { position: relative; margin: 2px 0 14px; padding: 10px 12px 11px; color: var(--czern); background: var(--kr);
@@ -365,13 +355,12 @@
   body.ad .lista-tytul::after { content: ""; flex: 1; height: 10px; border-block: 3px solid var(--gold); }
 
   /* 7. Przycisk „na górę” – pojawia się po zjechaniu w dół, nad żółtym paskiem */
-  .na-gore { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 8; display: grid; place-items: center;
+  .na-gore { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 8; display: grid; place-items: center;
     width: 52px; height: 52px; border-radius: 0; background: var(--gold); color: var(--czern); box-shadow: none;
     opacity: 0; transform: translateY(12px) scale(.8); pointer-events: none; transition: opacity .25s ease-out, transform .25s ease-out; }
   .na-gore svg { width: 24px; height: 24px; }
   .na-gore.widac { opacity: 1; transform: none; pointer-events: auto; }
   .na-gore:hover, .na-gore:focus-visible { background: var(--kr); outline: none; }
-  body.zaplacil .na-gore { bottom: calc(16px + env(safe-area-inset-bottom)); }
   @media (prefers-reduced-motion: reduce) { .na-gore { transition: opacity .15s; transform: none; } }
   /* Sklep „Download all exercises” + upsell w karcie (12.12.2026) – Art déco: płaskie pola, złoto = kup, szmaragd = za darmo */
   .sklep { margin: 22px 0 26px; padding: 20px 18px 18px; background: var(--paper); border: 2px solid var(--gold); }
@@ -391,6 +380,11 @@
   .sklep .cena s { display: block; font: 500 13px var(--txt); opacity: .7; }
   .sklep .znaczek { display: inline-block; margin-left: 6px; padding: 2px 6px; font: 800 11px var(--txt); vertical-align: 2px; background: var(--czern); color: var(--gold); }
   .sklep .info { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--grey); }
+  /* pasek o książce nad nutami – tylko po wejściu z linka do ćwiczenia (29.12.2026) */
+  .pas-ks { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 10px 12px; border: 2px solid var(--gold); background: var(--cream); text-align: left; cursor: pointer; font: 400 15px/1.35 var(--tyt); color: var(--gold); }
+  .pas-ks img { width: 42px; flex: none; }
+  .pas-ks small { display: block; font: 700 13px/1.4 var(--txt); }
+  .pas-ks s { opacity: .6; margin-right: 4px; }
   .upsell { flex-basis: 100%; width: 100%; margin: 14px 0 0; padding: 14px 14px 12px; border: 2px solid var(--gold); background: var(--cream); }
   .upsell .u1 { margin-bottom: 8px; font-size: 15px; }
   .upsell .u2 { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
@@ -494,7 +488,6 @@
   <p class="jak"></p>
 </dialog>
 <a class="na-gore" href="#" data-ta="gora" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></a>
-<button class="pasek reed-otworz" data-gdzie="pasek" type="button"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M1 27V10C1 4 3.5 1 6 1s5 3 5 9v17z" fill="#111"/><path d="M2.5 15c2.5-2 4.5-2 7 0" fill="none" stroke="#D4A72C" stroke-width="1.6"/></svg><span class="t"><b data-t="reed">Buy me a reed</b><small data-t="barSmall">Everything here is free – a reed keeps it coming.</small></span><span class="od"></span></button>
 <script>
 {
   // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
@@ -837,7 +830,7 @@
   const pokazHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepUpsell?.(el); }
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepPas?.(el); window.sklepUpsell?.(el); }
   };
 
   const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })
@@ -901,11 +894,11 @@
   //   (Applause – Free / Reed / Mouthpiece / Saxophone). Applause i × (Esc) = plik od razu; płatny kafelek = płatność
   //   Stripe w nowej karcie + plik. Ponowny klik w ten sam przycisk pobierania też otwiera plik. Okienko nie znika samo.
   // - Link do aplikacji iReal Pro otwiera się od razu (okienko pokazuje się obok).
-  // - Nagłówek i duży żółty pasek na dole otwierają to samo okienko bez kafelka Applause.
+  // - Nagłówek otwiera to samo okienko bez kafelka Applause (pasek na dole usunięty 29.12.2026).
   // - „Zapłacił” = dopiero po powrocie z udanej płatności (#thanks-<kafelek>-<waluta>) – zapis w localStorage na 30 dni:
-  //   pobrania bez okienka, pasek znika. Kto wybrał Applause – pytanie przy każdym kolejnym pobraniu.
+  //   pobrania bez okienka. Kto wybrał Applause – pytanie przy każdym kolejnym pobraniu.
   // Licznik (GoatCounter): <id>/reed-pokaz, <id>/reed-<wybor> (applause, reed, mouthpiece, saxophone, zamknij),
-  // naglowek|pasek/reed-pokaz i /reed-<wybor>, strona/reed-dzieki-<kafelek>-<waluta> (powrót po płatności),
+  // naglowek/reed-pokaz i /reed-<wybor>, strona/reed-dzieki-<kafelek>-<waluta> (powrót po płatności),
   // <id>/reed-bez-pytania (pobranie osoby, która zapłaciła). Tytuł zdarzenia zawiera walutę.
   const okno = document.getElementById("wsparcie");
   const tytul = okno.querySelector(".tytul"), malo = okno.querySelector(".malo");
@@ -913,10 +906,10 @@
   const OPCJE = ["applause", "reed", "mouthpiece", "saxophone", "wlasna"], NAZWY = ["Applause", "Reed", "Mouthpiece", "Saxophone", "Your amount"];
   let zaplacil = false;
   try { const z = JSON.parse(localStorage.getItem(ZAPLACIL) || "null"); zaplacil = !!(z && Date.now() - z.t < DNI30); } catch (e) {}
-  let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" | "pasek" }
+  let czekam = null, przepusc = null, skad = null;  // skad: { c } = karta ćwiczenia albo { gdzie: "naglowek" }
   const zliczSkad = (co, opis) => {
     const sciezka = skad && skad.c ? skad.c.id : (skad && skad.gdzie) || "strona";
-    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "pasek" ? "Bottom bar" : skad && skad.gdzie === "naglowek" ? "Header" : skad && skad.gdzie === "early" ? "Early access" : "Page");
+    const nazwa = skad && skad.c ? skad.c.title : (skad && skad.gdzie === "naglowek" ? "Header" : skad && skad.gdzie === "early" ? "Early access" : "Page");
     try { window.goatcounter?.count?.({ path: `${sciezka}/reed-${co}`, title: `${nazwa} · ${opis} (${waluta})`, event: true }); } catch (e) {}
   };
   // otwarcie pliku, na który czeka okienko (kliknięcie przepuszczone przez obsługę kliknięć karty)
@@ -993,7 +986,6 @@
   const kafelki = () => {
     ile.innerHTML = NAZWY.slice(0, 4).map((o, k) => `<button type="button" data-i="${k}" class="${k ? "plat" : "zero"}">${IKONY[k]}<span>${esc(t.tiles[k])}</span><b>${k ? esc(w.cena(w.linki[k - 1][0])) : esc(t.free)}</b></button>`).join("")
       + `<button type="button" data-i="4" class="wlasna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2.2"/></svg><b>${esc(t.own)}</b><span>${esc(t.ownB)}</span></button>`;
-    document.querySelector(".pasek .od").textContent = f(t.from, { p: w.cena(w.linki[0][0]) });
   };
   kafelki();
   jak.textContent = w.jak;
@@ -1031,7 +1023,7 @@
     const r = okno.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) zamknij();
   });
-  // nagłówek i pasek na dole – to samo okienko, bez Applause
+  // nagłówek – to samo okienko, bez Applause
   document.addEventListener("click", e => {
     const b = e.target.closest(".reed-otworz"); if (!b) return;
     e.preventDefault();
@@ -1068,31 +1060,31 @@
   const SKLEP_CENY = { usd: [19, 17, 12], pln: [49, 45, 32], brl: [39.9, 34.9, 24.9], eur: [17, 15, 11], jpy: [2500, 2200, 1600] };
   const sklepCena = n => ({ usd: `$${n}`, pln: `${n} zł`, brl: `R$ ${n.toFixed(2).replace(".", ",")}`, eur: `€${n}`, jpy: `¥${n.toLocaleString("en")}` }[waluta]);
   const SKLEP_T = {
-    en: { u1: "Free – the sheet music and backing track are yours!", u2: "Want every exercise in one book, plus the scale book to practise with?", ub: "Get the bundle", um: "See all options", gr: "+ all backing tracks (ZIP) and the iReal Pro playlist – free", t: "Download all exercises", w: "All exercises are free – every PDF and backing track below, one by one.", pod: "You only pay if you want the scale book or all exercises in one download.", p: "Bundle", pc: "Exercise book + scale book", z: "Best value",
+    en: { pas: "Every exercise in one book", zob: "see", u1: "Free – the sheet music and backing track are yours!", u2: "Want every exercise in one book, plus the scale book to practise with?", ub: "Get the bundle", um: "See all options", gr: "+ all backing tracks (ZIP) and the iReal Pro playlist – free", t: "Download all exercises", w: "All exercises are free – every PDF and backing track below, one by one.", pod: "You only pay if you want the scale book or all exercises in one download.", p: "Bundle", pc: "Exercise book + scale book", z: "Best value",
       c: "Exercise book", cc: "Every exercise in one PDF – 5 editions: E♭, B♭, B♭ trumpet, C, bass clef", s: "Scale book", sc: "Scales in all 12 keys – 7 languages",
       info: "Pay once – download for any instrument. Free updates with every new exercise. After payment you get your download page – bookmark it.",
       lk: "Look inside", ne: "exercises", nk: "keys each", nw: "editions", ns: "+ 42 scales · backing tracks · iReal Pro playlist", ut: "This page is one of {n} exercises in the book – every one of them in your instrument's edition.", uy: "Your page = page {n}", mp1: "Contents – every exercise, one tap to its page", mp2: "Every exercise: sheet music in your edition, with links to the reel and backing track", ms1: "Scale diagram – every scale in every key, with chord symbols", ms2: "The same scale in notation, key by key", cl: "Close", pv: "Previous page", nx: "Next page", ed: "Edition" },
-    pl: { u1: "Za darmo – nuty i podkład są Twoje!", u2: "Chcesz wszystkie ćwiczenia w jednej książce i do tego podręcznik skal do ćwiczenia?", ub: "Kup paczkę", um: "Zobacz wszystkie opcje", gr: "+ wszystkie podkłady (ZIP) i playlista iReal Pro – gratis", t: "Pobierz wszystkie ćwiczenia", w: "Wszystkie ćwiczenia są darmowe – każdy PDF i podkład poniżej, jedno po drugim.", pod: "Płacisz tylko wtedy, gdy chcesz podręcznik skal albo wszystkie ćwiczenia naraz, w jednym pobraniu.", p: "Paczka", pc: "Książka ćwiczeń + podręcznik skal", z: "Najtaniej",
+    pl: { pas: "Wszystkie ćwiczenia w jednej książce", zob: "zobacz", u1: "Za darmo – nuty i podkład są Twoje!", u2: "Chcesz wszystkie ćwiczenia w jednej książce i do tego podręcznik skal do ćwiczenia?", ub: "Kup paczkę", um: "Zobacz wszystkie opcje", gr: "+ wszystkie podkłady (ZIP) i playlista iReal Pro – gratis", t: "Pobierz wszystkie ćwiczenia", w: "Wszystkie ćwiczenia są darmowe – każdy PDF i podkład poniżej, jedno po drugim.", pod: "Płacisz tylko wtedy, gdy chcesz podręcznik skal albo wszystkie ćwiczenia naraz, w jednym pobraniu.", p: "Paczka", pc: "Książka ćwiczeń + podręcznik skal", z: "Najtaniej",
       c: "Książka ćwiczeń", cc: "Wszystkie ćwiczenia w jednym PDF – 5 wydań: E♭, B♭, trąbka B♭, C, klucz basowy", s: "Podręcznik skal", sc: "Skale we wszystkich 12 tonacjach – 7 języków",
       info: "Płacisz raz – pobierasz na dowolny instrument. Aktualizacje z każdym nowym ćwiczeniem gratis. Po zapłacie dostajesz stronę pobierania – zapisz ją w zakładkach.",
       lk: "Zajrzyj do środka", ne: "ćwiczeń", nk: "tonacji w każdym", nw: "wydań", ns: "+ 42 skale · podkłady · playlista iReal Pro", ut: "Ta strona to jedno z {n} ćwiczeń w książce – każde w wydaniu na Twój instrument.", uy: "Twoja strona = str. {n}", mp1: "Spis treści – każde ćwiczenie, jeden dotyk do jego strony", mp2: "Każde ćwiczenie: nuty w Twoim wydaniu, z linkami do rolki i podkładu", ms1: "Diagram skali – każda skala w każdej tonacji, z symbolami akordów", ms2: "Ta sama skala w nutach, tonacja po tonacji", cl: "Zamknij", pv: "Poprzednia strona", nx: "Następna strona", ed: "Wydanie" },
-    pt: { u1: "Grátis – a partitura e o playback são seus!", u2: "Quer todos os exercícios num só livro, mais o livro de escalas para praticar?", ub: "Quero o pacote", um: "Ver todas as opções", gr: "+ todos os playbacks (ZIP) e a playlist do iReal Pro – grátis", t: "Baixe todos os exercícios", w: "Todos os exercícios são grátis – cada PDF e playback aqui embaixo, um por um.", pod: "Você só paga se quiser o livro de escalas ou todos os exercícios de uma vez, num único download.", p: "Pacote", pc: "Livro de exercícios + livro de escalas", z: "Melhor preço",
+    pt: { pas: "Todos os exercícios num só livro", zob: "ver", u1: "Grátis – a partitura e o playback são seus!", u2: "Quer todos os exercícios num só livro, mais o livro de escalas para praticar?", ub: "Quero o pacote", um: "Ver todas as opções", gr: "+ todos os playbacks (ZIP) e a playlist do iReal Pro – grátis", t: "Baixe todos os exercícios", w: "Todos os exercícios são grátis – cada PDF e playback aqui embaixo, um por um.", pod: "Você só paga se quiser o livro de escalas ou todos os exercícios de uma vez, num único download.", p: "Pacote", pc: "Livro de exercícios + livro de escalas", z: "Melhor preço",
       c: "Livro de exercícios", cc: "Todos os exercícios num só PDF – 5 edições: E♭, B♭, trompete B♭, C, clave de fá", s: "Livro de escalas", sc: "Escalas em todos os 12 tons – 7 idiomas",
       info: "Pague uma vez – baixe para qualquer instrumento. Atualizações grátis a cada novo exercício. Depois do pagamento você recebe sua página de download – salve nos favoritos.",
       lk: "Ver por dentro", ne: "exercícios", nk: "tons em cada um", nw: "edições", ns: "+ 42 escalas · playbacks · playlist do iReal Pro", ut: "Esta página é um dos {n} exercícios do livro – cada um na edição do seu instrumento.", uy: "Sua página = pág. {n}", mp1: "Índice – cada exercício, um toque até a página", mp2: "Cada exercício: partitura na sua edição, com links para o reel e o playback", ms1: "Diagrama da escala – cada escala em cada tom, com cifras", ms2: "A mesma escala em notação, tom por tom", cl: "Fechar", pv: "Página anterior", nx: "Próxima página", ed: "Edição" },
-    es: { u1: "Gratis: la partitura y la pista son tuyas.", u2: "¿Quieres todos los ejercicios en un solo libro y además el libro de escalas para practicar?", ub: "Quiero el paquete", um: "Ver todas las opciones", gr: "+ todas las pistas (ZIP) y la playlist de iReal Pro – gratis", t: "Descarga todos los ejercicios", w: "Todos los ejercicios son gratis: cada PDF y pista aquí abajo, uno a uno.", pod: "Solo pagas si quieres el libro de escalas o todos los ejercicios de una vez, en una sola descarga.", p: "Paquete", pc: "Libro de ejercicios + libro de escalas", z: "Mejor precio",
+    es: { pas: "Todos los ejercicios en un solo libro", zob: "ver", u1: "Gratis: la partitura y la pista son tuyas.", u2: "¿Quieres todos los ejercicios en un solo libro y además el libro de escalas para practicar?", ub: "Quiero el paquete", um: "Ver todas las opciones", gr: "+ todas las pistas (ZIP) y la playlist de iReal Pro – gratis", t: "Descarga todos los ejercicios", w: "Todos los ejercicios son gratis: cada PDF y pista aquí abajo, uno a uno.", pod: "Solo pagas si quieres el libro de escalas o todos los ejercicios de una vez, en una sola descarga.", p: "Paquete", pc: "Libro de ejercicios + libro de escalas", z: "Mejor precio",
       c: "Libro de ejercicios", cc: "Todos los ejercicios en un solo PDF – 5 ediciones: E♭, B♭, trompeta B♭, C, clave de fa", s: "Libro de escalas", sc: "Escalas en los 12 tonos – 7 idiomas",
       info: "Pagas una vez y descargas para cualquier instrumento. Actualizaciones gratis con cada ejercicio nuevo. Tras el pago recibes tu página de descarga: guárdala en favoritos.",
       lk: "Echa un vistazo", ne: "ejercicios", nk: "tonalidades en cada uno", nw: "ediciones", ns: "+ 42 escalas · pistas · playlist de iReal Pro", ut: "Esta página es uno de los {n} ejercicios del libro, cada uno en la edición de tu instrumento.", uy: "Tu página = pág. {n}", mp1: "Índice: cada ejercicio, un toque hasta su página", mp2: "Cada ejercicio: partitura en tu edición, con enlaces al reel y a la pista", ms1: "Diagrama de la escala: cada escala en cada tonalidad, con cifrados", ms2: "La misma escala en notación, tonalidad por tonalidad", cl: "Cerrar", pv: "Página anterior", nx: "Página siguiente", ed: "Edición" },
-    it: { u1: "Gratis: lo spartito e la base sono tuoi!", u2: "Vuoi tutti gli esercizi in un solo libro, più il libro delle scale per esercitarti?", ub: "Prendi il pacchetto", um: "Vedi tutte le opzioni", gr: "+ tutte le basi (ZIP) e la playlist iReal Pro – gratis", t: "Scarica tutti gli esercizi", w: "Tutti gli esercizi sono gratis: ogni PDF e base qui sotto, uno per uno.", pod: "Paghi solo se vuoi il libro delle scale o tutti gli esercizi in una volta, in un unico download.", p: "Pacchetto", pc: "Libro di esercizi + libro delle scale", z: "Più conveniente",
+    it: { pas: "Tutti gli esercizi in un solo libro", zob: "vedi", u1: "Gratis: lo spartito e la base sono tuoi!", u2: "Vuoi tutti gli esercizi in un solo libro, più il libro delle scale per esercitarti?", ub: "Prendi il pacchetto", um: "Vedi tutte le opzioni", gr: "+ tutte le basi (ZIP) e la playlist iReal Pro – gratis", t: "Scarica tutti gli esercizi", w: "Tutti gli esercizi sono gratis: ogni PDF e base qui sotto, uno per uno.", pod: "Paghi solo se vuoi il libro delle scale o tutti gli esercizi in una volta, in un unico download.", p: "Pacchetto", pc: "Libro di esercizi + libro delle scale", z: "Più conveniente",
       c: "Libro di esercizi", cc: "Tutti gli esercizi in un solo PDF – 5 edizioni: E♭, B♭, tromba B♭, C, chiave di basso", s: "Libro delle scale", sc: "Scale in tutte le 12 tonalità – 7 lingue",
       info: "Paghi una volta e scarichi per qualsiasi strumento. Aggiornamenti gratuiti a ogni nuovo esercizio. Dopo il pagamento ricevi la tua pagina di download: salvala nei preferiti.",
       lk: "Sfoglia il libro", ne: "esercizi", nk: "tonalità in ciascuno", nw: "edizioni", ns: "+ 42 scale · basi · playlist iReal Pro", ut: "Questa pagina è uno dei {n} esercizi del libro, ciascuno nell'edizione del tuo strumento.", uy: "La tua pagina = pag. {n}", mp1: "Indice – ogni esercizio, un tocco fino alla sua pagina", mp2: "Ogni esercizio: spartito nella tua edizione, con link al reel e alla base", ms1: "Diagramma della scala – ogni scala in ogni tonalità, con le sigle degli accordi", ms2: "La stessa scala in notazione, tonalità per tonalità", cl: "Chiudi", pv: "Pagina precedente", nx: "Pagina successiva", ed: "Edizione" },
-    fr: { u1: "Gratuit – la partition et le playback sont à vous !", u2: "Vous voulez tous les exercices dans un seul livre, plus le livre de gammes pour travailler ?", ub: "Prendre le pack", um: "Voir toutes les options", gr: "+ tous les playbacks (ZIP) et la playlist iReal Pro – offerts", t: "Télécharger tous les exercices", w: "Tous les exercices sont gratuits – chaque PDF et playback ci-dessous, un par un.", pod: "Vous ne payez que pour le livre de gammes ou pour tous les exercices d'un coup, en un seul téléchargement.", p: "Pack", pc: "Livre d'exercices + livre de gammes", z: "Meilleur prix",
+    fr: { pas: "Tous les exercices dans un seul livre", zob: "voir", u1: "Gratuit – la partition et le playback sont à vous !", u2: "Vous voulez tous les exercices dans un seul livre, plus le livre de gammes pour travailler ?", ub: "Prendre le pack", um: "Voir toutes les options", gr: "+ tous les playbacks (ZIP) et la playlist iReal Pro – offerts", t: "Télécharger tous les exercices", w: "Tous les exercices sont gratuits – chaque PDF et playback ci-dessous, un par un.", pod: "Vous ne payez que pour le livre de gammes ou pour tous les exercices d'un coup, en un seul téléchargement.", p: "Pack", pc: "Livre d'exercices + livre de gammes", z: "Meilleur prix",
       c: "Livre d'exercices", cc: "Tous les exercices dans un seul PDF – 5 éditions : E♭, B♭, trompette B♭, C, clé de fa", s: "Livre de gammes", sc: "Gammes dans les 12 tonalités – 7 langues",
       info: "Payez une fois, téléchargez pour n'importe quel instrument. Mises à jour gratuites à chaque nouvel exercice. Après le paiement, vous recevez votre page de téléchargement – ajoutez-la aux favoris.",
       lk: "Feuilleter", ne: "exercices", nk: "tonalités chacun", nw: "éditions", ns: "+ 42 gammes · playbacks · playlist iReal Pro", ut: "Cette page est l'un des {n} exercices du livre – chacun dans l'édition de votre instrument.", uy: "Votre page = p. {n}", mp1: "Sommaire – chaque exercice, un toucher jusqu'à sa page", mp2: "Chaque exercice : partition dans votre édition, avec liens vers le reel et le playback", ms1: "Diagramme de la gamme – chaque gamme dans chaque tonalité, avec les accords", ms2: "La même gamme en notation, tonalité par tonalité", cl: "Fermer", pv: "Page précédente", nx: "Page suivante", ed: "Édition" },
-    ja: { u1: "楽譜とバッキングトラックは無料です！", u2: "全エクササイズを1冊にまとめた本と、練習に役立つスケール本もいかがですか？", ub: "セットを購入", um: "すべてのオプションを見る", gr: "+ 全バッキングトラック（ZIP）とiReal Proプレイリスト – 無料", t: "全エクササイズをダウンロード", w: "エクササイズはすべて無料。下のPDFとバッキングトラックを1つずつどうぞ。", pod: "有料なのは、スケール本と、全エクササイズの一括ダウンロードだけです。", p: "セット", pc: "エクササイズ本 + スケール本", z: "お得",
+    ja: { pas: "全エクササイズを1冊に", zob: "見る", u1: "楽譜とバッキングトラックは無料です！", u2: "全エクササイズを1冊にまとめた本と、練習に役立つスケール本もいかがですか？", ub: "セットを購入", um: "すべてのオプションを見る", gr: "+ 全バッキングトラック（ZIP）とiReal Proプレイリスト – 無料", t: "全エクササイズをダウンロード", w: "エクササイズはすべて無料。下のPDFとバッキングトラックを1つずつどうぞ。", pod: "有料なのは、スケール本と、全エクササイズの一括ダウンロードだけです。", p: "セット", pc: "エクササイズ本 + スケール本", z: "お得",
       c: "エクササイズ本", cc: "全エクササイズを1つのPDFに – 5版：E♭、B♭、B♭トランペット、C、ヘ音記号", s: "スケール本", sc: "全12キーのスケール – 7言語",
       info: "一度の支払いで、どの楽器用でもダウンロードできます。新しいエクササイズが加わるたびに無料で更新。支払い後にダウンロードページが開きます。ブックマークしてください。",
       lk: "中を見る", ne: "エクササイズ", nk: "キー（各）", nw: "版", ns: "+ 42スケール ・ バッキングトラック ・ iReal Proプレイリスト", ut: "このページは本に収録された{n}エクササイズのひとつです。どれもあなたの楽器の版で。", uy: "あなたのページ = {n}ページ", mp1: "目次 – 各エクササイズのページへワンタップ", mp2: "各エクササイズ：あなたの版の楽譜、リールとバッキングトラックへのリンク付き", ms1: "スケール図 – 全キーのすべてのスケール、コードネーム付き", ms2: "同じスケールを楽譜で、キーごとに", cl: "閉じる", pv: "前のページ", nx: "次のページ", ed: "版" },
@@ -1181,6 +1173,21 @@
       `<a class="umore" href="#sklep">${esc(scena ? k.lk + " ↓" : k.um)}</a></div>`;
   };
   const animuj = u => { const s = u.querySelector(".scena"); if (s) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("zlozone"))); };
+  const pasHTML = () => {
+    const k = SKLEP_T[jezyk] || SKLEP_T.en, cn = SKLEP_CENY[waluta];
+    return (spis ? zdj(`${edycja}/okl.jpg`) : "") + `<span>${esc(k.pas)}<small><s>${esc(sklepCena(Math.round((cn[1] + cn[2]) * 100) / 100))}</s> ${esc(sklepCena(cn[0]))} · ${esc(k.zob)} ↓</small></span>`;
+  };
+  window.sklepPas = async karta => {
+    const body = karta && karta.classList.contains("card") && !karta.classList.contains("zamek") && karta.querySelector(".body");
+    if (!body || body.querySelector(".pas-ks")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "pas-ks"; b.innerHTML = pasHTML(); body.prepend(b);
+    b.addEventListener("click", async () => {
+      await window.sklepUpsell(karta);
+      karta.querySelector(".upsell").scrollIntoView({ behavior: "smooth", block: "start" });
+      try { window.goatcounter?.count?.({ path: `pasek-ksiazka-${waluta}`, title: `Pasek o książce (${waluta})`, event: true }); } catch (x) {}
+    });
+    await ladujSpis(); b.innerHTML = pasHTML();
+  };
   window.sklepUpsell = async karta => {
     if (!karta || !karta.classList.contains("card") || karta.classList.contains("zamek")) return;
     let u = karta.querySelector(".upsell");
@@ -1197,7 +1204,7 @@
     const wiecej = e.target.closest(".upsell a.umore");
     if (wiecej) { e.preventDefault(); sklep.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
-  const odswiezUpsell = () => document.querySelectorAll(".upsell").forEach(u => { u.innerHTML = upsellHTML(cwiczenie(u)); animuj(u); });
+  const odswiezUpsell = () => { document.querySelectorAll(".upsell").forEach(u => { u.innerHTML = upsellHTML(cwiczenie(u)); animuj(u); }); document.querySelectorAll(".pas-ks").forEach(b => { b.innerHTML = pasHTML(); }); };
   rysujSklep();
   ladujSpis().then(() => { rysujSklep(); odswiezUpsell(); window.przewinDoHasha?.(); });
   zaladowane.then(() => { rysujSklep(); odswiezUpsell(); window.przewinDoHasha?.(); });

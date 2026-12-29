@@ -382,7 +382,7 @@
   .sklep .info { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--grey); }
   /* pasek o książce nad nutami – tylko po wejściu z linka do ćwiczenia (29.12.2026) */
   .pas-ks { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 10px 12px; border: 2px solid var(--gold); background: var(--cream); text-align: left; cursor: pointer; font: 400 15px/1.35 var(--tyt); color: var(--gold); }
-  .pas-ks img { width: 42px; flex: none; }
+  .pas-ks img { width: 42px; aspect-ratio: 1 / 1.4142; flex: none; }
   .pas-ks small { display: block; font: 700 13px/1.4 var(--txt); }
   .pas-ks s { opacity: .6; margin-right: 4px; }
   .upsell { flex-basis: 100%; width: 100%; margin: 14px 0 0; padding: 14px 14px 12px; border: 2px solid var(--gold); background: var(--cream); }
@@ -830,7 +830,7 @@
   const pokazHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepPas?.(el); window.sklepUpsell?.(el); }
+    if (el) { window.sklepPas?.(el); el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");  window.sklepUpsell?.(el); }
   };
 
   const zaladowane = fetch("cwiczenia.json", { cache: "no-cache" })

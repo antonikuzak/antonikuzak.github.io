@@ -1244,17 +1244,17 @@
   if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 <script>
-  // źródło wejścia (?z=dm|fb|bio) i rolka z linku (#<id> przy DM/FB) → client_reference_id: język-źródło-rolka (raport lejka w rolki-studio)
+  // źródło wejścia (?z=dm|fb|bio|tt|yt) i rolka z linku (#<id> przy DM/FB) → client_reference_id: język-źródło-rolka (raport lejka w rolki-studio)
   {
     let z = new URLSearchParams(location.search).get("z");
     const h = location.hash.slice(1);
     let r = /^(dm|fb)$/.test(z) && /^[a-z0-9-]{1,100}$/.test(h) && !h.startsWith("thanks-") ? h : "";
     try {
-      if (/^(dm|fb|bio)$/.test(z)) { sessionStorage.setItem("z", z); sessionStorage.setItem("zr", r); }
+      if (/^(dm|fb|bio|tt|yt)$/.test(z)) { sessionStorage.setItem("z", z); sessionStorage.setItem("zr", r); }
       else { z = sessionStorage.getItem("z"); r = sessionStorage.getItem("zr") || ""; }
     } catch (e) {}
     window.zeZrodlem = url => {
-      if (!/^(dm|fb|bio)$/.test(z) || !url.startsWith("https://buy.stripe.com/")) return url;
+      if (!/^(dm|fb|bio|tt|yt)$/.test(z) || !url.startsWith("https://buy.stripe.com/")) return url;
       const u = new URL(url), j = (u.searchParams.get("client_reference_id") || document.documentElement.lang || "en").slice(0, 2);
       u.searchParams.set("client_reference_id", r ? `${j}-${z}-${r}` : `${j}-${z}`);
       return u.href;

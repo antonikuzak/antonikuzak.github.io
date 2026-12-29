@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Rozpocznij rozmowę</title>
+<style>body{margin:0;background:#0e0f12;color:#f2f2f2;font:18px/1.5 system-ui,sans-serif;display:grid;place-content:center;justify-items:center;min-height:100vh;padding:24px;box-sizing:border-box;text-align:center}a{display:none;background:#ffd45c;color:#161616;font-weight:800;text-decoration:none;border-radius:14px;padding:20px 34px;font-size:22px}pre{white-space:pre-wrap;text-align:left;font-size:13px;color:#b4b6c0;max-width:560px}</style>
+</head><body><a id="go">Otwórz w Claude</a><p id="info">Brak tekstu rozmowy – wróć do mapy i stuknij „Rozpocznij rozmowę”.</p><pre id="t"></pre>
+<script>
+(function(){
+  var q=new URLSearchParams(location.hash.slice(1)).get('q')||'';
+  if(q.indexOf('kontynuuj – ')!==0||q.length>2000)return;
+  var a=document.getElementById('go');
+  a.href='claude://claude.ai/new?project=01a2232d-94d2-7047-a749-b12c2606a142&q='+encodeURIComponent(q);
+  a.style.display='inline-block';
+  document.getElementById('info').textContent='Potem wybierz model i wyślij.';
+  document.getElementById('t').textContent=q;
+})();
+</script>
+</body></html>

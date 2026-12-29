@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rolki Planer – comment reply demo</title>
+<style>
+:root{--bg:#111;--ink:#F3EAD3;--grey:#b3a98f;--gold:#D4A72C;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font:400 28px/1.15 Georgia,serif;color:var(--gold);text-transform:uppercase;margin:0 0 4px}
+h2{font-size:15px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;margin:24px 0 8px}
+button{font:inherit;font-weight:600;background:var(--gold);color:#111;border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.item{display:block;width:100%;text-align:left;background:#1b1b1b;color:var(--ink);border:1px solid #333;border-radius:6px;padding:12px;margin:8px 0;font-weight:400}
+.item[aria-pressed=true]{border-color:var(--gold)}
+input{font:inherit;background:#000;color:var(--ink);border:1px solid #555;border-radius:4px;padding:9px;width:min(100%,320px);margin-right:8px}
+.small{color:var(--grey);font-size:14px}.reply{margin:8px 0 0 16px;border-left:3px solid var(--gold);padding-left:10px}
+#status{min-height:1.5em;color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<h1>Rolki Planer</h1>
+<p class="small">Replies to viewers who ask for the free sheet-music PDF under my own Instagram reels.</p>
+<p id="sample" class="small" hidden>SAMPLE DATA – preview only, nothing is sent.</p>
+<button id="login">Log in with Facebook</button>
+<p id="status" role="status"></p>
+<section id="account" hidden><h2>Connected Instagram account</h2><p id="ig"></p></section>
+<section id="reels" hidden><h2>1. Choose a reel</h2><div id="reelList"></div></section>
+<section id="comments" hidden><h2>2. Latest comments</h2><div id="commentList"></div></section>
+</main>
+<script>
+const APP_ID = "2171541123441578";
+const CONFIG_ID = "4759137904407007";       // Facebook Login for Business configuration ID
+const API = "https://graph.facebook.com/v25.0";
+const SAMPLE = location.hostname !== "antonikuzak.github.io";
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const say = (t) => { $("status").textContent = t; };
+let token = null;                           // kept in memory only, never stored
+
+async function api(path, params = {}, method = "GET", key = token) {
+  if (SAMPLE) return sample(path, method, params);
+  const p = new URLSearchParams({ ...params, access_token: key });
+  const r = await (method === "GET" ? fetch(`${API}/${path}?${p}`) : fetch(`${API}/${path}`, { method, body: p }));
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d;
+}
+const data = { replies: [] };
+function sample(path, method, params) {
+  if (path === "me/accounts") return { data: [{ instagram_business_account: { id: "ig", username: "antoni.kuzak" } }] };
+  if (path === "ig/media") return { data: [{ id: "r1", caption: "Dominant 7 – Workout 2 (Exercise 23)" }, { id: "r2", caption: "Major 6 – Workout 2 (Exercise 22)" }] };
+  if (method === "POST") { data.replies.push({ username: "antoni.kuzak", text: params.message }); return { id: "x" }; }
+  return { data: [{ id: "c1", username: "sax_test_account", text: "PDF", timestamp: new Date().toISOString(), replies: { data: data.replies } }] };
+}
+
+async function start() {
+  say("Loading your account…");
+  const pages = await api("me/accounts", { fields: "instagram_business_account{id,username}" });
+  const ig = (pages.data.find((p) => p.instagram_business_account) || {}).instagram_business_account;
+  if (!ig) throw new Error("No Instagram professional account is linked to your Pages.");
+  $("login").hidden = true; $("account").hidden = false; $("ig").textContent = "@" + ig.username;
+  const media = await api(`${ig.id}/media`, { fields: "id,caption", limit: 6 });
+  $("reels").hidden = false; $("reelList").replaceChildren(...media.data.map((m) => {
+    const b = el("button", (m.caption || "(no caption)").split("\n")[0], "item");
+    b.onclick = () => { for (const x of $("reelList").children) x.setAttribute("aria-pressed", x === b); showComments(m.id).catch(fail); };
+    return b;
+  }));
+  say("");
+}
+async function showComments(mediaId) {
+  say("Loading comments…");
+  const list = await api(`${mediaId}/comments`, { fields: "id,text,username,timestamp,replies{username,text}", limit: 5 });
+  $("comments").hidden = false;
+  $("commentList").replaceChildren(...list.data.map((c) => {
+    const box = el("div", "", "item");
+    box.append(el("strong", "@" + c.username), el("div", c.text), el("div", new Date(c.timestamp).toLocaleString("en-GB"), "small"));
+    for (const r of c.replies?.data || []) box.append(el("div", `@${r.username}: ${r.text}`, "reply"));
+    const input = el("input"), send = el("button", "Reply");
+    input.value = "Sent 📩"; input.setAttribute("aria-label", "Your reply");
+    send.onclick = async () => {
+      send.disabled = true;
+      try { await api(`${c.id}/replies`, { message: input.value }, "POST"); await showComments(mediaId); say("Reply published on Instagram."); }
+      catch (e) { send.disabled = false; fail(e); }
+    };
+    const row = el("p"); row.append(input, send); box.append(row);
+    return box;
+  }));
+  say("");
+}
+const fail = (e) => say("Error: " + e.message);
+
+$("sample").hidden = !SAMPLE;
+$("login").onclick = () => {
+  if (SAMPLE) return void start().catch(fail);
+  const state = crypto.randomUUID(); sessionStorage.setItem("state", state);
+  location.href = "https://www.facebook.com/v25.0/dialog/oauth?" + new URLSearchParams({
+    client_id: APP_ID, config_id: CONFIG_ID, redirect_uri: location.origin + location.pathname, response_type: "token", override_default_response_type: "true", state });
+};
+const hash = new URLSearchParams(location.hash.slice(1));
+if (!SAMPLE && hash.get("access_token") && hash.get("state") === sessionStorage.getItem("state")) {
+  token = hash.get("access_token"); history.replaceState(null, "", location.pathname); start().catch(fail);
+}
+</script>
+</body>
+</html>

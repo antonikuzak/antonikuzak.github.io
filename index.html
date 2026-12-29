@@ -461,6 +461,10 @@
   body.ad .card.pas { grid-template-columns: 1fr; grid-template-areas: "mini" "head" "body"; row-gap: 10px; }
   body.ad .card.pas .poster { aspect-ratio: auto 1400 / 240; height: auto; object-fit: contain; }
   body.ad .card.pas .rolka::after { display: none; }   /* zasłaniałby nuty albo narożnik karty; link „Watch the reel” jest niżej */
+  /* nuty na karcie odsłaniają się od lewej, gdy karta wjedzie na ekran (29.12.2026) */
+  body.ad .card.pas img.poster.zakryte { clip-path: inset(0 100% 0 0); }
+  body.ad .card.pas img.poster.odsloniete { clip-path: inset(0 0 0 0); transition: clip-path 1.1s linear; }
+  @media (prefers-reduced-motion: reduce) { body.ad .card.pas img.poster { clip-path: none; } }
 </style>
 </head>
 <body class="ad">
@@ -1263,6 +1267,30 @@
       const a = e.target.closest?.('a[href^="https://buy.stripe.com/"]'); if (a) a.href = window.zeZrodlem(a.href);
     }, true);
   }
+</script>
+<script>
+// Odsłanianie nut: klasy dodaje dopiero skrypt, więc bez niego (i bez IntersectionObserver) nuty są po prostu widoczne.
+(() => {
+  const lista = document.getElementById("lista");
+  if (!lista || !window.IntersectionObserver) return;
+  // Obserwujemy ramkę nut, nie sam obrazek: w pełni przycięty obrazek przeglądarka uznaje za niewidoczny.
+  const czeka = new Map();
+  const widz = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    widz.unobserve(e.target);
+    const i = czeka.get(e.target);
+    requestAnimationFrame(() => i.classList.replace("zakryte", "odsloniete"));
+  }), { rootMargin: "0px 0px -15% 0px" });
+  const obserwuj = () => {
+    widz.disconnect(); czeka.clear();
+    lista.querySelectorAll(".card.pas img.poster").forEach(i => {
+      i.classList.remove("odsloniete"); i.classList.add("zakryte");
+      czeka.set(i.parentElement, i); widz.observe(i.parentElement);
+    });
+  };
+  new MutationObserver(obserwuj).observe(lista, { childList: true });
+  obserwuj();
+})();
 </script>
 <script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -93,7 +93,7 @@ def strona(index, T, c, j, lista):
     s = re.sub(r'<title>.*?<link rel="manifest"', lambda _: glowa + '<link rel="manifest"', s, count=1, flags=re.S)
     s = raz(s, "</style>\n</head>", "</style>\n" + CSS)
     # nagłówek: powrót + nazwa ćwiczenia jako h1
-    s = re.sub(r'<h1 data-t="h1">.*?</h1>\s*<p class="lead" data-t="lead">.*?</p>',
+    s = re.sub(r'<h1 data-t="h1">.*?</h1>.*?<p class="lead" data-t="lead">.*?</p>',
                lambda _: f'<a class="wroc" href="/">← {e(wszystkie)}</a>\n  <p class="nad">{e(nr)}{e(nad)}</p>\n'
                          f'  <h1>{e(c["title"])}</h1>\n  <p class="lead">{e(opis)}</p>', s, count=1, flags=re.S)
     # sklep pod ćwiczeniem, nie nad nim; pod nim linki do innych ćwiczeń

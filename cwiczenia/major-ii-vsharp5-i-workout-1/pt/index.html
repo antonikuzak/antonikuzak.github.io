@@ -472,6 +472,46 @@
   body.ad .card.pas { grid-template-columns: 1fr; grid-template-areas: "mini" "head" "body"; row-gap: 10px; }
   body.ad .card.pas .poster { aspect-ratio: auto 1400 / 240; height: auto; object-fit: contain; }
   body.ad .card.pas .rolka::after { display: none; }   /* zasłaniałby nuty albo narożnik karty; link „Watch the reel” jest niżej */
+  /* nuty na karcie odsłaniają się od lewej, gdy karta wjedzie na ekran (29.12.2026) */
+  body.ad .card.pas img.poster.zakryte { clip-path: inset(0 100% 0 0); }
+  body.ad .card.pas img.poster.odsloniete { clip-path: inset(0 0 0 0); transition: clip-path 1.1s linear; }
+  @media (prefers-reduced-motion: reduce) { body.ad .card.pas img.poster { clip-path: none; } }
+
+  #start-box .najnowsze { display: grid; grid-template-columns: 1fr auto; width: 100%; text-align: left; gap: 2px 12px; margin: 14px 0; padding: 14px 16px; border: 0; background: var(--gold); color: var(--czern); cursor: pointer; font-family: var(--txt); }
+  #start-box .najnowsze small { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+  #start-box .najnowsze b { grid-column: 1; font-size: 19px; font-family: var(--tyt); font-weight: 400; }
+  #start-box .najnowsze i { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 30px; font-weight: 800; }
+  .ile-nowych { margin: 0 0 14px; font-weight: 800; color: var(--em); }
+  .czym { margin: 0 0 16px; }
+  .czym label { display: block; margin: 0 0 6px; font-size: 16px; }
+  .czym select { width: 100%; margin: 0; }
+  #czym { border-color: var(--gold); animation: puls 1.6s ease-in-out infinite; }
+  @keyframes puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,167,44,.7); } 50% { box-shadow: 0 0 0 8px rgba(212,167,44,0); } }
+  @media (prefers-reduced-motion: reduce) { #czym { animation: none; } }
+  .jak-dziala { display: block; margin: 0 0 14px; padding: 6px 0; border: 0; background: none; color: var(--ink); text-decoration: underline; font: 700 14px var(--txt); cursor: pointer; }
+  .dziura { position: fixed; z-index: 40; pointer-events: none; border: 3px solid #D4A72C; box-shadow: 0 0 0 200vmax rgba(0,0,0,.78), 0 0 22px 4px rgba(212,167,44,.8); }
+  .przew { position: fixed; z-index: 41; left: 12px; top: 100vh; width: min(420px, calc(100% - 24px)); box-sizing: border-box; padding: 16px; background: #F3EAD3; color: #111; font-family: var(--txt); }
+  .przew::before { content: ""; position: absolute; left: var(--dziob); margin-left: -12px; border: 12px solid transparent; }
+  .przew[data-strona=""]::before { display: none; }
+  .przew[data-strona="pod"]::before { bottom: 100%; border-bottom-color: #F3EAD3; }
+  .przew[data-strona="nad"]::before { top: 100%; border-top-color: #F3EAD3; }
+  .przew small { font-weight: 800; letter-spacing: 2px; }
+  .przew b { display: block; margin: 4px 0; font: 400 20px var(--tyt); text-transform: uppercase; }
+  .przew p { margin: 0 0 12px; line-height: 1.4; }
+  .przew div { display: flex; justify-content: space-between; gap: 8px; }
+  .przew button { min-height: 44px; padding: 0 18px; border: 2px solid #111; background: transparent; color: #111; font: 800 13px var(--txt); cursor: pointer; }
+  .przew button.glowny { background: #111; color: #F3EAD3; }
+  .rodziny { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .rodziny button { min-height: 42px; padding: 0 14px; background: transparent; color: var(--ink); border: 2px solid var(--k); font: 800 13px var(--txt); cursor: pointer; }
+  .rodziny button[aria-pressed="true"] { background: var(--k); color: var(--czern); }
+  .skale { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .chip { min-height: 34px; padding: 4px 10px; background: transparent; color: var(--ink); border: 1px solid var(--gold); font: 600 12px var(--txt); cursor: pointer; }
+  .chip.wl { background: var(--gold); color: var(--czern); margin-bottom: 8px; }
+  .postep { font-weight: 800; color: var(--gold); margin: 4px 0 10px; }
+  .nr.nowy-znak { background: var(--em); margin-left: 8px; }
+  .przecw { width: 100%; min-height: 44px; margin-top: 12px; background: transparent; color: var(--ink); border: 2px dashed var(--ink); font: 800 13px var(--txt); cursor: pointer; }
+  .przecw[aria-pressed="true"] { background: var(--em); border: 2px solid var(--em); color: var(--czern); }
+  .card[hidden] { display: none !important; }
 </style>
 <style>
   .szukajka, body.ad h2.lista-tytul { display: none !important; }
@@ -500,6 +540,7 @@
     <input id="szukaj" class="szukaj" type="search" inputmode="search" autocomplete="off" data-tp="ph" placeholder="Number or name, e.g. 1 or Maj6">
   </div>
   <h2 class="lista-tytul" data-t="wszystkie">All exercises</h2>
+  <div id="filtry"></div>
   <main id="lista"><article class="pre"><h2>Major II-V♯5-I - Workout 1</h2><p>The 9th of the minor chord steps down to the ♯5 of the dominant, then to the 9th of the major chord.</p><p>workout · alt sax · iReal 150 BPM</p><img class="poster" src="cwiczenia/major-ii-vsharp5-i-workout-1/nuty.png" alt="Major II-V♯5-I - Workout 1 – Partitura"><ul><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-eb.pdf">Partitura PDF – Eb</a></li><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-bb.pdf">Partitura PDF – Bb</a></li><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-tpt.pdf">Partitura PDF – Tpt</a></li><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-c.pdf">Partitura PDF – C</a></li><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-sheet-music-bass.pdf">Partitura PDF – Bass</a></li><li><a href="cwiczenia/major-ii-vsharp5-i-workout-1/major-ii-vsharp5-i-workout-1-backing-track.m4a">Playback</a></li><li><a href="https://www.instagram.com/reel/DhMbFiSNC2L/">▶ Assistir ao reel</a></li></ul></article></main>
   <section class="sklep" id="sklep" aria-labelledby="sklep-t"></section>
   <nav class="inne"><h2>Mais exercícios</h2><ul><li><a href="/cwiczenia/dominant-7-workout-2/pt/">Dominant 7 - Workout 2</a></li><li><a href="/cwiczenia/v-i-pattern-1/pt/">V-I - Pattern 1</a></li><li><a href="/cwiczenia/dominant-7-triad-pair-1/pt/">Dominant 7 - Triad Pair 1</a></li><li><a href="/cwiczenia/dominant-7-11/pt/">Dominant 7#11 - Pattern 1</a></li><li><a href="/cwiczenia/minor-ii-v-i-workout-1/pt/">Minor II-V-I - Workout 1</a></li><li><a href="/cwiczenia/pentatonic-pattern-1/pt/">Pentatonic - Pattern 1</a></li><li><a href="/cwiczenia/blues-lick-2/pt/">Blues - Lick 2</a></li><li><a href="/cwiczenia/dominant-13b9-pattern-1/pt/">Dominant 13b9 - Pattern 1</a></li><li><a href="/cwiczenia/major-7-9-4-parker/pt/">Major 7 - Parker 9/4</a></li><li><a href="/cwiczenia/blues-lick-1/pt/">Blues - Lick 1</a></li><li><a href="/cwiczenia/diminished-half-whole-workout-1/pt/">Diminished - Half Whole - Workout 1</a></li><li><a href="/cwiczenia/dominant-7-pattern-1/pt/">Dominant 7 Pattern 1</a></li><li><a href="/cwiczenia/major-7-pattern-1/pt/">Major 7 Pattern 1</a></li><li><a href="/cwiczenia/minor-7-pattern-1/pt/">Minor 7 Pattern 1</a></li><li><a href="/cwiczenia/minor-11-triad-pairs/pt/">Minor 11 (Triad Pairs)</a></li><li><a href="/cwiczenia/major-6-9-afro-pentatonic/pt/">Major 6/9 Afro Pentatonic</a></li><li><a href="/cwiczenia/major-blues-lick-dominant-7/pt/">Major Blues Lick (Dominant 7)</a></li><li><a href="/cwiczenia/dominant-7-cycle-1/pt/">Dominant 7 (Cycle 1)</a></li><li><a href="/cwiczenia/altered-dominant7-workout-1/pt/">Altered Dominant7 (workout 1)</a></li><li><a href="/cwiczenia/maj6/pt/">Maj6 – Major Workout</a></li><li><a href="/cwiczenia/minor-ii-v-i/pt/">Minor II-V-I</a></li><li><a href="/cwiczenia/pentatonic-shape-1/pt/">Pentatonic Shape 1</a></li><li><a href="/cwiczenia/rocking-around-christmas-lick/pt/">Rocking Around - Christmas Lick</a></li></ul></nav>
@@ -759,6 +800,132 @@
     + INSTRUMENTY.map(([k], n) => `<option value="${k}"${k === instrument ? " selected" : ""}>${esc(t.instr[n])}</option>`).join("") + "</select>";
   const podglad = new URLSearchParams(location.search).has("preview");
   let cwiczenia = [], wszystkie = [];
+  // ===== NOWE (30.12.2026): najnowsza rolka, „Na czym grasz?”, NOWE od wizyty, rodziny akordów, skale, „przećwiczone” =====
+  const NT = {
+    en: { pick: "Choose an instrument", latest: "From the latest reel", ask: "What do you play?", neu: "New", count: "New since your last visit: {n}", all: "All", mark: "Mark as practised", done: "Practised ✓", prog: "Practised: {n} of {m}", scale: "Scale", none: "Nothing matches – clear the filters." },
+    pl: { pick: "Wybierz instrument", latest: "Z najnowszej rolki", ask: "Na czym grasz?", neu: "Nowe", count: "Nowe od Twojej ostatniej wizyty: {n}", all: "Wszystkie", mark: "Oznacz jako przećwiczone", done: "Przećwiczone ✓", prog: "Przećwiczone: {n} z {m}", scale: "Skala", none: "Nic nie pasuje – wyczyść filtry." },
+    pt: { pick: "Escolha o instrumento", latest: "Do reel mais recente", ask: "O que você toca?", neu: "Novo", count: "Novos desde sua última visita: {n}", all: "Todos", mark: "Marcar como praticado", done: "Praticado ✓", prog: "Praticados: {n} de {m}", scale: "Escala", none: "Nada encontrado – limpe os filtros." },
+    es: { pick: "Elige tu instrumento", latest: "Del último reel", ask: "¿Qué tocas?", neu: "Nuevo", count: "Nuevos desde tu última visita: {n}", all: "Todos", mark: "Marcar como practicado", done: "Practicado ✓", prog: "Practicados: {n} de {m}", scale: "Escala", none: "No hay resultados: quita los filtros." },
+    it: { pick: "Scegli lo strumento", latest: "Dall'ultimo reel", ask: "Che strumento suoni?", neu: "Nuovo", count: "Nuovi dalla tua ultima visita: {n}", all: "Tutti", mark: "Segna come studiato", done: "Studiato ✓", prog: "Studiati: {n} di {m}", scale: "Scala", none: "Nessun risultato: togli i filtri." },
+    ja: { pick: "楽器を選択", latest: "最新のリールから", ask: "使っている楽器は？", neu: "新着", count: "前回の訪問後の新着：{n}", all: "すべて", mark: "練習済みにする", done: "練習済み ✓", prog: "練習済み：{n} / {m}", scale: "スケール", none: "該当なし。絞り込みを解除してください。" },
+    fr: { pick: "Choisis ton instrument", latest: "Du dernier reel", ask: "De quoi joues-tu ?", neu: "Nouveau", count: "Nouveautés depuis ta dernière visite : {n}", all: "Tous", mark: "Marquer comme travaillé", done: "Travaillé ✓", prog: "Travaillés : {n} sur {m}", scale: "Gamme", none: "Aucun résultat : enlève les filtres." },
+  };
+  const czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const pisz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let rodz = "", skala = "";
+  const PODSTRONA = !!document.querySelector(".wroc"), HASH0 = location.hash;   // HASH0: po płatności adres jest czyszczony
+  const licznik = co => { try { window.goatcounter?.count?.({ path: `strona/${co}`, title: co, event: true }); } catch (e) {} };
+  let zrobione = new Set(czytaj("przecwiczone", []));
+  // „poprzednia” zmienia się dopiero po 6 h przerwy, żeby odświeżenie strony nie kasowało etykiet NOWE
+  let wiz = czytaj("wizyty", { p: 0, o: 0 });
+  if (Date.now() - wiz.o > 6 * 3600 * 1000) wiz.p = wiz.o;
+  wiz.o = Date.now(); pisz("wizyty", wiz);
+  let maInstr = false; try { maInstr = !!localStorage.getItem("instrument"); } catch (e) {}
+  const nowe = c => !!wiz.p && !!c.publish && Date.parse(c.publish) > wiz.p && !przed(c);
+  const najnowsze = () => [...cwiczenia].filter(c => !przed(c)).sort((a, b) => Date.parse(b.publish || 0) - Date.parse(a.publish || 0))[0];
+  const skaleHTML = c => (c.skale || []).length ? `<p class="skale">${c.skale.map(s => `<button type="button" class="chip" data-skala="${esc(s)}">${esc(s)}</button>`).join("")}</p>` : "";
+  const startHTML = () => {
+    const n = NT[jezyk], c = najnowsze(); if (!c) return "";
+    const ile = cwiczenia.filter(nowe).length;
+    return `<button type="button" class="najnowsze" data-idz="${esc(c.id)}"><small>${esc(n.latest)}</small><b>${esc(c.title)}</b><i aria-hidden="true">↓</i></button>`
+      + `<button type="button" class="jak-dziala" data-pr="start">${esc(PT[jezyk].jak)}</button>`
+      + (ile ? `<p class="ile-nowych">★ ${esc(f(n.count, { n: ile }))}</p>` : "")
+      + (maInstr ? "" : `<div class="czym"><label class="hand" for="czym">${esc(n.ask)}</label><select class="szukaj instr" id="czym"><button><selectedcontent></selectedcontent></button><option value="" selected disabled>${esc(n.pick)}</option>${INSTRUMENTY.map(([k], i) => `<option value="${k}">${esc(t.instr[i])}</option>`).join("")}</select></div>`);
+  };
+  const filtryHTML = () => {
+    const n = NT[jezyk];
+    return `<div class="rodziny">${["", "major", "minor", "dominant", "blues", "diminished"].map(r => `<button type="button" data-rodz="${r}" aria-pressed="${r === rodz}" style="--k:${KOLOR_RODZINY[r] || "#F3EAD3"}">${r ? r[0].toUpperCase() + r.slice(1) : esc(n.all)}</button>`).join("")}</div>`
+      + (skala ? `<button type="button" class="chip wl" data-skala="">${esc(n.scale)}: ${esc(skala)} ×</button>` : "")
+      + (zrobione.size ? `<p class="postep">${esc(f(n.prog, { n: cwiczenia.filter(c => zrobione.has(c.id)).length, m: cwiczenia.length }))}</p>` : "");
+  };
+  const odswiez = () => {
+    if (PODSTRONA) return;
+    document.getElementById("start-box").innerHTML = startHTML();
+    document.getElementById("filtry").innerHTML = filtryHTML();
+    filtruj();
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.idz) { licznik("najnowsze"); rodz = skala = ""; pole.value = ""; odswiez(); const el = document.getElementById(b.dataset.idz); el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); }
+    else if (b.dataset.rodz !== undefined) { rodz = b.dataset.rodz; if (rodz) licznik(`rodzina-${rodz}`); odswiez(); }
+    else if (b.dataset.skala !== undefined) {
+      if (b.dataset.skala) licznik("skala");
+      if (PODSTRONA) { location.href = "/#skala=" + encodeURIComponent(b.dataset.skala); return; }
+      skala = b.dataset.skala; rodz = ""; pole.value = ""; odswiez(); if (skala) document.getElementById("filtry").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else if (b.dataset.zrobione) {
+      const id = b.dataset.zrobione; zrobione.has(id) ? zrobione.delete(id) : zrobione.add(id); pisz("przecwiczone", [...zrobione]);
+      const k = document.getElementById(id), on = zrobione.has(id); k.classList.toggle("zrobione", on);
+      if (on) licznik("przecwiczone");
+      b.setAttribute("aria-pressed", on); b.textContent = on ? NT[jezyk].done : NT[jezyk].mark;
+      if (!PODSTRONA) document.getElementById("filtry").innerHTML = filtryHTML();
+    }
+  });
+  lista.addEventListener("change", e => { if (e.target.classList.contains("instr")) { maInstr = true; if (!PODSTRONA) document.getElementById("start-box").innerHTML = startHTML(); } });
+  document.getElementById("start-box")?.addEventListener("change", e => {
+    if (e.target.id !== "czym") return;
+    const sel = lista.querySelector("select.instr"); if (!sel) return;
+    licznik("instrument-start"); sel.value = e.target.value; sel.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  // ===== Przewodnik dla nowych (30.12.2026) =====
+  const PT = {
+    pl: { jak: "Jak to działa?", dalej: "Dalej", pomin: "Pomiń", ksiazka: "Zobacz książkę", koniec: "Zamknij", k: [["Na czym grasz?","Wybierz instrument, a wszystkie nuty będą w Twoim stroju."],["Ćwiczenie z rolki","Ten przycisk prowadzi prosto do najnowszego."],["Nuty i podkład","Pobierz PDF, włącz podkład i graj."],["Szukasz innego?","Wpisz numer z rolki albo wybierz rodzinę akordów."],["Zagrane?","Oznacz ćwiczenie, a następnym razem zobaczysz, co Ci zostało."],["Wszystko w jednej książce","Ćwiczenia są darmowe. Jeśli chcesz je wszystkie naraz i do tego skale, możesz kupić książkę."]] },
+    en: { jak: "How does this work?", dalej: "Next", pomin: "Skip", ksiazka: "See the book", koniec: "Close", k: [["What do you play?","Pick your instrument and all the sheet music will be in your key."],["The exercise from the reel","This button takes you straight to the newest one."],["Sheet music and backing track","Download the PDF, press play and play along."],["Looking for another one?","Type the number from the reel or pick a chord family."],["Played it?","Mark the exercise and next time you'll see what's left."],["Everything in one book","The exercises are free. If you want them all at once, plus scales, you can buy the book."]] },
+    pt: { jak: "Como funciona?", dalej: "Próximo", pomin: "Pular", ksiazka: "Ver o livro", koniec: "Fechar", k: [["O que você toca?","Escolha o instrumento e todas as partituras virão no seu tom."],["O exercício do reel","Este botão leva direto ao mais recente."],["Partitura e playback","Baixe o PDF, aperte o play e toque junto."],["Procurando outro?","Digite o número do reel ou escolha a família de acordes."],["Já tocou?","Marque o exercício e da próxima vez veja o que falta."],["Tudo em um livro","Os exercícios são gratuitos. Se quiser todos de uma vez, e as escalas, pode comprar o livro."]] },
+    es: { jak: "¿Cómo funciona?", dalej: "Siguiente", pomin: "Saltar", ksiazka: "Ver el libro", koniec: "Cerrar", k: [["¿Qué tocas?","Elige tu instrumento y todas las partituras estarán en tu tono."],["El ejercicio del reel","Este botón te lleva directo al más nuevo."],["Partitura y pista","Descarga el PDF, dale al play y toca."],["¿Buscas otro?","Escribe el número del reel o elige una familia de acordes."],["¿Ya lo tocaste?","Márcalo y la próxima vez verás lo que te queda."],["Todo en un libro","Los ejercicios son gratis. Si los quieres todos juntos, más las escalas, puedes comprar el libro."]] },
+    it: { jak: "Come funziona?", dalej: "Avanti", pomin: "Salta", ksiazka: "Guarda il libro", koniec: "Chiudi", k: [["Che strumento suoni?","Scegli lo strumento e tutti gli spartiti saranno nella tua tonalità."],["L'esercizio del reel","Questo pulsante porta subito al più nuovo."],["Spartito e base","Scarica il PDF, premi play e suona."],["Ne cerchi un altro?","Scrivi il numero del reel o scegli una famiglia di accordi."],["Fatto?","Segna l'esercizio e la prossima volta vedrai cosa resta."],["Tutto in un libro","Gli esercizi sono gratis. Se li vuoi tutti insieme, con le scale, puoi comprare il libro."]] },
+    ja: { jak: "使い方", dalej: "次へ", pomin: "スキップ", ksiazka: "本を見る", koniec: "閉じる", k: [["使っている楽器は？","楽器を選ぶと、すべての楽譜がその楽器用になります。"],["リールのエクササイズ","このボタンで最新のエクササイズに移動します。"],["楽譜とバッキングトラック","PDFをダウンロードして、再生して一緒に演奏しましょう。"],["別のものを探す？","リールの番号を入力するか、コードの種類を選んでください。"],["演奏した？","印を付けると、次回は残りが分かります。"],["1冊にまとめて","エクササイズは無料です。全部まとめてとスケールも欲しい方は、本を購入できます。"]] },
+    fr: { jak: "Comment ça marche ?", dalej: "Suivant", pomin: "Passer", ksiazka: "Voir le livre", koniec: "Fermer", k: [["De quoi joues-tu ?","Choisis ton instrument : toutes les partitions seront dans ta tonalité."],["L'exercice du reel","Ce bouton mène directement au plus récent."],["Partition et playback","Télécharge le PDF, lance le playback et joue."],["Tu en cherches un autre ?","Tape le numéro du reel ou choisis une famille d'accords."],["Déjà joué ?","Coche l'exercice : la prochaine fois tu verras ce qui reste."],["Tout dans un livre","Les exercices sont gratuits. Si tu les veux tous d'un coup, avec les gammes, tu peux acheter le livre."]] },
+  };
+  const CELE = [() => document.getElementById("czym"), () => document.querySelector("#start-box .najnowsze"),
+    () => { const c = najnowsze(); return c && document.querySelector(`#${CSS.escape(c.id)} .nuty`); },
+    () => document.getElementById("filtry"), () => { const c = najnowsze(); return c && document.querySelector(`#${CSS.escape(c.id)} .przecw`); },
+    () => document.querySelector("#sklep .scena3d") || document.getElementById("sklep")];
+  const ODSTEP = 18;
+  let krok = -1, dziura = null, dymek = null;
+  const zakoncz = () => { krok = -1; dziura?.remove(); dymek?.remove(); dziura = dymek = null; pisz("przewodnik", 1); };
+  const pozycja = () => {
+    if (krok < 0) return;
+    const el = CELE[krok]();
+    if (el) { const r = el.getBoundingClientRect(); Object.assign(dziura.style, { top: r.top - 6 + "px", left: r.left - 6 + "px", width: r.width + 12 + "px", height: r.height + 12 + "px" });
+      // dymek tuż przy podświetlonym: pod nim, a gdy brak miejsca – nad nim
+      const w = dymek.offsetWidth, h = dymek.offsetHeight, ekran = document.documentElement.clientWidth;
+      const pod = r.bottom + ODSTEP + h <= innerHeight - 8, nad = !pod && r.top - ODSTEP - h >= 8;
+      const x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), ekran - w - 12);
+      dymek.style.left = x + "px"; dymek.style.top = (pod ? r.bottom + ODSTEP : nad ? r.top - ODSTEP - h : innerHeight - h - 8) + "px";
+      dymek.dataset.strona = pod ? "pod" : nad ? "nad" : ""; dymek.style.setProperty("--dziob", Math.min(Math.max(20, r.left + r.width / 2 - x), w - 20) + "px"); }
+    requestAnimationFrame(pozycja);
+  };
+  const pokazKrok = n => {
+    while (n < CELE.length && !CELE[n]()) n++;
+    if (n >= CELE.length) return zakoncz();
+    const s = PT[jezyk], ost = n === CELE.length - 1, start = krok < 0; krok = n;
+    if (!dziura) { dziura = document.createElement("div"); dziura.className = "dziura"; dymek = document.createElement("div"); dymek.className = "przew"; dymek.setAttribute("role", "dialog"); document.body.append(dziura, dymek); }
+    dymek.innerHTML = `<small>${n + 1} / ${CELE.length}</small><b>${esc(s.k[n][0])}</b><p>${esc(s.k[n][1])}</p><div><button type="button" data-pr="koniec">${esc(ost ? s.koniec : s.pomin)}</button><button type="button" class="glowny" data-pr="${ost ? "ksiazka" : "dalej"}">${esc(ost ? s.ksiazka : s.dalej)}</button></div>`;
+    const el = CELE[n](); const r = el.getBoundingClientRect(), razem = r.height + ODSTEP + dymek.offsetHeight;   // para element + dymek na środku ekranu
+    scrollTo({ top: Math.max(0, r.top + scrollY - Math.max(110, (innerHeight - razem) / 2)), behavior: "smooth" });
+    if (start) pozycja();
+  };
+  const startPrzewodnika = () => { rodz = skala = ""; pole.value = ""; odswiez(); licznik("przewodnik-start"); pokazKrok(0); };
+  // w czasie przewodnika działa tylko podświetlony element i sam dymek
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-pr]")) {
+      e.stopPropagation(); const co = e.target.closest("[data-pr]").dataset.pr;
+      if (co === "start") return startPrzewodnika();
+      if (co === "dalej") return pokazKrok(krok + 1);
+      licznik(co === "ksiazka" ? "przewodnik-ksiazka" : `przewodnik-zamkniety-${krok + 1}`); zakoncz(); if (co === "ksiazka") sklep.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (krok < 0 || e.target.closest("dialog")) return;   // okienka strony (stroik, podgląd książki) działają normalnie
+    if (!CELE[krok]()?.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+    else if (e.target.closest("a") || krok === CELE.length - 1) zakoncz();   // widz z czegoś korzysta – przewodnik znika
+  }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" && krok >= 0) zakoncz(); });
+  document.getElementById("start-box")?.addEventListener("change", e => { if (e.target.id === "czym" && krok === 0) setTimeout(() => pokazKrok(1), 150); });
+  // sam rusza tylko przy pierwszym wejściu na stronę główną; z linku do ćwiczenia, z „PDF” i po płatności – nie
+  setTimeout(() => zaladowane.then(() => { if (PODSTRONA) return;
+    const sk = /^#skala=(.+)$/.exec(HASH0);
+    if (sk) { skala = decodeURIComponent(sk[1]); odswiez(); setTimeout(() => document.getElementById("filtry").scrollIntoView({ block: "center" }), 300); }
+    if (!czytaj("przewodnik", 0) && !maInstr && !HASH0 && !/[?&]z=dm/.test(location.search)) setTimeout(startPrzewodnika, 900); }), 0);
   // „publish” = chwila publikacji rolki; wcześniej niż 24 h przed nią ćwiczenia nie widać wcale
   const rysuj = () => {
     const teraz = Date.now();
@@ -768,8 +935,18 @@
       rysuj.bylo = true; [...lista.children].slice(0, 12).forEach((k, n) => k.style.setProperty("--i", n));
       lista.classList.add("wejscie"); setTimeout(() => lista.classList.remove("wejscie"), 2000);
     }
+    odswiez();
   };
 
+  // miniaturka w stroju wybranego instrumentu: nuty.png = E♭, reszta nuty-<strój>.png (brak pliku -> E♭)
+  const miniatura = c => {
+    const k = c.pdf && typeof c.pdf === "object" && INSTRUMENTY.find(i => i[0] === instrument)[2].find(k => c.pdf[k]);
+    return k && k !== "Eb" ? c.nuty.replace(/nuty\.png$/, `nuty-${k.toLowerCase()}.png`) : c.nuty;
+  };
+  document.getElementById("lista").addEventListener("error", e => {
+    const i = e.target;
+    if (i.matches?.("img.poster") && /nuty-[a-z]+\.png$/.test(i.src)) i.src = i.src.replace(/nuty-[a-z]+\.png$/, "nuty.png");
+  }, true);
   // przycisk pobierania nut dla wybranego instrumentu
   const przycisk = c => {
     const ktory = Math.max(0, INSTRUMENTY.findIndex(i => i[0] === instrument)), klucze = INSTRUMENTY[ktory][2], nazwa = t.instr[ktory];
@@ -816,22 +993,24 @@
 
   const karta = (c, i) => {
     if (przed(c) && !podglad && !zaplacil) return zamknieta(c, i);
-    const mini = c.nuty || c.poster;
+    const mini = c.nuty ? miniatura(c) : c.poster;
     const btns = [];
     const fmt = c.audio ? c.audio.split(".").pop().toUpperCase() : "";
     if (c.audio) btns.push(`<a class="btn" href="${esc(c.audio)}" download>${esc(t.backing)} <small>${esc(fmt)}</small></a>`);
     if (c.ireal) btns.push(`<a class="btn" href="${esc(c.ireal)}">${esc(t.chart)} <small>${esc(t.opensApp)}</small></a>`);
     const ireal = c.ireal_file ? `<p class="note">${esc(t.wont)} <a href="${esc(c.ireal_file)}">${esc(t.dlChart)}</a> ${esc(t.ios)}</p>` : "";
     const szukane = [c.nr ? `exercise ${c.nr} ${f(t.ex, { n: c.nr })} #${c.nr} ${c.nr}` : "", c.id, c.title, c.progression, c.details].join(" ").toLowerCase();
-    return `<section class="card${c.nuty ? " pas" : ""}" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
+    return `<section class="card${c.nuty ? " pas" : ""}${zrobione.has(c.id) ? " zrobione" : ""}" data-k="${(c.nr || i) % 3}" id="${esc(c.id)}" data-szukaj="${esc(szukane)}" style="--accent:${kolor(c)};--bh:${kolor(c)}">
       ${mini ? (c.reel || (przed(c) && c.film)
         ? `<a class="rolka" href="${esc(c.reel || c.film)}" target="_blank" rel="noopener" aria-label="${esc(t.watchAria)}"><img class="poster" src="${esc(mini)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy"></a>`
         : `<img class="poster" src="${esc(mini)}" alt="${esc(c.title)} – ${esc(t.reelPrev)}" loading="lazy">`) : ""}
       <div class="head">
         ${c.nr ? `<span class="nr">${esc(f(t.ex, { n: c.nr }))}</span>` : ""}${przed(c) ? (podglad ? `<span class="podglad">preview – goes live ${esc(kiedy(c))}</span>` : ` <span class="nr wczesniej">${esc(t.early)}</span>`) : ""}
+        ${nowe(c) ? `<span class="nr nowy-znak">${esc(NT[jezyk].neu)}</span>` : ""}
         <h2>${esc(c.title)}</h2>
         ${c.progression ? `<p class="prog">${esc(c.progression)}</p>` : ""}
         <p class="meta">${esc(c.details)}</p>
+        ${skaleHTML(c)}
         ${c.reel ? `<a class="reel" href="${esc(c.reel)}" target="_blank" rel="noopener">${esc(t.watch)}</a>` : (przed(c) && c.film ? `<a class="reel" href="${esc(c.film)}" target="_blank" rel="noopener">${esc(t.watchEarly)}</a>` : "")}
       </div>
       <div class="body">
@@ -839,6 +1018,7 @@
         <div class="btns">${btns.join("")}</div>
         ${ireal}
         ${c.audio ? `<audio controls preload="none" src="${esc(c.audio)}"></audio>` : ""}
+        <button type="button" class="przecw" data-zrobione="${esc(c.id)}" aria-pressed="${zrobione.has(c.id)}">${esc(zrobione.has(c.id) ? NT[jezyk].done : NT[jezyk].mark)}</button>
       </div>
     </section>`;
   };
@@ -889,6 +1069,7 @@
       const k = document.getElementById(c.id);
       if (!k || !c.pdf || typeof c.pdf === "string") continue;
       const sel = k.querySelector(".instr"); if (sel) sel.value = instrument;
+      const img = c.nuty && k.querySelector("img.poster"); if (img) img.src = miniatura(c);
       const p = k.querySelector(".pobierz"); if (p) { p.innerHTML = przycisk(c); p.querySelector(".btn")?.classList.add("nowy"); }
     }
   });
@@ -900,13 +1081,15 @@
     let widac = 0;
     for (const k of karty) {
       const s = k.dataset.szukaj || "";
-      const ok = !q || (/^\d+$/.test(q) ? s.split(" ").includes(q) : s.includes(q));
+      const c = cwiczenia.find(c => c.id === k.id);
+      const ok = (!q || (/^\d+$/.test(q) ? s.split(" ").includes(q) : s.includes(q)))
+        && (!rodz || (c && rodzina(c) === rodz)) && (!skala || (c && (c.skale || []).includes(skala)));
       k.hidden = !ok; if (ok) widac++;
     }
     let brak = document.getElementById("brak");
     if (!widac && karty.length) {
       if (!brak) { brak = document.createElement("p"); brak.id = "brak"; brak.className = "empty"; lista.after(brak); }
-      brak.textContent = t.notFound;
+      brak.textContent = rodz || skala ? NT[jezyk].none : t.notFound;
     } else if (brak) brak.remove();
   };
   pole.addEventListener("input", filtruj);
@@ -1024,7 +1207,7 @@
     location.href = ({"en": "/cwiczenia/major-ii-vsharp5-i-workout-1/", "pl": "/cwiczenia/major-ii-vsharp5-i-workout-1/pl/", "pt": "/cwiczenia/major-ii-vsharp5-i-workout-1/pt/", "es": "/cwiczenia/major-ii-vsharp5-i-workout-1/es/", "it": "/cwiczenia/major-ii-vsharp5-i-workout-1/it/", "fr": "/cwiczenia/major-ii-vsharp5-i-workout-1/fr/", "ja": "/cwiczenia/major-ii-vsharp5-i-workout-1/ja/"})[wybor.value]; return;
     try { localStorage.setItem("jezyk", jezyk); } catch (e) {}
     try { window.goatcounter?.count?.({ path: `strona/jezyk-${jezyk}`, title: `Language · ${jezyk}`, event: true }); } catch (e) {}
-    tlumacz(); kafelki(); if (wszystkie.length) { rysuj(); filtruj(); }
+    tlumacz(); kafelki(); if (wszystkie.length) { rysuj(); odswiez(); }
   });
   if (zaplacil) document.body.classList.add("zaplacil");
   ile.addEventListener("click", e => {
@@ -1286,6 +1469,30 @@
       const a = e.target.closest?.('a[href^="https://buy.stripe.com/"]'); if (a) a.href = window.zeZrodlem(a.href);
     }, true);
   }
+</script>
+<script>
+// Odsłanianie nut: klasy dodaje dopiero skrypt, więc bez niego (i bez IntersectionObserver) nuty są po prostu widoczne.
+(() => {
+  const lista = document.getElementById("lista");
+  if (!lista || !window.IntersectionObserver) return;
+  // Obserwujemy ramkę nut, nie sam obrazek: w pełni przycięty obrazek przeglądarka uznaje za niewidoczny.
+  const czeka = new Map();
+  const widz = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    widz.unobserve(e.target);
+    const i = czeka.get(e.target);
+    requestAnimationFrame(() => i.classList.replace("zakryte", "odsloniete"));
+  }), { rootMargin: "0px 0px -15% 0px" });
+  const obserwuj = () => {
+    widz.disconnect(); czeka.clear();
+    lista.querySelectorAll(".card.pas img.poster").forEach(i => {
+      i.classList.remove("odsloniete"); i.classList.add("zakryte");
+      czeka.set(i.parentElement, i); widz.observe(i.parentElement);
+    });
+  };
+  new MutationObserver(obserwuj).observe(lista, { childList: true });
+  obserwuj();
+})();
 </script>
 <script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

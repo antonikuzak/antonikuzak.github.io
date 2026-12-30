@@ -22,16 +22,14 @@ html,body{margin:0;height:100%;background:var(--stage);color:var(--t1);font:15px
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:var(--pigula);color:var(--link);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:500}
 button:disabled{opacity:.35;cursor:default}
-.app{display:grid;grid-template-columns:auto 1fr;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.app{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
 .ik{width:22px;height:22px;flex:none}
 
-aside{grid-row:1/3;width:264px;margin:8px;background:var(--shell);border:1px solid var(--brzeg);border-radius:18px;overflow:auto;padding:0 12px 14px;min-height:0}
-.marka{display:flex;align-items:center;gap:10px;padding:14px 2px 6px;font-size:16px;font-weight:600}
 h2{font-size:13px;font-weight:600;color:var(--t3);margin:14px 4px 6px}
-.karta{background:var(--karta);border-radius:12px;padding:10px}
+.karta{flex:none;background:var(--hud-sek);border-radius:12px;padding:10px}
 .wiersz-l{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:var(--t1);min-height:44px;padding:0 4px;border-radius:0;text-align:left}
 .wiersz-l .ik{color:#42adf5}
-.wiersz-l+.wiersz-l{border-top:1px solid var(--podzial)}
+.wiersz-l+.wiersz-l{border-top:1px solid var(--hud-brzeg)}
 input[type=text],textarea{width:100%;background:var(--pole);border:1px solid #ffffff0d;border-radius:10px;padding:9px 10px}
 textarea{resize:none;margin-top:8px}
 .male{font-size:13px;color:var(--t4)}
@@ -40,7 +38,6 @@ textarea{resize:none;margin-top:8px}
 .kom{border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;background:var(--hud-sek);border:1px solid var(--hud-brzeg);display:flex;gap:8px;align-items:center;justify-content:space-between}
 .kom.zle{background:#3d1d1f;border-color:#7a3437;color:#ffb4ae}
 .kom button{min-height:32px;padding:4px 10px}
-aside .kom{background:#323234;border-color:var(--brzeg)}
 
 .seg{display:flex;flex-wrap:nowrap;gap:2px;background:var(--tor);border-radius:9999px;padding:3px}
 .seg>button{flex:1;background:transparent;color:var(--t1);border-radius:9999px;min-height:34px;padding:4px 8px;font-size:13px}
@@ -52,14 +49,13 @@ aside .kom{background:#323234;border-color:var(--brzeg)}
 .kapsula{position:absolute;top:10px;right:12px;z-index:3;display:flex;gap:4px;background:rgba(28,28,30,.92);border:1px solid var(--brzeg);border-radius:9999px;padding:4px}
 .kapsula button{background:transparent;color:var(--t1);border-radius:9999px;display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
 .kapsula button.glowny{background:var(--akt);color:var(--na-akt);font-weight:600}
-#bPanel{position:absolute;top:14px;left:10px;z-index:3;background:transparent;color:var(--t1);padding:8px;display:none}
 
 .pop{position:absolute;right:8px;bottom:8px;top:64px;width:344px;z-index:4;background:var(--hud);border:1px solid var(--hud-brzeg);border-radius:18px;box-shadow:0 18px 48px #000a;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);overflow:auto;padding:10px 18px 18px}
 .uchwyt{width:36px;height:4px;border-radius:99px;background:rgba(165,195,215,.42);margin:0 auto 8px}
 .pop h3{text-align:center;font-weight:400;font-size:22px;margin:0 0 12px}
 .pop .male{color:#9fb4c4}
 
-.dok{grid-column:2;background:linear-gradient(var(--hud-g),var(--hud-d));border-top:1px solid var(--hud-brzeg);padding-bottom:env(safe-area-inset-bottom)}
+.dok{background:linear-gradient(var(--hud-g),var(--hud-d));border-top:1px solid var(--hud-brzeg);padding-bottom:env(safe-area-inset-bottom)}
 .dane{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid var(--hud-podzial);font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
 .dane span{color:var(--link)}
 .pigulka{background:var(--pigula);border-radius:6px;padding:3px 10px}
@@ -129,24 +125,13 @@ input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radiu
 #suwak{touch-action:none}
 .pop{overscroll-behavior:contain}
 .pop>.uchwyt,.pop>h3{touch-action:none}
-#bZamknij{margin-left:auto;background:transparent;color:var(--t1);padding:8px}
-@media (min-width:901px){
- .app.zwiniety{grid-template-columns:1fr}
- .app.zwiniety aside{display:none}
- .app.zwiniety .dok{grid-column:1}
- .app.zwiniety #bPanel{display:block}
-}
 @media (max-width:900px){
  .app{grid-template-columns:1fr}
- aside{position:fixed;left:0;top:0;bottom:0;z-index:8;box-shadow:0 0 60px #000;display:none}
- aside.widoczny{display:block}
- #bPanel{display:block}
- .dok{grid-column:1}
  .pop{left:8px;right:8px;width:auto;top:6px;padding:8px 12px 10px}
- #pKsztalt{top:auto} /* sam wybór kształtu: tyle miejsca, ile trzeba – chart nad nim widać */
+ #pChart,#pKsztalt{top:auto;max-height:calc(100% - 12px)} /* sam wybór kształtu: tyle miejsca, ile trzeba – chart nad nim widać */
  .pop h3{font-size:18px;margin-bottom:6px}
  .kafle svg{width:32px;height:32px}
- .narz button{min-width:80px}
+ .narz button{min-width:72px}
  .scena.otwarte .podglad{right:0;bottom:240px}
  .kapsula .nap{display:none}
 }
@@ -213,13 +198,48 @@ input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radiu
  #pPrzes>.tonacje{margin-top:0}
  #pPrzes>#remis{margin-top:6px}
 }
+#bPopraw{flex:1}
+#bPopraw.on{background:var(--tor-on);color:#fff}
+.siatka button.edyt{outline:2px solid #fff;outline-offset:-2px}
+#pChart h2{margin:14px 4px 6px}
+#pChart .wiersz-l{min-height:48px}
+/* wybór akordu */
+.wybor{position:absolute;inset:0;z-index:6;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding:8px}
+.okno{width:min(860px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--hud);border:1px solid var(--hud-brzeg);border-radius:18px;box-shadow:0 18px 48px #000a;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:12px 14px 16px}
+.glowa{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}
+.glowa b{font-family:var(--akord);font-size:24px;font-weight:600}
+.okno .seg{margin-bottom:8px}
+.prymy{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.prymy button{background:var(--hud-sek);color:var(--t1);font-size:18px;padding:4px 0;min-height:42px}
+.zakl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0;background:var(--tor);border-radius:99px;padding:3px}
+.zakl button{background:transparent;color:var(--t1);border-radius:99px;min-height:40px;font-weight:600}
+.zakl button.on,.prymy button.on,.akordy button.on{background:var(--akt);color:var(--na-akt);border-color:var(--akt)}
+.akordy{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.akordy>button{background:#000;color:#fff;border:1px solid var(--hud-brzeg);border-radius:10px;font:600 34px var(--akord);min-height:76px;padding:2px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.akordy>button.szeroki{grid-column:span 2}
+.stos{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.02;text-align:left}
+.okno sup{font-size:.6em;vertical-align:.5em;line-height:0}
+.okno sub{font-size:.7em;vertical-align:-.08em;line-height:0;margin-left:.04em}
+.dymek{grid-column:1/-1;position:relative;background:var(--akt);color:var(--na-akt);border-radius:14px;padding:10px 14px 12px;margin:6px 0 4px;animation:wys .18s ease-out}
+.dymek::before{content:"";position:absolute;top:-9px;left:var(--x,50%);transform:translateX(-50%);border:10px solid transparent;border-top:0;border-bottom-color:var(--akt)}
+@keyframes wys{from{opacity:0;transform:translateY(-8px)}}
+.skala{padding:7px 0;border-bottom:1px solid #0e223033}
+.skala b{display:block;font-size:14px;font-weight:600}
+.dz{display:flex;flex-wrap:wrap;gap:0 4px;font:600 26px var(--akord)}
+.dz span{min-width:34px;text-align:center}
+.wstaw{width:100%;margin-top:10px;min-height:46px;background:var(--na-akt);color:#fff;font:600 20px var(--akord)}
+@media (max-width:600px){.akordy{grid-template-columns:repeat(4,minmax(0,1fr))}.akordy>button{font-size:22px;min-height:60px}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside id="panel">
- <div class="marka"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="58 61 1340 1340" aria-hidden="true"><defs><linearGradient id="it-tlo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c374c"/><stop offset="1" stop-color="#0f202f"/></linearGradient><linearGradient id="it-slup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57c3fe"/><stop offset="1" stop-color="#2970a0"/></linearGradient></defs><rect x="58" y="61" width="1340" height="1340" rx="367" fill="#2e495a"/><rect x="101" y="104" width="1254" height="1254" rx="324" fill="url(#it-tlo)"/><rect x="360.5" y="644.5" width="130" height="432.5" rx="65" fill="#3faef6"/><rect x="576.5" y="385" width="130" height="692" rx="65" fill="url(#it-slup)"/><rect x="793" y="515" width="130" height="562" rx="65" fill="#3faef6"/><rect x="1009" y="731" width="130" height="346" rx="65" fill="#2970a0"/></svg>iReal Transpose<button id="bZamknij" aria-label="Zamknij panel"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button></div>
- <h2>Chart</h2>
+<div class="scena otwarte" id="scena">
+ <div class="kapsula">
+  <button id="bUdost"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0-12l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="nap">Udostępnij plik</span></button>
+  <button id="bOtworz" class="glowny">Otwórz w iReal Pro</button>
+ </div>
+ <div class="podglad"><div class="kartka" id="kartka"></div></div>
+ <div class="pop" id="pChart" hidden><div class="uchwyt"></div><h3>Chart</h3>
  <div class="karta">
   <button class="wiersz-l" id="bPlik"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Wybierz plik</button>
   <button class="wiersz-l" id="bWklej"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Wklej</button>
@@ -231,17 +251,11 @@ input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radiu
  <h2>Tytuł</h2>
  <input type="text" id="tytul" aria-label="Tytuł">
  <div class="male" style="margin:8px 4px 0">Autor: <b style="color:var(--t1)">Antoni Kuzak</b></div>
-</aside>
-<div class="scena otwarte" id="scena">
- <button id="bPanel" aria-label="Panel"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="9" y1="4" x2="9" y2="20" stroke="currentColor" stroke-width="1.8"/></svg></button>
- <div class="kapsula">
-  <button id="bUdost"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0-12l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="nap">Udostępnij plik</span></button>
-  <button id="bOtworz" class="glowny">Otwórz w iReal Pro</button>
  </div>
- <div class="podglad"><div class="kartka" id="kartka"></div></div>
  <div class="pop" id="pFraza" hidden><div class="uchwyt"></div><h3>Fraza</h3>
-  <div class="male">Dotknij pierwszy i ostatni takt.</div>
+  <div class="male" id="fPodpowiedz"></div>
   <div class="siatka" id="siatka"></div>
+  <div class="rzad" style="margin-top:8px"><button id="bPopraw">Popraw akord</button></div>
   <div class="rzad" style="justify-content:space-between"><b id="dlOpis"></b><span class="male">1 – 8</span></div>
   <input type="range" id="suwak" min="1" max="8" step="1" aria-label="Ile taktów trwa jedna tonacja">
   <div class="rzad seg" id="mnoz"></div>
@@ -262,10 +276,12 @@ input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radiu
   <div class="male" style="margin:6px 0">Dotknij tonację, żeby zmienić ♭ ↔ ♯.</div>
   <div class="rzad seg" id="remis"></div>
  </div>
+ <div class="wybor" id="wybor" hidden><div class="okno" role="dialog" aria-label="Wybór akordu"></div></div>
 </div>
 <div class="dok">
  <div class="dane"><span id="dStyl"></span><span class="pigulka" id="dKsz"></span><span id="dIle"></span></div>
  <div class="narz">
+  <button data-p="pChart"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chart</button>
   <button data-p="pFraza"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>Fraza</button>
   <button data-p="pKsztalt" class="on"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19V9M8 19V5M12 19v-7M16 19V7M20 19v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Kształt</button>
   <button data-p="pPrzes"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h14m-4-4l4 4-4 4M20 16H6m4-4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Przesunięcie</button>
@@ -539,7 +555,7 @@ function zeSchowka(tekst) {
   }
 }
 
-return { wczytaj, opis, zapisz, rozbierz, zloz, zeSchowka };
+return { wczytaj, opis, zapisz, AKORD, rozbierz, zloz, zeSchowka };
 })();
 const M_transpozycja = (() => {
 // Transpozycja frazy i pisownia akordów (zadanie B2; Kontrakt: tablica, zasady: plan §3).
@@ -753,7 +769,7 @@ const M_takty = (() => {
 // „Takt logiczny” = { metrum, powt, zd: [{ poz, t }], alt: [{ poz, tekst }], zrodlo, znaki }
 // poz = miejsce w takcie (0 = „1”, 0.5 = „3” w 4/4); zrodlo = oryginalne kratki (kopiowane znak w znak).
 
-const { rozbierz } = M_format;
+const { rozbierz, zloz, AKORD } = M_format;
 
 class Blad extends Error {}
 
@@ -772,6 +788,31 @@ function pierwszaLinia(muzyka) {
     kolumna += t.kratki.length;
   }
   return ile;
+}
+
+const CALY_AKORD = new RegExp(`^${AKORD}$`);
+
+const lista = (t) => t.split(' ');
+
+/** Rodzaje akordów z edytora iReala, w trzech grupach (kolejność autora 30.12); '' = sam trójdźwięk. */
+const GRUPY_AKORDOW = [
+  { nazwa: 'Dur', rodzaje: ['', ...lista('^7 6 69 ^9 ^13 ^7#11 ^9#11 ^13#11 ^7#5 ^7b5 ^7#9 + sus2 sus4 add2 add4 5')] },
+  { nazwa: 'Mol', rodzaje: lista('- -7 -9 -11 -13 -6 -69 h7 h9 o o7 o^7 -^7 -^9 -^11 -^13 -7b6 -9b6 -b6 -#5 -add2 -add4') },
+  { nazwa: 'Dominanty', rodzaje: lista('7 9 13 7alt 7b9 7#9 7b5 7#5 7#11 7b13 13b9 13#9 13#11 9#11 9b5 9#5 7b9#5 7b9b5 7b9#9 7b9#11 7b9b13 7#9b5 7#9#5 7#9#11 7add13 7sus 9sus 13sus 7b9sus 7b9b13sus 7susadd3') },
+];
+
+/** Akord iReala → pryma, rodzaj i bas. */
+function czesciAkordu(akord) {
+  const m = String(akord).match(/^([A-GW][b#]?)(.*?)(\/[A-G][b#]?)?$/s);
+  return m ? { pryma: m[1], rodzaj: m[2], bas: m[3] ?? '' } : null;
+}
+
+/** Nowa muzyka charta z podmienionym akordem; `nr` liczy takty jak `taktyChartu`. */
+function podmienAkord(muzyka, nr, kratka, akord) {
+  const takty = rozbierz(muzyka);
+  const t = takty.filter((x) => !x.wypelniacz && x.kratki.length)[nr];
+  t.kratki[kratka] = akord;
+  return zloz(takty);
 }
 
 const POZA_FRAZA = [
@@ -941,7 +982,26 @@ function uloz(t, w, pierwszaTonacja) {
   return { kratki, dodatki };
 }
 
-return { Blad, taktyChartu, pierwszaLinia, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz };
+return { Blad, taktyChartu, pierwszaLinia, GRUPY_AKORDOW, czesciAkordu, podmienAkord, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz };
+})();
+const M_skale = (() => {
+// PLIK GENEROWANY: skale-generuj.py – nie edytuj ręcznie.
+const PRZYPISANIA = {"":["Major (Ionian)","Major Pentatonic","Lydian"],"^7":["Major (Ionian)","Lydian","Bebop Major"],"6":["Major Pentatonic","Major (Ionian)","Lydian","Bebop Major"],"69":["Major Pentatonic","Major (Ionian)","Lydian"],"^9":["Major (Ionian)","Lydian"],"^13":["Major (Ionian)","Lydian","Bebop Major"],"^7#11":["Lydian","Lydian ♯2"],"^9#11":["Lydian"],"^13#11":["Lydian","Lydian ♯2"],"^7#5":["Lydian Augmented","Major Augmented (Ionian ♯5)","Augmented","Lydian Augmented ♯2"],"^7b5":["Lydian","Lydian ♯2"],"^7#9":["Lydian ♯2","Augmented","Lydian Augmented ♯2"],"+":["Augmented","Augmented Inverse","Whole Tone","Lydian Augmented"],"sus2":["Major (Ionian)","Mixolydian","Major Pentatonic"],"sus4":["Mixolydian","Major (Ionian)","Sus Pentatonic"],"add2":["Major (Ionian)","Major Pentatonic","Lydian"],"add4":["Major (Ionian)","Mixolydian"],"5":["Major Pentatonic","Minor Pentatonic","Mixolydian"],"-":["Dorian","Minor (Aeolian)","Minor Pentatonic","Melodic Minor"],"-7":["Dorian","Minor (Aeolian)","Phrygian","Minor Pentatonic","Minor Blues"],"-9":["Dorian","Minor (Aeolian)","Bebop Minor"],"-11":["Dorian","Minor (Aeolian)","Minor Pentatonic","Minor Blues"],"-13":["Dorian","Bebop Minor"],"-6":["Dorian","Melodic Minor","Bebop Minor No. 2"],"-69":["Dorian","Melodic Minor","Bebop Minor No. 2"],"h7":["Locrian","Half-Diminished","Locrian ♯6","Dorian ♭5"],"h9":["Half-Diminished","Dorian ♭5"],"o":["Diminished (W-H)","Super Locrian ♭♭7","Locrian ♭♭7"],"o7":["Diminished (W-H)","Super Locrian ♭♭7","Locrian ♭♭7"],"o^7":["Diminished (W-H)"],"-^7":["Melodic Minor","Harmonic Minor","Lydian ♭3","Bebop Minor No. 2"],"-^9":["Melodic Minor","Harmonic Minor","Lydian ♭3"],"-^11":["Melodic Minor","Harmonic Minor"],"-^13":["Melodic Minor","Lydian ♭3"],"-7b6":["Minor (Aeolian)","Phrygian"],"-9b6":["Minor (Aeolian)"],"-b6":["Minor (Aeolian)","Phrygian","Harmonic Minor"],"-#5":["Minor (Aeolian)","Phrygian"],"-add2":["Dorian","Minor (Aeolian)","Melodic Minor"],"-add4":["Dorian","Minor (Aeolian)","Minor Pentatonic"],"7":["Mixolydian","Bebop Dominant","Major Blues","Lydian Dominant"],"9":["Mixolydian","Lydian Dominant","Bebop Dominant"],"13":["Mixolydian","Lydian Dominant","Bebop Dominant"],"7alt":["Altered"],"7b9":["Dom. Diminished (H-W)","Phrygian Dominant","Mixolydian ♭2","Altered"],"7#9":["Altered","Dom. Diminished (H-W)","Phrygian ♭4"],"7b5":["Lydian Dominant","Whole Tone","Altered","Dom. Diminished (H-W)"],"7#5":["Whole Tone","Altered","Mixolydian ♭6","Phrygian Dominant"],"7#11":["Lydian Dominant","Whole Tone","Dom. Diminished (H-W)","Altered"],"7b13":["Mixolydian ♭6","Phrygian Dominant","Altered","Whole Tone"],"13b9":["Dom. Diminished (H-W)","Mixolydian ♭2"],"13#9":["Dom. Diminished (H-W)"],"13#11":["Lydian Dominant","Dom. Diminished (H-W)"],"9#11":["Lydian Dominant","Whole Tone"],"9b5":["Lydian Dominant","Whole Tone"],"9#5":["Whole Tone","Mixolydian ♭6"],"7b9#5":["Altered","Phrygian Dominant","Phrygian ♭4"],"7b9b5":["Altered","Dom. Diminished (H-W)"],"7b9#9":["Altered","Dom. Diminished (H-W)"],"7b9#11":["Dom. Diminished (H-W)","Altered"],"7b9b13":["Phrygian Dominant","Altered","Phrygian ♭4"],"7#9b5":["Altered","Dom. Diminished (H-W)"],"7#9#5":["Altered","Phrygian ♭4"],"7#9#11":["Altered","Dom. Diminished (H-W)"],"7add13":["Mixolydian","Lydian Dominant","Bebop Dominant"],"7sus":["Mixolydian","Sus Pentatonic","Dorian","Dorian ♭2"],"9sus":["Mixolydian","Sus Pentatonic","Dorian"],"13sus":["Mixolydian","Dorian"],"7b9sus":["Dorian ♭2","Phrygian","Phrygian Dominant"],"7b9b13sus":["Phrygian","Phrygian Dominant"],"7susadd3":["Mixolydian","Bebop Dominant"]};
+const TABELE = {"Major (Ionian)":{"C":["C","D","E","F","G","A","B"],"D♭":["D♭","E♭","F","G♭","A♭","B♭","C"],"D":["D","E","F♯","G","A","B","C♯"],"E♭":["E♭","F","G","A♭","B♭","C","D"],"E":["E","F♯","G♯","A","B","C♯","D♯"],"F":["F","G","A","B♭","C","D","E"],"F♯":["F♯","G♯","A♯","B","C♯","D♯","E♯"],"G♭":["G♭","A♭","B♭","C♭","D♭","E♭","F"],"G":["G","A","B","C","D","E","F♯"],"A♭":["A♭","B♭","C","D♭","E♭","F","G"],"A":["A","B","C♯","D","E","F♯","G♯"],"B♭":["B♭","C","D","E♭","F","G","A"],"B":["B","C♯","D♯","E","F♯","G♯","A♯"]},"Major Pentatonic":{"C":["C","D","E","G","A"],"D♭":["D♭","E♭","F","A♭","B♭"],"D":["D","E","F♯","A","B"],"E♭":["E♭","F","G","B♭","C"],"E":["E","F♯","G♯","B","C♯"],"F":["F","G","A","C","D"],"F♯":["F♯","G♯","A♯","C♯","D♯"],"G♭":["G♭","A♭","B♭","D♭","E♭"],"G":["G","A","B","D","E"],"A♭":["A♭","B♭","C","E♭","F"],"A":["A","B","C♯","E","F♯"],"B♭":["B♭","C","D","F","G"],"B":["B","C♯","D♯","F♯","G♯"]},"Lydian":{"C":["C","D","E","F♯","G","A","B"],"D♭":["D♭","E♭","F","G","A♭","B♭","C"],"D":["D","E","F♯","G♯","A","B","C♯"],"E♭":["E♭","F","G","A","B♭","C","D"],"E":["E","F♯","G♯","A♯","B","C♯","D♯"],"F":["F","G","A","B","C","D","E"],"G♭":["G♭","A♭","B♭","C","D♭","E♭","F"],"G":["G","A","B","C♯","D","E","F♯"],"A♭":["A♭","B♭","C","D","E♭","F","G"],"A":["A","B","C♯","D♯","E","F♯","G♯"],"B♭":["B♭","C","D","E","F","G","A"],"B":["B","C♯","D♯","E♯","F♯","G♯","A♯"],"C♭":["C♭","D♭","E♭","F","G♭","A♭","B♭"]},"Bebop Major":{"C":["C","D","E","F","G","G♯","A","B"],"D♭":["D♭","E♭","F","G♭","A♭","A","B♭","C"],"D":["D","E","F♯","G","A","A♯","B","C♯"],"E♭":["E♭","F","G","A♭","B♭","B","C","D"],"E":["E","F♯","G♯","A","B","B♯","C♯","D♯"],"F":["F","G","A","B♭","C","C♯","D","E"],"G♭":["G♭","A♭","B♭","C♭","D♭","D","E♭","F"],"G":["G","A","B","C","D","D♯","E","F♯"],"A♭":["A♭","B♭","C","D♭","E♭","E","F","G"],"A":["A","B","C♯","D","E","E♯","F♯","G♯"],"B♭":["B♭","C","D","E♭","F","F♯","G","A"],"C♭":["C♭","D♭","E♭","F♭","G♭","G","A♭","B♭"]},"Lydian ♯2":{"C":["C","D♯","E","F♯","G","A","B"],"D♭":["D♭","E","F","G","A♭","B♭","C"],"D":["D","E♯","F♯","G♯","A","B","C♯"],"E♭":["E♭","F♯","G","A","B♭","C","D"],"E":["E","G","G♯","A♯","B","C♯","D♯"],"F":["F","G♯","A","B","C","D","E"],"G♭":["G♭","A","B♭","C","D♭","E♭","F"],"G":["G","A♯","B","C♯","D","E","F♯"],"A♭":["A♭","B","C","D","E♭","F","G"],"A":["A","B♯","C♯","D♯","E","F♯","G♯"],"B♭":["B♭","C♯","D","E","F","G","A"],"C♭":["C♭","D","E♭","F","G♭","A♭","B♭"]},"Lydian Augmented":{"C":["C","D","E","F♯","G♯","A","B"],"D♭":["D♭","E♭","F","G","A","B♭","C"],"D":["D","E","F♯","G♯","A♯","B","C♯"],"E♭":["E♭","F","G","A","B","C","D"],"E":["E","F♯","G♯","A♯","B♯","C♯","D♯"],"F♭":["F♭","G♭","A♭","B♭","C","D♭","E♭"],"F":["F","G","A","B","C♯","D","E"],"G♭":["G♭","A♭","B♭","C","D","E♭","F"],"G":["G","A","B","C♯","D♯","E","F♯"],"A♭":["A♭","B♭","C","D","E","F","G"],"A":["A","B","C♯","D♯","E♯","F♯","G♯"],"B♭":["B♭","C","D","E","F♯","G","A"],"C♭":["C♭","D♭","E♭","F","G","A♭","B♭"]},"Major Augmented (Ionian ♯5)":{"C":["C","D","E","F","G♯","A","B"],"D♭":["D♭","E♭","F","G♭","A","B♭","C"],"D":["D","E","F♯","G","A♯","B","C♯"],"E♭":["E♭","F","G","A♭","B","C","D"],"E":["E","F♯","G♯","A","B♯","C♯","D♯"],"F":["F","G","A","B♭","C♯","D","E"],"G♭":["G♭","A♭","B♭","C♭","D","E♭","F"],"G":["G","A","B","C","D♯","E","F♯"],"A♭":["A♭","B♭","C","D♭","E","F","G"],"A":["A","B","C♯","D","E♯","F♯","G♯"],"B♭":["B♭","C","D","E♭","F♯","G","A"],"C♭":["C♭","D♭","E♭","F♭","G","A♭","B♭"]},"Augmented":{"C":["C","D♯","E","G","A♭","B"],"D♭":["D♭","E","F","A♭","A","C"],"D":["D","E♯","F♯","A","B♭","C♯"],"E♭":["E♭","F♯","G","B♭","C♭","D"],"E":["E","G","G♯","B","C","D♯"],"F":["F","G♯","A","C","D♭","E"],"G♭":["G♭","A","B♭","D♭","D","F"],"G":["G","A♯","B","D","E♭","F♯"],"A♭":["A♭","B","C","E♭","F♭","G"],"A":["A","B♯","C♯","E","F","G♯"],"B♭":["B♭","C♯","D","F","G♭","A"],"B":["B","D","D♯","F♯","G","A♯"]},"Lydian Augmented ♯2":{"C":["C","D♯","E","F♯","G♯","A","B"],"D♭":["D♭","E","F","G","A","B♭","C"],"D":["D","E♯","F♯","G♯","A♯","B","C♯"],"E♭":["E♭","F♯","G","A","B","C","D"],"E":["E","G","G♯","A♯","B♯","C♯","D♯"],"F":["F","G♯","A","B","C♯","D","E"],"G♭":["G♭","A","B♭","C","D","E♭","F"],"G":["G","A♯","B","C♯","D♯","E","F♯"],"A♭":["A♭","B","C","D","E","F","G"],"A":["A","B♯","C♯","D♯","E♯","F♯","G♯"],"B♭":["B♭","C♯","D","E","F♯","G","A"],"C♭":["C♭","D","E♭","F","G","A♭","B♭"]},"Augmented Inverse":{"C":["C","D♭","E","F","G♯","A"],"D♭":["D♭","D","F","G♭","A","B♭"],"D":["D","E♭","F♯","G","A♯","B"],"E♭":["E♭","F♭","G","A♭","B","C"],"E":["E","F","G♯","A","B♯","C♯"],"F":["F","G♭","A","B♭","C♯","D"],"F♯":["F♯","G","A♯","B","D","D♯"],"G":["G","A♭","B","C","D♯","E"],"A♭":["A♭","A","C","D♭","E","F"],"A":["A","B♭","C♯","D","E♯","F♯"],"B♭":["B♭","C♭","D","E♭","F♯","G"],"B":["B","C","D♯","E","G","G♯"]},"Whole Tone":{"C":["C","D","E","F♯","G♯","B♭"],"D♭":["D♭","E♭","F","G","A","C♭"],"D":["D","E","F♯","G♯","A♯","C"],"E♭":["E♭","F","G","A","B","D♭"],"E":["E","F♯","G♯","A♯","B♯","D"],"F":["F","G","A","B","C♯","E♭"],"G♭":["G♭","A♭","B♭","C","D","F♭"],"G":["G","A","B","C♯","D♯","F"],"A♭":["A♭","B♭","C","D","E","G♭"],"A":["A","B","C♯","D♯","E♯","G"],"B♭":["B♭","C","D","E","F♯","A♭"],"B":["B","C♯","D♯","E♯","G","A"],"C♭":["C♭","D♭","E♭","F","G","A"]},"Mixolydian":{"C":["C","D","E","F","G","A","B♭"],"C♯":["C♯","D♯","E♯","F♯","G♯","A♯","B"],"D♭":["D♭","E♭","F","G♭","A♭","B♭","C♭"],"D":["D","E","F♯","G","A","B","C"],"E♭":["E♭","F","G","A♭","B♭","C","D♭"],"E":["E","F♯","G♯","A","B","C♯","D"],"F":["F","G","A","B♭","C","D","E♭"],"F♯":["F♯","G♯","A♯","B","C♯","D♯","E"],"G":["G","A","B","C","D","E","F"],"A♭":["A♭","B♭","C","D♭","E♭","F","G♭"],"A":["A","B","C♯","D","E","F♯","G"],"B♭":["B♭","C","D","E♭","F","G","A♭"],"B":["B","C♯","D♯","E","F♯","G♯","A"]},"Sus Pentatonic":{"C":["C","D","F","G","B♭"],"C♯":["C♯","D♯","F♯","G♯","B"],"D":["D","E","G","A","C"],"E♭":["E♭","F","A♭","B♭","D♭"],"E":["E","F♯","A","B","D"],"F":["F","G","B♭","C","E♭"],"F♯":["F♯","G♯","B","C♯","E"],"G":["G","A","C","D","F"],"G♯":["G♯","A♯","C♯","D♯","F♯"],"A♭":["A♭","B♭","D♭","E♭","G♭"],"A":["A","B","D","E","G"],"B♭":["B♭","C","E♭","F","A♭"],"B":["B","C♯","E","F♯","A"]},"Minor Pentatonic":{"C":["C","E♭","F","G","B♭"],"C♯":["C♯","E","F♯","G♯","B"],"D":["D","F","G","A","C"],"D♯":["D♯","F♯","G♯","A♯","C♯"],"E♭":["E♭","G♭","A♭","B♭","D♭"],"E":["E","G","A","B","D"],"F":["F","A♭","B♭","C","E♭"],"F♯":["F♯","A","B","C♯","E"],"G":["G","B♭","C","D","F"],"G♯":["G♯","B","C♯","D♯","F♯"],"A":["A","C","D","E","G"],"B♭":["B♭","D♭","E♭","F","A♭"],"B":["B","D","E","F♯","A"]},"Dorian":{"C":["C","D","E♭","F","G","A","B♭"],"C♯":["C♯","D♯","E","F♯","G♯","A♯","B"],"D":["D","E","F","G","A","B","C"],"E♭":["E♭","F","G♭","A♭","B♭","C","D♭"],"E":["E","F♯","G","A","B","C♯","D"],"F":["F","G","A♭","B♭","C","D","E♭"],"F♯":["F♯","G♯","A","B","C♯","D♯","E"],"G":["G","A","B♭","C","D","E","F"],"G♯":["G♯","A♯","B","C♯","D♯","E♯","F♯"],"A♭":["A♭","B♭","C♭","D♭","E♭","F","G♭"],"A":["A","B","C","D","E","F♯","G"],"B♭":["B♭","C","D♭","E♭","F","G","A♭"],"B":["B","C♯","D","E","F♯","G♯","A"]},"Minor (Aeolian)":{"C":["C","D","E♭","F","G","A♭","B♭"],"C♯":["C♯","D♯","E","F♯","G♯","A","B"],"D":["D","E","F","G","A","B♭","C"],"D♯":["D♯","E♯","F♯","G♯","A♯","B","C♯"],"E♭":["E♭","F","G♭","A♭","B♭","C♭","D♭"],"E":["E","F♯","G","A","B","C","D"],"F":["F","G","A♭","B♭","C","D♭","E♭"],"F♯":["F♯","G♯","A","B","C♯","D","E"],"G":["G","A","B♭","C","D","E♭","F"],"G♯":["G♯","A♯","B","C♯","D♯","E","F♯"],"A":["A","B","C","D","E","F","G"],"B♭":["B♭","C","D♭","E♭","F","G♭","A♭"],"B":["B","C♯","D","E","F♯","G","A"]},"Melodic Minor":{"C":["C","D","E♭","F","G","A","B"],"C♯":["C♯","D♯","E","F♯","G♯","A♯","B♯"],"D♭":["D♭","E♭","F♭","G♭","A♭","B♭","C"],"D":["D","E","F","G","A","B","C♯"],"E♭":["E♭","F","G♭","A♭","B♭","C","D"],"E":["E","F♯","G","A","B","C♯","D♯"],"F":["F","G","A♭","B♭","C","D","E"],"F♯":["F♯","G♯","A","B","C♯","D♯","E♯"],"G":["G","A","B♭","C","D","E","F♯"],"A♭":["A♭","B♭","C♭","D♭","E♭","F","G"],"A":["A","B","C","D","E","F♯","G♯"],"B♭":["B♭","C","D♭","E♭","F","G","A"],"B":["B","C♯","D","E","F♯","G♯","A♯"]},"Phrygian":{"C":["C","D♭","E♭","F","G","A♭","B♭"],"C♯":["C♯","D","E","F♯","G♯","A","B"],"D":["D","E♭","F","G","A","B♭","C"],"D♯":["D♯","E","F♯","G♯","A♯","B","C♯"],"E":["E","F","G","A","B","C","D"],"F":["F","G♭","A♭","B♭","C","D♭","E♭"],"F♯":["F♯","G","A","B","C♯","D","E"],"G":["G","A♭","B♭","C","D","E♭","F"],"G♯":["G♯","A","B","C♯","D♯","E","F♯"],"A":["A","B♭","C","D","E","F","G"],"A♯":["A♯","B","C♯","D♯","E♯","F♯","G♯"],"B♭":["B♭","C♭","D♭","E♭","F","G♭","A♭"],"B":["B","C","D","E","F♯","G","A"]},"Minor Blues":{"C":["C","E♭","F","F♯","G","B♭"],"D♭":["D♭","F♭","G♭","G","A♭","C♭"],"D":["D","F","G","G♯","A","C"],"E♭":["E♭","G♭","A♭","A","B♭","D♭"],"E":["E","G","A","A♯","B","D"],"F":["F","A♭","B♭","B","C","E♭"],"F♯":["F♯","A","B","B♯","C♯","E"],"G":["G","B♭","C","C♯","D","F"],"A♭":["A♭","C♭","D♭","D","E♭","G♭"],"A":["A","C","D","D♯","E","G"],"B♭":["B♭","D♭","E♭","E","F","A♭"],"B":["B","D","E","E♯","F♯","A"]},"Bebop Minor":{"C":["C","D","E♭","E","F","G","A","B♭"],"C♯":["C♯","D♯","E","E♯","F♯","G♯","A♯","B"],"D":["D","E","F","F♯","G","A","B","C"],"E♭":["E♭","F","G♭","G","A♭","B♭","C","D♭"],"E":["E","F♯","G","G♯","A","B","C♯","D"],"F":["F","G","A♭","A","B♭","C","D","E♭"],"F♯":["F♯","G♯","A","A♯","B","C♯","D♯","E"],"G":["G","A","B♭","B","C","D","E","F"],"A♭":["A♭","B♭","C♭","C","D♭","E♭","F","G♭"],"A":["A","B","C","C♯","D","E","F♯","G"],"B♭":["B♭","C","D♭","D","E♭","F","G","A♭"],"B":["B","C♯","D","D♯","E","F♯","G♯","A"]},"Bebop Minor No. 2":{"C":["C","D","E♭","F","G","G♯","A","B"],"D♭":["D♭","E♭","F♭","G♭","A♭","A","B♭","C"],"D":["D","E","F","G","A","A♯","B","C♯"],"E♭":["E♭","F","G♭","A♭","B♭","B","C","D"],"E":["E","F♯","G","A","B","B♯","C♯","D♯"],"F":["F","G","A♭","B♭","C","C♯","D","E"],"F♯":["F♯","G♯","A","B","C♯","D","D♯","E♯"],"G♭":["G♭","A♭","A","C♭","D♭","D","E♭","F"],"G":["G","A","B♭","C","D","D♯","E","F♯"],"A♭":["A♭","B♭","C♭","D♭","E♭","E","F","G"],"A":["A","B","C","D","E","E♯","F♯","G♯"],"B♭":["B♭","C","D♭","E♭","F","F♯","G","A"],"B":["B","C♯","D","E","F♯","G","G♯","A♯"]},"Locrian":{"C":["C","D♭","E♭","F","G♭","A♭","B♭"],"C♯":["C♯","D","E","F♯","G","A","B"],"D":["D","E♭","F","G","A♭","B♭","C"],"D♯":["D♯","E","F♯","G♯","A","B","C♯"],"E":["E","F","G","A","B♭","C","D"],"E♯":["E♯","F♯","G♯","A♯","B","C♯","D♯"],"F":["F","G♭","A♭","B♭","C♭","D♭","E♭"],"F♯":["F♯","G","A","B","C","D","E"],"G":["G","A♭","B♭","C","D♭","E♭","F"],"G♯":["G♯","A","B","C♯","D","E","F♯"],"A":["A","B♭","C","D","E♭","F","G"],"A♯":["A♯","B","C♯","D♯","E","F♯","G♯"],"B":["B","C","D","E","F","G","A"]},"Half-Diminished":{"C":["C","D","E♭","F","G♭","A♭","B♭"],"C♯":["C♯","D♯","E","F♯","G","A","B"],"D":["D","E","F","G","A♭","B♭","C"],"D♯":["D♯","E♯","F♯","G♯","A","B","C♯"],"E":["E","F♯","G","A","B♭","C","D"],"F":["F","G","A♭","B♭","C♭","D♭","E♭"],"F♯":["F♯","G♯","A","B","C","D","E"],"G":["G","A","B♭","C","D♭","E♭","F"],"G♯":["G♯","A♯","B","C♯","D","E","F♯"],"A":["A","B","C","D","E♭","F","G"],"A♯":["A♯","B♯","C♯","D♯","E","F♯","G♯"],"B♭":["B♭","C","D♭","E♭","F♭","G♭","A♭"],"B":["B","C♯","D","E","F","G","A"]},"Locrian ♯6":{"C":["C","D♭","E♭","F","G♭","A","B♭"],"C♯":["C♯","D","E","F♯","G","A♯","B"],"D":["D","E♭","F","G","A♭","B","C"],"D♯":["D♯","E","F♯","G♯","A","B♯","C♯"],"E":["E","F","G","A","B♭","C♯","D"],"F":["F","G♭","A♭","B♭","C♭","D","E♭"],"F♯":["F♯","G","A","B","C","D♯","E"],"G":["G","A♭","B♭","C","D♭","E","F"],"G♯":["G♯","A","B","C♯","D","E♯","F♯"],"A":["A","B♭","C","D","E♭","F♯","G"],"B♭":["B♭","C♭","D♭","E♭","F♭","G","A♭"],"B":["B","C","D","E","F","G♯","A"]},"Dorian ♭5":{"C":["C","D","E♭","F","G♭","A","B♭"],"C♯":["C♯","D♯","E","F♯","G","A♯","B"],"D":["D","E","F","G","A♭","B","C"],"D♯":["D♯","E♯","F♯","G♯","A","B♯","C♯"],"E":["E","F♯","G","A","B♭","C♯","D"],"F":["F","G","A♭","B♭","C♭","D","E♭"],"F♯":["F♯","G♯","A","B","C","D♯","E"],"G":["G","A","B♭","C","D♭","E","F"],"G♯":["G♯","A♯","B","C♯","D","E♯","F♯"],"A":["A","B","C","D","E♭","F♯","G"],"B♭":["B♭","C","D♭","E♭","F♭","G","A♭"],"B":["B","C♯","D","E","F","G♯","A"]},"Diminished (W-H)":{"C":["C","D","E♭","F","G♭","A♭","A","B"],"C♯":["C♯","D♯","E","F♯","G","A","A♯","B♯"],"D":["D","E","F","G","A♭","B♭","B","C♯"],"E♭":["E♭","F","G♭","A♭","A","C♭","C","D"],"E":["E","F♯","G","A","B♭","C","C♯","D♯"],"F":["F","G","A♭","B♭","C♭","D♭","D","E"],"F♯":["F♯","G♯","A","B","C","D","D♯","E♯"],"G":["G","A","B♭","C","D♭","E♭","E","F♯"],"G♯":["G♯","A♯","B","C♯","D","E","E♯","G"],"A":["A","B","C","D","E♭","F","F♯","G♯"],"B♭":["B♭","C","D♭","E♭","F♭","G♭","G","A"],"B":["B","C♯","D","E","F","G","G♯","A♯"]},"Super Locrian ♭♭7":{"C":["C","D♭","E♭","F♭","G♭","A♭","A"],"C♯":["C♯","D","E","F","G","A","B♭"],"D":["D","E♭","F","G♭","A♭","B♭","C♭"],"D♯":["D♯","E","F♯","G","A","B","C"],"E":["E","F","G","A♭","B♭","C","D♭"],"F":["F","G♭","A♭","A","C♭","D♭","D"],"F♯":["F♯","G","A","B♭","C","D","E♭"],"G":["G","A♭","B♭","C♭","D♭","E♭","F♭"],"G♯":["G♯","A","B","C","D","E","F"],"A":["A","B♭","C","D♭","E♭","F","G♭"],"A♯":["A♯","B","C♯","D","E","F♯","G"],"B":["B","C","D","E♭","F","G","A♭"]},"Locrian ♭♭7":{"C":["C","D♭","E♭","F","G♭","A♭","A"],"C♯":["C♯","D","E","F♯","G","A","B♭"],"D":["D","E♭","F","G","A♭","B♭","C♭"],"D♯":["D♯","E","F♯","G♯","A","B","C"],"E":["E","F","G","A","B♭","C","D♭"],"F":["F","G♭","A♭","B♭","C♭","D♭","D"],"F♯":["F♯","G","A","B","C","D","E♭"],"G":["G","A♭","B♭","C","D♭","E♭","F♭"],"G♯":["G♯","A","B","C♯","D","E","F"],"A":["A","B♭","C","D","E♭","F","G♭"],"A♯":["A♯","B","C♯","D♯","E","F♯","G"],"B":["B","C","D","E","F","G","A♭"]},"Harmonic Minor":{"C":["C","D","E♭","F","G","A♭","B"],"C♯":["C♯","D♯","E","F♯","G♯","A","B♯"],"D":["D","E","F","G","A","B♭","C♯"],"E♭":["E♭","F","G♭","A♭","B♭","C♭","D"],"E":["E","F♯","G","A","B","C","D♯"],"F":["F","G","A♭","B♭","C","D♭","E"],"F♯":["F♯","G♯","A","B","C♯","D","E♯"],"G":["G","A","B♭","C","D","E♭","F♯"],"A♭":["A♭","B♭","C♭","D♭","E♭","F♭","G"],"A":["A","B","C","D","E","F","G♯"],"B♭":["B♭","C","D♭","E♭","F","G♭","A"],"B":["B","C♯","D","E","F♯","G","A♯"]},"Lydian ♭3":{"C":["C","D","E♭","F♯","G","A","B"],"D♭":["D♭","E♭","F♭","G","A♭","B♭","C"],"D":["D","E","F","G♯","A","B","C♯"],"E♭":["E♭","F","G♭","A","B♭","C","D"],"E":["E","F♯","G","A♯","B","C♯","D♯"],"F":["F","G","A♭","B","C","D","E"],"F♯":["F♯","G♯","A","B♯","C♯","D♯","E♯"],"G":["G","A","B♭","C♯","D","E","F♯"],"A♭":["A♭","B♭","C♭","D","E♭","F","G"],"A":["A","B","C","D♯","E","F♯","G♯"],"B♭":["B♭","C","D♭","E","F","G","A"],"B":["B","C♯","D","E♯","F♯","G♯","A♯"]},"Bebop Dominant":{"C":["C","D","E","F","G","A","B♭","B"],"D♭":["D♭","E♭","F","G♭","A♭","B♭","C♭","C"],"D":["D","E","F♯","G","A","B","C","C♯"],"E♭":["E♭","F","G","A♭","B♭","C","D♭","D"],"E":["E","F♯","G♯","A","B","C♯","D","D♯"],"F":["F","G","A","B♭","C","D","E♭","E"],"F♯":["F♯","G♯","A♯","B","C♯","D♯","E","E♯"],"G":["G","A","B","C","D","E","F","F♯"],"A♭":["A♭","B♭","C","D♭","E♭","F","G♭","G"],"A":["A","B","C♯","D","E","F♯","G","G♯"],"B♭":["B♭","C","D","E♭","F","G","A♭","A"],"B":["B","C♯","D♯","E","F♯","G♯","A","A♯"]},"Major Blues":{"C":["C","D","E♭","E","G","A"],"C♯":["C♯","D♯","E","E♯","G♯","A♯"],"D♭":["D♭","E♭","F♭","F","A♭","B♭"],"D":["D","E","F","F♯","A","B"],"E♭":["E♭","F","G♭","G","B♭","C"],"E":["E","F♯","G","G♯","B","C♯"],"F":["F","G","A♭","A","C","D"],"F♯":["F♯","G♯","A","A♯","C♯","D♯"],"G":["G","A","B♭","B","D","E"],"A♭":["A♭","B♭","C♭","C","E♭","F"],"A":["A","B","C","C♯","E","F♯"],"B♭":["B♭","C","D♭","D","F","G"],"B":["B","C♯","D","D♯","F♯","G♯"]},"Lydian Dominant":{"C":["C","D","E","F♯","G","A","B♭"],"D♭":["D♭","E♭","F","G","A♭","B♭","C♭"],"D":["D","E","F♯","G♯","A","B","C"],"E♭":["E♭","F","G","A","B♭","C","D♭"],"E":["E","F♯","G♯","A♯","B","C♯","D"],"F":["F","G","A","B","C","D","E♭"],"F♯":["F♯","G♯","A♯","B♯","C♯","D♯","E"],"G♭":["G♭","A♭","B♭","C","D♭","E♭","F♭"],"G":["G","A","B","C♯","D","E","F"],"A♭":["A♭","B♭","C","D","E♭","F","G♭"],"A":["A","B","C♯","D♯","E","F♯","G"],"B♭":["B♭","C","D","E","F","G","A♭"],"B":["B","C♯","D♯","E♯","F♯","G♯","A"]},"Altered":{"C":["C","D♭","D♯","E","F♯","G♯","B♭"],"D♭":["D♭","D","E","F","G","A","C♭"],"D":["D","E♭","E♯","F♯","G♯","A♯","C"],"E♭":["E♭","F♭","F♯","G","A","B","D♭"],"E":["E","F","G","G♯","A♯","B♯","D"],"F":["F","G♭","G♯","A","B","C♯","E♭"],"G♭":["G♭","G","A","B♭","C","D","F♭"],"G":["G","A♭","A♯","B","C♯","D♯","F"],"A♭":["A♭","A","B","C","D","E","G♭"],"A":["A","B♭","B♯","C♯","D♯","E♯","G"],"B♭":["B♭","C♭","C♯","D","E","F♯","A♭"],"B":["B","C","D","D♯","E♯","G","A"],"C♭":["C♭","C","D","E♭","F","G","A"]},"Dom. Diminished (H-W)":{"C":["C","D♭","D♯","E","F♯","G","A","B♭"],"D♭":["D♭","D","E","F","G","A♭","B♭","C♭"],"D":["D","E♭","E♯","F♯","G♯","A","B","C"],"E♭":["E♭","F♭","F♯","G","A","B♭","C","D♭"],"E":["E","F","G","G♯","A♯","B","C♯","D"],"F":["F","G♭","G♯","A","B","C","D","E♭"],"F♯":["F♯","G","A","A♯","B♯","C♯","D♯","E"],"G♭":["G♭","G","A","B♭","C","D♭","E♭","F♭"],"G":["G","A♭","A♯","B","C♯","D","E","F"],"A♭":["A♭","A","B","C","D","E♭","F","G♭"],"A":["A","B♭","B♯","C♯","D♯","E","F♯","G"],"B♭":["B♭","C♭","C♯","D","E","F","G","A♭"],"B":["B","C","D","D♯","E♯","F♯","G♯","A"]},"Phrygian Dominant":{"C":["C","D♭","E","F","G","A♭","B♭"],"C♯":["C♯","D","E♯","F♯","G♯","A","B"],"D":["D","E♭","F♯","G","A","B♭","C"],"E♭":["E♭","F♭","G","A♭","B♭","C♭","D♭"],"E":["E","F","G♯","A","B","C","D"],"F":["F","G♭","A","B♭","C","D♭","E♭"],"F♯":["F♯","G","A♯","B","C♯","D","E"],"G":["G","A♭","B","C","D","E♭","F"],"G♯":["G♯","A","B♯","C♯","D♯","E","F♯"],"A":["A","B♭","C♯","D","E","F","G"],"B♭":["B♭","C♭","D","E♭","F","G♭","A♭"],"B":["B","C","D♯","E","F♯","G","A"]},"Mixolydian ♭2":{"C":["C","D♭","E","F","G","A","B♭"],"C♯":["C♯","D","E♯","F♯","G♯","A♯","B"],"D":["D","E♭","F♯","G","A","B","C"],"E♭":["E♭","F♭","G","A♭","B♭","C","D♭"],"E":["E","F","G♯","A","B","C♯","D"],"F":["F","G♭","A","B♭","C","D","E♭"],"F♯":["F♯","G","A♯","B","C♯","D♯","E"],"G":["G","A♭","B","C","D","E","F"],"G♯":["G♯","A","B♯","C♯","D♯","E♯","F♯"],"A":["A","B♭","C♯","D","E","F♯","G"],"B♭":["B♭","C♭","D","E♭","F","G","A♭"],"B":["B","C","D♯","E","F♯","G♯","A"]},"Phrygian ♭4":{"C":["C","D♭","E♭","F♭","G","A♭","B♭"],"C♯":["C♯","D","E","F","G♯","A","B"],"D":["D","E♭","F","G♭","A","B♭","C"],"D♯":["D♯","E","F♯","G","A♯","B","C♯"],"E":["E","F","G","A♭","B","C","D"],"F":["F","G♭","A♭","A","C","D♭","E♭"],"F♯":["F♯","G","A","B♭","C♯","D","E"],"G":["G","A♭","B♭","C♭","D","E♭","F"],"G♯":["G♯","A","B","C","D♯","E","F♯"],"A":["A","B♭","C","D♭","E","F","G"],"A♯":["A♯","B","C♯","D","E♯","F♯","G♯"],"B":["B","C","D","E♭","F♯","G","A"]},"Mixolydian ♭6":{"C":["C","D","E","F","G","A♭","B♭"],"C♯":["C♯","D♯","E♯","F♯","G♯","A","B"],"D":["D","E","F♯","G","A","B♭","C"],"E♭":["E♭","F","G","A♭","B♭","C♭","D♭"],"E":["E","F♯","G♯","A","B","C","D"],"F":["F","G","A","B♭","C","D♭","E♭"],"F♯":["F♯","G♯","A♯","B","C♯","D","E"],"G":["G","A","B","C","D","E♭","F"],"G♯":["G♯","A♯","B♯","C♯","D♯","E","F♯"],"A♭":["A♭","B♭","C","D♭","E♭","F♭","G♭"],"A":["A","B","C♯","D","E","F","G"],"B♭":["B♭","C","D","E♭","F","G♭","A♭"],"B":["B","C♯","D♯","E","F♯","G","A"]},"Dorian ♭2":{"C":["C","D♭","E♭","F","G","A","B♭"],"C♯":["C♯","D","E","F♯","G♯","A♯","B"],"D":["D","E♭","F","G","A","B","C"],"D♯":["D♯","E","F♯","G♯","A♯","B♯","C♯"],"E♭":["E♭","F♭","G♭","A♭","B♭","C","D♭"],"E":["E","F","G","A","B","C♯","D"],"F":["F","G♭","A♭","B♭","C","D","E♭"],"F♯":["F♯","G","A","B","C♯","D♯","E"],"G":["G","A♭","B♭","C","D","E","F"],"G♯":["G♯","A","B","C♯","D♯","E♯","F♯"],"A":["A","B♭","C","D","E","F♯","G"],"B♭":["B♭","C♭","D♭","E♭","F","G","A♭"],"B":["B","C","D","E","F♯","G♯","A"]}};
+const NAT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const pc = (n) => (NAT[n[0]] + [...n.slice(1)].reduce((s, z) => s + (z === '#' || z === '♯' ? 1 : -1), 0) + 24) % 12;
+
+/** Skale pasujące do akordu; `pryma` w zapisie iReala („Bb”, „F#”). Brak tej pisowni w książce → enharmoniczna. */
+function skaleDlaAkordu(rodzaj, pryma) {
+  const p = pryma[0] + pryma.slice(1).replace('b', '♭').replace('#', '♯');
+  return (PRZYPISANIA[rodzaj] ?? []).map((nazwa) => {
+    const t = TABELE[nazwa];
+    const k = t[p] ? p : Object.keys(t).find((x) => pc(x) === pc(p));
+    return { nazwa: `${k} ${nazwa}`, nuty: t[k] };
+  });
+}
+
+return { skaleDlaAkordu };
 })();
 const M_silnik = (() => {
 // Silnik: piosenka + ustawienia → chart z 12 tonacjami (zadanie S; Kontrakt na tablicy).
@@ -1175,7 +1235,8 @@ const M_ekran = (() => {
 // Ekran narzędzia (zadanie U): wygląd z zatwierdzonej makiety, liczenie z silnika.
 
 const { wczytaj, opis, zapisz, zeSchowka } = M_format;
-const { taktyChartu, pierwszaLinia } = M_takty;
+const { taktyChartu, pierwszaLinia, podmienAkord, GRUPY_AKORDOW, czesciAkordu } = M_takty;
+const { skaleDlaAkordu } = M_skale;
 const { zrob, LIMIT } = M_silnik;
 const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc, SYMBOLE } = M_ksztalty;
 
@@ -1200,7 +1261,7 @@ const RUCH = [1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6].map((v) => [v, SYMBOLE[v]]);
 const PAMIEC = 'irealTranspose.ustawienia';
 
 // pamiętane na urządzeniu
-const s = { dl: 2, mn: 1, szer: 'auto', ksz: 'A2', ruch: 1, remis: 'b', zwiniety: false, odwr: 0, los: null };
+const s = { dl: 2, mn: 1, szer: 'auto', ksz: 'A2', ruch: 1, remis: 'b', odwr: 0, los: null };
 // zależne od wczytanego charta
 let chart = null; // { piosenka, info, takty, ile }
 let zazn = [0, 0];
@@ -1212,6 +1273,12 @@ let przeniesMn = false;
 let obrot = 0; // o ile półtonów przekręcone koło (od tonacji z pliku)
 let wynik = null;
 let bladPliku = '';
+let poprawianie = false; // dotknięcie taktu w siatce poprawia akord, zamiast zaznaczać
+let edytowany = null;
+let miejsce = 0; // który akord w takcie
+let pryma = 'C';
+let grupaAkordow = 0;
+let wybranyRodzaj = null; // rozsunięty kafelek ze skalami
 let zrodlo = ''; // tekst wczytanego pliku – żeby podgląd (artefakt) przetrwał aktualizację
 
 function przywroc() {
@@ -1225,7 +1292,6 @@ function przywroc() {
     else s.odwr = Math.max(0, KAFLE.find((k) => k.para.includes(s.ksz)).para.indexOf(s.ksz));
     if (Array.isArray(z.los) && z.los.length === 12 && new Set(z.los).size === 12) s.los = z.los;
     if (RUCH.some(([v]) => v === z.ruch)) s.ruch = z.ruch;
-    if (typeof z.zwiniety === 'boolean') s.zwiniety = z.zwiniety;
     if (z.remis === 'b' || z.remis === '#') s.remis = z.remis;
   } catch { /* brak pamięci – zostają domyślne */ }
 }
@@ -1285,6 +1351,8 @@ function wczytajTekst(tekst) {
     chart = { piosenka, info: opis(piosenka), takty, ile: piosenki.length };
     zazn = [0, Math.max(pierwszaLinia(piosenka.muzyka), 1) - 1]; // domyślnie pierwsza linijka (autor 30.12)
     kotwica = null;
+    poprawianie = false;
+    edytowany = null;
     pis = {};
     s.ksz = 'A2'; // po otwarciu pliku zawsze po kole kwintowym w lewo (autor 30.12)
     s.odwr = 0;
@@ -1298,13 +1366,13 @@ function wczytajTekst(tekst) {
     while (zazn[1] > 0 && licz({ dlugosc: zazn[1] + 1, szerokosc: 'auto', mnoznik: 1 }).bledy.length) zazn = [0, zazn[1] - 1];
     s.dl = zazn[1] + 1; // jedna tonacja = dokładnie zaznaczone takty
     $('tytul').value = tytul;
-    $('panel').classList.remove('widoczny');
     rys();
+    if (!$('pChart').hidden) pokazOkno('pKsztalt');
     return true;
   } catch (e) {
     bladPliku = e.message;
     rys();
-    $('panel').classList.add('widoczny');
+    pokazOkno('pChart');
     return false;
   }
 }
@@ -1314,7 +1382,7 @@ function zeSkrotu() {
   if (!location.hash.slice(5).trim()) {
     bladPliku = 'Skrót przysłał pusty chart. W aplikacji Skróty, w kroku „URL”, wstaw po znaku = zmienną z kroku „Zakoduj Base64”.';
     rys();
-    $('panel').classList.add('widoczny');
+    pokazOkno('pChart');
     return;
   }
   let tekst;
@@ -1356,7 +1424,7 @@ function htmlAkordu(a) {
     const m = cz.match(/^([A-GW])([b#]?)(.*)$/s);
     if (!m) return esc(cz);
     const zn = { b: '♭', '#': '♯' }[m[2]] || '';
-    const q = m[3].replace(/\^/g, 'Δ').replace(/-/g, '–').replace(/b(?=\d)/g, '♭').replace(/#(?=\d)/g, '♯');
+    const q = m[3].replace(/h/g, 'ø').replace(/\^/g, 'Δ').replace(/-/g, '–').replace(/b(?=\d)/g, '♭').replace(/#(?=\d)/g, '♯');
     return m[1] + (zn ? '<sup>' + zn + '</sup>' : '') + (q ? '<sub>' + esc(q) + '</sub>' : '');
   }).join('/');
 }
@@ -1624,6 +1692,140 @@ function zaznacz(i) {
 }
 
 /** Uwagi i błędy silnika (jego słowami) + stan przełączników, które zależą od próbnego liczenia. */
+/** Kratki wybranego taktu, w których stoi akord (pusty takt albo „x” → pierwsza). */
+function miejscaAkordow(nr) {
+  const m = chart.takty[nr].kratki.map((k, i) => (AKORD.test(k) ? i : -1)).filter((i) => i >= 0);
+  return m.length ? m : [0];
+}
+
+/** Pryma, od której zaczyna okno: z akordu w tym miejscu, inaczej z ostatniego przed nim. */
+function prymaW(nr, j) {
+  for (let i = nr; i >= 0; i -= 1) {
+    const k = i === nr ? chart.takty[i].kratki.slice(0, j + 1) : chart.takty[i].kratki;
+    const a = k.findLast((x) => AKORD.test(x));
+    if (a) return czesciAkordu(a.replace(/\*/g, ''))?.pryma ?? 'C';
+  }
+  return 'C';
+}
+
+function otworzWybor(nr, j) {
+  edytowany = nr;
+  miejsce = j ?? miejscaAkordow(nr)[0];
+  pryma = prymaW(nr, miejsce);
+  const teraz = chart.takty[nr].kratki[miejsce] ?? '';
+  const stary = AKORD.test(teraz) ? czesciAkordu(teraz.replace(/\*/g, '')) : null;
+  grupaAkordow = Math.max(GRUPY_AKORDOW.findIndex((g) => g.rodzaje.includes(stary?.rodzaj)), 0);
+  wybranyRodzaj = null;
+  rys();
+}
+
+function zamknijWybor() {
+  edytowany = null;
+  rys();
+}
+
+function ustawAkord(akord) {
+  const { piosenka } = chart;
+  piosenka.muzyka = podmienAkord(piosenka.muzyka, edytowany, miejsce, akord);
+  chart.takty = taktyChartu(piosenka.muzyka);
+  zamknijWybor();
+}
+
+/** Okno wyboru akordu (w tonacji charta). */
+function rysWybor() {
+  $('bPopraw').disabled = !chart;
+  $('bPopraw').textContent = poprawianie ? 'Gotowe' : 'Popraw akord';
+  $('bPopraw').className = poprawianie ? 'on' : '';
+  $('fPodpowiedz').textContent = poprawianie ? 'Dotknij takt, w którym poprawiasz akord.' : 'Dotknij pierwszy i ostatni takt.';
+  const tlo = $('wybor');
+  const przewiniete = tlo.firstElementChild.scrollTop;
+  tlo.hidden = !chart || edytowany === null;
+  const okno = tlo.firstElementChild;
+  okno.innerHTML = '';
+  if (tlo.hidden) return;
+
+  const teraz = chart.takty[edytowany].kratki[miejsce] ?? '';
+  const stary = AKORD.test(teraz) ? czesciAkordu(teraz.replace(/\*/g, '')) : null;
+  const el = (tag, klasa, html, klik) => {
+    const e = document.createElement(tag);
+    e.className = klasa;
+    if (html !== undefined) e.innerHTML = html;
+    if (klik) e.onclick = klik;
+    return e;
+  };
+
+  const glowa = el('div', 'glowa');
+  glowa.append(
+    el('b', '', `Takt ${edytowany + 1}: ${stary ? htmlAkordu(teraz) : '–'}`),
+    el('button', '', 'Zamknij', zamknijWybor),
+  );
+  okno.append(glowa);
+
+  const miejsca = miejscaAkordow(edytowany);
+  if (miejsca.length > 1) {
+    const kt = el('div', 'seg');
+    for (const j of miejsca) {
+      kt.append(el('button', j === miejsce ? 'on' : '', htmlAkordu(chart.takty[edytowany].kratki[j]), () => otworzWybor(edytowany, j)));
+    }
+    okno.append(kt);
+  }
+
+  const prymy = el('div', 'prymy');
+  const [litera, znak = ''] = pryma;
+  for (const l of 'CDEFGAB') prymy.append(el('button', l === litera ? 'on' : '', l, () => { pryma = l + znak; rys(); }));
+  for (const [z, n] of [['b', '♭'], ['#', '♯']]) {
+    prymy.append(el('button', z === znak ? 'on' : '', n, () => { pryma = litera + (z === znak ? '' : z); rys(); }));
+  }
+  okno.append(prymy);
+
+  const zakladki = el('div', 'zakl');
+  GRUPY_AKORDOW.forEach((g, i) => {
+    zakladki.append(el('button', i === grupaAkordow ? 'on' : '', g.nazwa, () => { grupaAkordow = i; wybranyRodzaj = null; rys(); }));
+  });
+  const siatka = el('div', 'akordy');
+  okno.append(zakladki, siatka);
+
+  const { rodzaje } = GRUPY_AKORDOW[grupaAkordow];
+  const kafle = rodzaje.map((r) => {
+    const jest = wybranyRodzaj === null ? stary && stary.pryma === pryma && stary.rodzaj === r : wybranyRodzaj === r;
+    // długie nazwy dostają podwójne okienko
+    const szeroki = r.length >= 6 && /sus|add/.test(r);
+    const k = el('button', (jest ? 'on' : '') + (szeroki ? ' szeroki' : ''), symbolRodzaju(r), () => {
+      wybranyRodzaj = wybranyRodzaj === r ? null : r;
+      rys();
+    });
+    siatka.append(k);
+    return k;
+  });
+  okno.scrollTop = przewiniete;
+  const i = rodzaje.indexOf(wybranyRodzaj);
+  if (i < 0) return;
+
+  // dymek pod całym rzędem zaznaczonego kafelka
+  const kafelek = kafle[i];
+  const akord = pryma + wybranyRodzaj + (stary?.bas ?? '');
+  const dymek = el('div', 'dymek');
+  for (const { nazwa, nuty } of skaleDlaAkordu(wybranyRodzaj, pryma)) {
+    const s2 = el('div', 'skala');
+    s2.append(el('b', '', nazwa), el('div', 'dz', nuty.map((n) => `<span>${n}</span>`).join('')));
+    dymek.append(s2);
+  }
+  dymek.append(el('button', 'wstaw', `Wstaw ${htmlAkordu(akord)}`, () => ustawAkord(akord)));
+  kafle.filter((x) => x.offsetTop === kafelek.offsetTop).at(-1).after(dymek);
+  dymek.style.setProperty('--x', `${kafelek.offsetLeft + kafelek.offsetWidth / 2 - dymek.offsetLeft}px`);
+  dymek.scrollIntoView({ block: 'nearest' });
+}
+
+/** Sam rodzaj akordu na kafelku; dwie alteracje jedna nad drugą, jak w iRealu. */
+function symbolRodzaju(r) {
+  if (r === '') return 'dur';
+  const ladny = (t) => esc(t.replace(/h/g, 'ø').replace(/\^/g, 'Δ').replace(/-/g, '–').replace(/b(?=\d)/g, '♭').replace(/#(?=\d)/g, '♯'));
+  const m = r.match(/^(7|9|13)((?:[b#]\d+){2})(.*)$/);
+  if (!m) return ladny(r);
+  const [a, b] = m[2].match(/[b#]\d+/g);
+  return `${m[1]}<span class="stos"><span>${ladny(a)}</span><span>${ladny(b)}</span></span>${ladny(m[3])}`;
+}
+
 function rysFraze() {
   const sg = $('siatka');
   sg.innerHTML = '';
@@ -1632,9 +1834,14 @@ function rysFraze() {
     b.innerHTML = t.kratki.some((k) => k === 'x' || k === 'r') ? POWT
       : t.kratki.filter((k) => AKORD.test(k) || k === 'n').map(napis).join(' &nbsp;') || '&nbsp;';
     b.className = i >= zazn[0] && i <= zazn[1] ? 'on' : '';
-    b.onclick = () => zaznacz(i);
+    if (i === edytowany) b.className += ' edyt';
+    b.onclick = () => {
+      if (!poprawianie) { zaznacz(i); return; }
+      otworzWybor(i);
+    };
     sg.appendChild(b);
   });
+  rysWybor();
   $('suwak').value = s.dl;
   $('suwak').style.setProperty('--p', ((s.dl - 1) * 100) / 7 + '%');
   $('dlOpis').textContent = 'Jedna tonacja: ' + ileTaktow(s.dl);
@@ -1685,7 +1892,6 @@ function rysFraze() {
 }
 
 function rys() {
-  document.querySelector('.app').classList.toggle('zwiniety', s.zwiniety);
   if (chart) {
     const zaznaczonych = zazn[1] - zazn[0] + 1;
     if (s.dl < zaznaczonych) s.dl = zaznaczonych;
@@ -1845,25 +2051,24 @@ document.addEventListener('drop', (e) => {
   if (d.files?.[0]) wczytajPlik(d.files[0]);
   else wklejone([d.getData('text/uri-list'), d.getData('text/html'), d.getData('text/plain')].find((t) => t.includes('irealb://')) ?? d.getData('text/plain'));
 });
+$('wybor').onclick = (e) => { if (e.target === $('wybor')) zamknijWybor(); };
+$('bPopraw').onclick = () => {
+  poprawianie = !poprawianie;
+  edytowany = null;
+  kotwica = null;
+  rys();
+};
+/** Jedno okienko naraz; `null` chowa wszystkie. */
+function pokazOkno(id) {
+  for (const x of document.querySelectorAll('.narz button')) {
+    x.className = x.dataset.p === id ? 'on' : '';
+    $(x.dataset.p).hidden = x.dataset.p !== id;
+  }
+  $('scena').classList.toggle('otwarte', Boolean(id));
+}
 for (const b of document.querySelectorAll('.narz button')) {
-  b.onclick = () => {
-    const otw = b.className !== 'on';
-    for (const x of document.querySelectorAll('.narz button')) { x.className = ''; $(x.dataset.p).hidden = true; }
-    if (otw) { b.className = 'on'; $(b.dataset.p).hidden = false; }
-    $('scena').classList.toggle('otwarte', otw);
-  };
+  b.onclick = () => pokazOkno(b.className === 'on' ? null : b.dataset.p);
 }
-// szeroki ekran: panel zwijany (zapamiętane); wąski: wysuwany nad kartkę
-const waski = () => matchMedia('(max-width:900px)').matches;
-function pokazPanel(tak) {
-  if (waski()) $('panel').classList.toggle('widoczny', tak);
-  else { s.zwiniety = !tak; rys(); }
-}
-$('bPanel').onclick = () => pokazPanel(true);
-$('bZamknij').onclick = () => pokazPanel(false);
-document.addEventListener('pointerdown', (e) => {
-  if (!e.target.closest('#panel,#bPanel')) $('panel').classList.remove('widoczny');
-});
 $('bOtworz').onclick = otworz;
 $('bUdost').onclick = udostepnij;
 addEventListener('hashchange', zeSkrotu);
@@ -1879,7 +2084,7 @@ function uruchom(stan) {
   } else {
     zeSkrotu();
   }
-  if (!chart) $('panel').classList.add('widoczny');
+  if (!chart) pokazOkno('pChart');
 }
 kreceniem();
 const hot = window.claude?.hot;

@@ -64,6 +64,16 @@ textarea,input[type=text]{box-sizing:border-box;width:100%;font:inherit;padding:
 <a class="btn" id="pobierz">Pobierz plik</a>
 <p class="auto"></p></section>
 
+<section data-nr="7"><h2>7. Przez Skrót z okna „Udostępnij” (nieobowiązkowe)</h2>
+<p>W aplikacji Skróty zrób skrót „Próba iReal”: włącz „Pokazuj w arkuszu udostępniania” i dodaj po kolei trzy czynności:</p>
+<ol>
+<li>„Zakoduj Base64” – wejście: Wejście skrótu; łamanie wierszy: Brak.</li>
+<li>„URL”: <button id="kopAdres">Kopiuj adres</button> i zaraz po znaku = wstaw zmienną z kroku 1.</li>
+<li>„Otwórz URL-e”.</li>
+</ol>
+<p>Potem w iReal Pro: chart → Udostępnij → „Próba iReal”. Ta strona pokaże niżej, co dostała.</p>
+<p class="auto"></p></section>
+
 <section>
 <button id="kopWyniki">Kopiuj wszystkie wyniki</button>
 <p class="auto" id="raport"></p>
@@ -158,7 +168,7 @@ $("pobierz").addEventListener("click", () => wynik(6, "Dotknięto – czy plik j
 
 function raport() {
   let t = "Tryb: " + TRYB + "\nSystem: " + $("system").textContent + ", wpisane: " + (stan.wersja || "–") + "\n";
-  for (let i = 1; i <= 6; i++) t += i + ": " + (stan["ocena" + i] || "–") + (stan["uwaga" + i] ? " | " + stan["uwaga" + i] : "") + " | " + (stan["auto" + i] || "").replace(/\n/g, " ") + "\n";
+  for (let i = 1; i <= 7; i++) t += i + ": " + (stan["ocena" + i] || "–") + (stan["uwaga" + i] ? " | " + stan["uwaga" + i] : "") + " | " + (stan["auto" + i] || "").replace(/\n/g, " ") + "\n";
   return t;
 }
 document.querySelectorAll("section[data-nr]").forEach(s => {
@@ -174,6 +184,17 @@ document.querySelectorAll("section[data-nr]").forEach(s => {
   s.appendChild(o); maluj();
   s.querySelector(".auto").textContent = stan["auto" + nr] || "";
 });
+$("kopAdres").onclick = () => kopiuj(location.origin + location.pathname + "#b64=", 7);
+function zeSkrotu() {
+  if (!location.hash.startsWith("#b64=")) return;
+  try {
+    const bajty = Uint8Array.from(atob(decodeURIComponent(location.hash.slice(5)).replace(/\s/g, "")), c => c.charCodeAt(0));
+    wynik(7, "Ze Skrótu: " + opisz(new TextDecoder().decode(bajty)));
+  } catch (e) { wynik(7, "Ze Skrótu: " + blad(e)); }
+  sekcja(7).scrollIntoView();
+}
+addEventListener("hashchange", zeSkrotu);
+zeSkrotu();
 $("kopWyniki").onclick = async () => {
   const t = raport();
   $("raport").textContent = t;

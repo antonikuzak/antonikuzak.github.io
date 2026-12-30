@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="iReal Transpose">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<title>iReal Transpose</title>
+<meta name="claude:search" content="Narzędzie, które z krótkiej frazy akordowej z iReal Pro robi chart w 12 tonacjach. Wczytuje się plik, wybiera takty, długość i kształt na kole kwintowym, a czarna kartka z akordami zmienia się od razu. Ciemny, studyjny wygląd.">
+<style>
+/* tokeny: Studio Pro Dark (paczka autora) */
+:root{color-scheme:dark;--stage:#000;--shell:#1a1a1c;--pusty:#1c1c1e;--pole:#1e1e1e;--karta:#282828;--brzeg:#353537;--podzial:#38383a;
+--hud:rgba(19,40,54,.93);--hud-sek:#1b374c;--hud-g:#182f42;--hud-d:#192d3e;--pigula:#204a68;--tor:#2a3a47;--tor-on:#646f7b;--suw:#566471;--hud-brzeg:#2e495a;--hud-podzial:#233d4f;
+--akcent:#3faef6;--akt:#3fabeb;--na-akt:#0e2230;--link:#4da8e8;--t1:#f4f4f4;--t2:#b0b0b3;--t3:#a5a5a6;--t4:#8e8e93;
+--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--akord:"Arial Narrow","Roboto Condensed","SF Pro Display",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--stage);color:var(--t1);font:15px/1.4 var(--ui);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--pigula);color:var(--link);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:500}
+button:disabled{opacity:.35;cursor:default}
+.app{display:grid;grid-template-columns:auto 1fr;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.ik{width:22px;height:22px;flex:none}
+
+aside{grid-row:1/3;width:264px;margin:8px;background:var(--shell);border:1px solid var(--brzeg);border-radius:18px;overflow:auto;padding:0 12px 14px;min-height:0}
+.marka{display:flex;align-items:center;gap:10px;padding:14px 2px 6px;font-size:16px;font-weight:600}
+h2{font-size:13px;font-weight:600;color:var(--t3);margin:14px 4px 6px}
+.karta{background:var(--karta);border-radius:12px;padding:10px}
+.wiersz-l{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:var(--t1);min-height:44px;padding:0 4px;border-radius:0;text-align:left}
+.wiersz-l .ik{color:#42adf5}
+.wiersz-l+.wiersz-l{border-top:1px solid var(--podzial)}
+input[type=text],textarea{width:100%;background:var(--pole);border:1px solid #ffffff0d;border-radius:10px;padding:9px 10px}
+textarea{resize:none;margin-top:8px}
+.male{font-size:13px;color:var(--t4)}
+.rzad{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rowne>button{flex:1}
+.kom{border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;background:var(--hud-sek);border:1px solid var(--hud-brzeg);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.kom.zle{background:#3d1d1f;border-color:#7a3437;color:#ffb4ae}
+.kom button{min-height:32px;padding:4px 10px}
+aside .kom{background:#323234;border-color:var(--brzeg)}
+
+.seg{display:flex;flex-wrap:nowrap;gap:2px;background:var(--tor);border-radius:9999px;padding:3px}
+.seg>button{flex:1;background:transparent;color:var(--t1);border-radius:9999px;min-height:34px;padding:4px 8px;font-size:13px}
+.seg>button.on{background:var(--tor-on);color:#fff}
+
+.scena{position:relative;min-width:0;min-height:0;overflow:hidden}
+.podglad{position:absolute;inset:0;overflow:auto;padding:64px 18px 18px}
+.scena.otwarte .podglad{right:352px}
+.kapsula{position:absolute;top:10px;right:12px;z-index:3;display:flex;gap:4px;background:rgba(28,28,30,.92);border:1px solid var(--brzeg);border-radius:9999px;padding:4px}
+.kapsula button{background:transparent;color:var(--t1);border-radius:9999px;display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
+.kapsula button.glowny{background:var(--akt);color:var(--na-akt);font-weight:600}
+#bPanel{position:absolute;top:14px;left:10px;z-index:3;background:transparent;color:var(--t1);padding:8px;display:none}
+
+.pop{position:absolute;right:8px;bottom:8px;top:64px;width:344px;z-index:4;background:var(--hud);border:1px solid var(--hud-brzeg);border-radius:18px;box-shadow:0 18px 48px #000a;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);overflow:auto;padding:10px 18px 18px}
+.uchwyt{width:36px;height:4px;border-radius:99px;background:rgba(165,195,215,.42);margin:0 auto 8px}
+.pop h3{text-align:center;font-weight:400;font-size:22px;margin:0 0 12px}
+.pop .male{color:#9fb4c4}
+
+.dok{grid-column:2;background:linear-gradient(var(--hud-g),var(--hud-d));border-top:1px solid var(--hud-brzeg);padding-bottom:env(safe-area-inset-bottom)}
+.dane{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid var(--hud-podzial);font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.dane span{color:var(--link)}
+.pigulka{background:var(--pigula);border-radius:6px;padding:3px 10px}
+.narz{display:flex;justify-content:space-around;padding:6px}
+.narz button{background:transparent;color:var(--akcent);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;font-size:12px;padding:6px}
+.narz button.on{background:var(--akt);color:var(--na-akt)}
+
+.siatka{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}
+.siatka button{font:500 17px var(--akord);padding:8px 2px;min-height:50px;background:#000;color:#fff;border:1px solid var(--hud-brzeg);border-radius:6px}
+.siatka button.on{background:var(--akt);color:var(--na-akt);border-color:var(--akt)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:2px 0 8px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--akcent) var(--p,25%),var(--suw) var(--p,25%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:18px;margin-top:-7px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0007}
+input[type=range]::-moz-range-track{height:4px;background:var(--suw)}
+input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radius:99px;background:#fff}
+.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kafle button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;font-size:11.5px;line-height:1.2;gap:3px;background:var(--hud-sek);color:var(--t1)}
+.kafle button.on{background:var(--akt);color:var(--na-akt)}
+.kafle button svg{color:var(--akcent)}.kafle button.on svg{color:var(--na-akt)}
+.ruch{flex:1 0 30%;font-size:13px}.ruch.on{background:var(--akt);color:var(--na-akt)}
+.ruch:disabled{opacity:.55}
+.kolo{display:block;width:100%;max-width:280px;margin:8px auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wroc{min-height:28px;padding:2px 10px;font-size:13px}
+.kolo g[data-d]{cursor:pointer}
+.ok12{display:inline-block;background:var(--hud-sek);color:#7fe0a0;border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px}
+.tonacje{display:grid;gap:5px;margin-top:8px}
+.grupa{display:grid;gap:5px;align-content:start}
+.grupa.ramka{gap:3px;padding:3px;border:1px solid var(--t4);border-radius:11px}
+.tonacje button{font:600 18px var(--akord);padding:4px 0;position:relative;color:var(--t1)}
+.tonacje button small{position:absolute;top:1px;left:4px;font:9px var(--ui);color:#9fb4c4}
+.tonacje button.start{background:var(--akt);color:var(--na-akt)}.tonacje button.start small{color:var(--na-akt)}
+.decyzja{margin-bottom:14px}.decyzja p{margin:0 0 5px;font-size:13px}
+
+.kartka{max-width:900px;margin:0 auto;font-family:var(--akord)}
+.naglowek{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:18px;font-family:var(--ui)}
+.naglowek b{font-size:19px;font-weight:600;text-align:center}
+.naglowek span{font-size:13px;color:var(--t2)}.naglowek span:last-child{text-align:right}
+.wiersz{display:grid;grid-template-columns:repeat(16,1fr);height:54px;margin-bottom:12px}
+.takt{position:relative;display:flex;border-left:1.5px solid #ffffffd9;min-width:0;container-type:inline-size}
+.takt.kon{border-right:1.5px solid #ffffffd9}
+.takt.dl{border-left:4px double #fff}
+.takt.dp{border-right:4px double #fff}
+.takt.final{border-right:5px solid #fff}
+.pol{flex:1;min-width:0;display:flex;align-items:center;padding-left:4px;white-space:nowrap}
+.pol.sr{justify-content:center;padding:0}
+.ch{font-weight:500;font-size:clamp(14px,23cqi,34px);letter-spacing:-.02em;line-height:1;color:#fff}
+.siatka .ch,.siatka sup,.siatka sub{color:inherit}
+.ch sup,.siatka sup{font-size:.55em;vertical-align:.55em;line-height:0}
+.ch sub,.siatka sub{font-size:.58em;vertical-align:-.05em;margin-left:.04em;line-height:0}
+.t2 .ch{font-size:clamp(13px,20cqi,28px)}
+.powt{width:28px;height:28px;color:#fff}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:rgba(24,24,26,.96);border:1px solid var(--brzeg);padding:10px 14px;border-radius:14px;max-width:90%;font-size:14px;z-index:9}
+
+/* okienka mieszczą się na ekranie bez przewijania; przewija się tylko długa siatka taktów */
+.pop{display:flex;flex-direction:column}
+.pop>*{flex:none}
+.pop h3{margin-bottom:8px}
+.pop>.siatka{flex:1 1 0;min-height:56px;overflow:auto;align-content:start;margin:6px 0}
+.pop>#kolo{flex:1 1 0;min-height:0;margin:4px 0}
+#kolo .kolo{height:100%;max-height:300px;max-width:100%;margin:0 auto}
+.kafle{grid-template-columns:repeat(4,1fr)}
+.kafle button{padding:4px 2px;gap:2px}
+.kafle svg{width:40px;height:40px}
+.ruchy{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 10px}
+.ruchy .ruch{padding:2px;min-height:40px;font-size:12px;line-height:1.15}
+.ruchy small{font-size:10px}
+#suwak{touch-action:none}
+.pop{overscroll-behavior:contain}
+.pop>.uchwyt,.pop>h3{touch-action:none}
+#bZamknij{margin-left:auto;background:transparent;color:var(--t1);padding:8px}
+@media (min-width:901px){
+ .app.zwiniety{grid-template-columns:1fr}
+ .app.zwiniety aside{display:none}
+ .app.zwiniety .dok{grid-column:1}
+ .app.zwiniety #bPanel{display:block}
+}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;left:0;top:0;bottom:0;z-index:8;box-shadow:0 0 60px #000;display:none}
+ aside.widoczny{display:block}
+ #bPanel{display:block}
+ .dok{grid-column:1}
+ .pop{left:8px;right:8px;width:auto;top:6px;padding:8px 12px 10px}
+ #pKsztalt{top:auto} /* sam wybór kształtu: tyle miejsca, ile trzeba – chart nad nim widać */
+ .pop h3{font-size:18px;margin-bottom:6px}
+ .kafle svg{width:32px;height:32px}
+ .narz button{min-width:80px}
+ .scena.otwarte .podglad{right:0;bottom:240px}
+ .kapsula .nap{display:none}
+}
+/* niski ekran (telefon poziomo): okienko na całą wysokość, w dwóch kolumnach */
+@media (max-height:500px){
+ .dane{display:none}
+ .narz{padding:2px}
+ .narz button{flex-direction:row;gap:6px;min-height:36px;padding:4px 10px}
+ .pop{left:auto;right:6px;top:6px;bottom:6px;height:auto;width:min(520px,calc(100% - 12px));padding:4px 10px 8px}
+ .pop .uchwyt{margin-bottom:2px}
+ .pop h3{font-size:15px;margin-bottom:4px}
+ .scena.otwarte .podglad{right:min(532px,55%);bottom:0}
+ #pPrzes{display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:10px}
+ #pPrzes>*{grid-column:2}
+ #pPrzes>.uchwyt,#pPrzes>h3{grid-column:1/3}
+ #pPrzes>.uchwyt{justify-self:center}
+ #pPrzes>#kolo{grid-column:1;grid-row:3;min-height:0}
+ #pPrzes>#kolo+div{grid-column:1;grid-row:4}
+ #pPrzes{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+ #pPrzes>#kolo{grid-row:3/6}
+ #pPrzes>#kolo+div{grid-row:6}
+ #pPrzes>#przejscie{grid-row:3}
+ #pPrzes>.tonacje{grid-row:4;margin-top:0}
+ #pPrzes>.male{display:none}
+ #pPrzes>#remis{grid-row:5;align-self:start;margin-top:6px}
+ .kafle button{font-size:10px}
+ .kafle svg{width:28px;height:28px}
+ .ruchy{grid-template-columns:repeat(6,1fr);margin:4px 0 6px}
+ .ruchy .ruch,.tonacje button{min-height:34px}
+ .siatka button{min-height:36px;padding:2px}
+}
+/* wąski ekran: mniejsze ikony przy 11 kształtach; na niskim telefonie okienko wyższe i ciaśniejsze */
+@media (max-width:900px) and (min-height:501px){
+ .kafle button{font-size:10.5px}
+}
+@media (max-width:900px) and (min-height:501px) and (max-height:700px){
+ .kafle svg{width:24px;height:24px}
+ #kier>button{min-height:28px}
+ .scena.otwarte .podglad{bottom:210px}
+ #pPrzes .male{display:none}
+ #pPrzes h3{margin-bottom:2px}
+ #pPrzes>#kolo{margin:0}
+ .ok12{padding:1px 10px}
+ .ruchy{margin:4px 0 6px}
+ .ruchy .ruch{min-height:34px}
+ .tonacje{margin-top:4px}
+ .tonacje button{font-size:15px;min-height:32px;padding:2px 0}
+ .siatka button{min-height:36px;padding:2px}
+}
+/* Przesunięcie: karta tylko tak wysoka, jak jej treść (uwaga autora 30.12) */
+@media (min-height:501px){
+ #pPrzes{top:auto;max-height:calc(100% - 12px)}
+ #pPrzes>#kolo{flex:0 1 auto;height:clamp(140px,26vh,230px)}
+}
+@media (max-height:500px){
+ #pPrzes{top:auto;max-height:calc(100% - 12px)}
+ #pPrzes>#kolo{height:100%}
+}
+@media (max-width:900px) and (min-height:501px){
+ #pPrzes>.male{display:none}
+ #pPrzes>#kolo{height:clamp(130px,21vh,180px);margin:0}
+ #pPrzes .ruchy{margin:4px 0 6px}
+ #pPrzes .ruchy .ruch,#pPrzes .tonacje button{min-height:32px;padding-top:0;padding-bottom:0}
+ #pPrzes>.tonacje{margin-top:0}
+ #pPrzes>#remis{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="panel">
+ <div class="marka"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="58 61 1340 1340" aria-hidden="true"><defs><linearGradient id="it-tlo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c374c"/><stop offset="1" stop-color="#0f202f"/></linearGradient><linearGradient id="it-slup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57c3fe"/><stop offset="1" stop-color="#2970a0"/></linearGradient></defs><rect x="58" y="61" width="1340" height="1340" rx="367" fill="#2e495a"/><rect x="101" y="104" width="1254" height="1254" rx="324" fill="url(#it-tlo)"/><rect x="360.5" y="644.5" width="130" height="432.5" rx="65" fill="#3faef6"/><rect x="576.5" y="385" width="130" height="692" rx="65" fill="url(#it-slup)"/><rect x="793" y="515" width="130" height="562" rx="65" fill="#3faef6"/><rect x="1009" y="731" width="130" height="346" rx="65" fill="#2970a0"/></svg>iReal Transpose<button id="bZamknij" aria-label="Zamknij panel"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button></div>
+ <h2>Chart</h2>
+ <div class="karta">
+  <button class="wiersz-l" id="bPlik"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Wybierz plik</button>
+  <button class="wiersz-l" id="bWklej"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Wklej</button>
+  <input type="file" id="plik" hidden>
+  <textarea id="pole" rows="2" hidden placeholder="Przytrzymaj tutaj i wybierz „Wklej”"></textarea>
+ </div>
+ <div class="male" id="opis" style="margin:8px 4px 0"></div>
+ <div id="komPlik"></div>
+ <h2>Tytuł</h2>
+ <input type="text" id="tytul" aria-label="Tytuł">
+ <div class="male" style="margin:8px 4px 0">Autor: <b style="color:var(--t1)">Antoni Kuzak</b></div>
+</aside>
+<div class="scena otwarte" id="scena">
+ <button id="bPanel" aria-label="Panel"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="9" y1="4" x2="9" y2="20" stroke="currentColor" stroke-width="1.8"/></svg></button>
+ <div class="kapsula">
+  <button id="bUdost"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0-12l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="nap">Udostępnij plik</span></button>
+  <button id="bOtworz" class="glowny">Otwórz w iReal Pro</button>
+ </div>
+ <div class="podglad"><div class="kartka" id="kartka"></div></div>
+ <div class="pop" id="pFraza" hidden><div class="uchwyt"></div><h3>Fraza</h3>
+  <div class="male">Dotknij pierwszy i ostatni takt.</div>
+  <div class="siatka" id="siatka"></div>
+  <div class="rzad" style="justify-content:space-between"><b id="dlOpis"></b><span class="male">1 – 8</span></div>
+  <input type="range" id="suwak" min="1" max="8" step="1" aria-label="Ile taktów trwa jedna tonacja">
+  <div class="rzad seg" id="mnoz"></div>
+  <div class="male" style="margin:12px 0 4px">Szerokość taktu (kratki)</div>
+  <div class="rzad seg" id="szer"></div>
+  <div style="margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums" id="licznik"></div>
+  <div id="komFraza"></div>
+ </div>
+ <div class="pop" id="pKsztalt"><div class="uchwyt"></div><h3>Kształt</h3>
+  <div class="kafle" id="kafle"></div>
+  <div class="rzad seg" id="kier" style="margin-top:8px"></div>
+ </div>
+ <div class="pop" id="pPrzes" hidden><div class="uchwyt"></div><h3>Przesunięcie</h3>
+  <div id="kolo"></div>
+  <div style="text-align:center"><span class="ok12" id="ok12"></span> <button id="wroc" hidden>wróć do tonacji z pliku</button></div>
+  <div id="przejscie"></div>
+  <div class="tonacje" id="tonacje"></div>
+  <div class="male" style="margin:6px 0">Dotknij tonację, żeby zmienić ♭ ↔ ♯.</div>
+  <div class="rzad seg" id="remis"></div>
+ </div>
+</div>
+<div class="dok">
+ <div class="dane"><span id="dStyl"></span><span class="pigulka" id="dKsz"></span><span id="dIle"></span></div>
+ <div class="narz">
+  <button data-p="pFraza"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>Fraza</button>
+  <button data-p="pKsztalt" class="on"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19V9M8 19V5M12 19v-7M16 19V7M20 19v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Kształt</button>
+  <button data-p="pPrzes"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h14m-4-4l4 4-4 4M20 16H6m4-4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Przesunięcie</button>
+ </div>
+</div>
+</div>
+<script>
+(() => {
+'use strict';
+const M_format = (() => {
+// Odczyt i zapis plików iReal Pro (irealb://). Zero bibliotek, działa w przeglądarce i w Node.
+
+const ZNACZNIK = '1r34LbKcu7';
+// Kolejność ma znaczenie przy zapisie (kompresji).
+const SKROTY = [['XyQ', '   '], ['LZ', ' |'], ['Kcl', '| x']];
+
+// --- mieszanie muzyki ---------------------------------------------------------
+
+function blok50(znaki) {
+  const wynik = znaki.slice();
+  const zamien = (i) => { wynik[49 - i] = znaki[i]; wynik[i] = znaki[49 - i]; };
+  for (let i = 0; i < 5; i++) zamien(i);
+  for (let i = 10; i < 24; i++) zamien(i);
+  return wynik;
+}
+
+/** Ta sama operacja koduje i dekoduje. */
+function mieszaj(tekst) {
+  let reszta = Array.from(tekst);
+  let wynik = '';
+  while (reszta.length > 50) {
+    const blok = reszta.slice(0, 50);
+    wynik += (reszta.length - 50 < 2 ? blok : blok50(blok)).join('');
+    reszta = reszta.slice(50);
+  }
+  return wynik + reszta.join('');
+}
+
+// --- link i piosenki ----------------------------------------------------------
+
+function odkoduj(tekst) {
+  try {
+    return decodeURIComponent(tekst);
+  } catch {
+    throw new Error('Uszkodzony link iReal: błędne kodowanie znaków %.');
+  }
+}
+
+function piosenkaZPol(pola) {
+  if (pola.length < 7 || !pola[6].startsWith(ZNACZNIK)) {
+    throw new Error('Nie rozpoznaję układu linku iReal (brak muzyki w siódmym polu).');
+  }
+  const muzyka = mieszaj(pola[6].slice(ZNACZNIK.length));
+  if (!muzyka) throw new Error('Chart jest pusty.');
+  return { pola, iMuzyka: 6, muzyka };
+}
+
+/** tekst: cały HTML z eksportu albo sam link irealb://… → Piosenka[] */
+function wczytaj(tekst) {
+  if (typeof tekst !== 'string' || !tekst.trim()) throw new Error('Pusty plik albo pusty schowek.');
+  const link = tekst.match(/irealb:\/\/([^"'<>]+)/);
+  if (!link) {
+    if (tekst.includes('irealbook://')) throw new Error('To stary format irealbook:// – wyeksportuj chart ponownie z iReal Pro.');
+    throw new Error('Nie znalazłem linku irealb:// w tym pliku.');
+  }
+  const pola = odkoduj(link[1].trim()).split('=');
+  if (pola.length <= 10) return [piosenkaZPol(pola)];
+
+  // Playlista: piosenka(10 pól) === piosenka === … === nazwa listy
+  const piosenki = [];
+  let i = 0;
+  while (pola.length - i >= 10) {
+    piosenki.push(piosenkaZPol(pola.slice(i, i + 10)));
+    i += 10;
+    if (i === pola.length) return piosenki;
+    if (pola[i] !== '' || pola[i + 1] !== '') break;
+    i += 2;
+  }
+  if (piosenki.length && pola.length - i === 1) return piosenki;
+  throw new Error('Nie rozpoznaję układu listy chartów w linku.');
+}
+
+function opis(piosenka) {
+  const p = piosenka.pola;
+  const i = piosenka.iMuzyka;
+  const liczba = (t) => (/^\d+$/.test(t ?? '') ? Number(t) : null);
+  let stylGrania = (p[i + 1] ?? '').trim();
+  let mnoznik = 1;
+  const dopisek = stylGrania.match(/(^|\s)(0?\.5|2)x$/);
+  if (dopisek) {
+    mnoznik = Number(dopisek[2]);
+    stylGrania = stylGrania.slice(0, dopisek.index).trim();
+  }
+  return {
+    tytul: p[0],
+    kompozytor: p[1],
+    stylChartu: p[3],
+    tonacja: p[4],
+    transpozycja: liczba(p[5]),
+    stylGrania,
+    tempo: liczba(p[i + 2]),
+    powtorzenia: liczba(p[i + 3]),
+    mnoznik,
+  };
+}
+
+// --- zapis --------------------------------------------------------------------
+
+const procenty = (tekst) => Array.from(tekst, (z) => (/[A-Za-z0-9=]/.test(z) ? z
+  : Array.from(new TextEncoder().encode(z), (b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join(''))).join('');
+
+const html = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** iReal zapisuje „Nazwisko Imię”, a pokazuje „Imię Nazwisko”. */
+function wyswietlanyKompozytor(k) {
+  const slowa = k.trim().split(/\s+/);
+  return slowa.length === 2 ? `${slowa[1]} ${slowa[0]}` : k;
+}
+
+function strona(link, tytul, kompozytor) {
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>iReal Pro</title>
+      <style type="text/css">
+         .help {
+         font-size: small;
+         color: #999999;
+         }
+         .metadata {
+         font-size: x-small;
+         color: #666666;
+         }
+      </style>
+   </head>
+   <body style="color: rgb(230, 227, 218); background-color: rgb(27, 39, 48); font-family: Helvetica,Arial,sans-serif;" alink="#b2e0ff" link="#94d5ff" vlink="#b2e0ff">
+      <br/><br/>
+      <h3><a href="${link}">${html(tytul)}</a> - ${html(wyswietlanyKompozytor(kompozytor))}<br/></h3><br/>
+      <p></p><br/>
+      <br/>Made with iReal Pro
+      <a href="https://www.irealpro.com"><img src="https://forums.irealpro.com/ireal-pro-logo-50.png" width="25" height="25" hspace="10" alt=""/></a>
+      <br/><br/><span class="help">- iOS: tap Share/Export and choose iReal Pro.<br />- Mac: drag the .html file on the iReal Pro App icon in the dock.</span><br/>
+   </body>
+</html>
+`;
+}
+
+/** → { link, html }. Pola, których nie podano, zostają jak w pliku. */
+function zapisz(piosenka, zmiany = {}) {
+  const pola = piosenka.pola.slice();
+  const i = piosenka.iMuzyka;
+  const { muzyka, tytul, kompozytor, transpozycja, stylGrania, tonacja } = zmiany;
+  for (const [nazwa, t] of Object.entries({ tytul, kompozytor, stylGrania, tonacja })) {
+    if (t !== undefined && (typeof t !== 'string' || t.includes('='))) {
+      throw new Error(`Pole „${nazwa}” musi być tekstem bez znaku „=”.`);
+    }
+  }
+  if (muzyka !== undefined) {
+    if (typeof muzyka !== 'string' || !muzyka || muzyka.includes('=')) throw new Error('Muzyka jest pusta albo zawiera znak „=”.');
+    pola[i] = ZNACZNIK + mieszaj(muzyka);
+  }
+  if (tytul !== undefined) pola[0] = tytul;
+  if (kompozytor !== undefined) pola[1] = kompozytor;
+  if (transpozycja !== undefined) {
+    const t = transpozycja === null ? '' : String(transpozycja);
+    if (!/^(|\d|1[01])$/.test(t)) throw new Error('Transpozycja musi być liczbą 0–11 albo pusta.');
+    pola[5] = t;
+  }
+  if (stylGrania !== undefined) pola[i + 1] = stylGrania;
+  if (tonacja !== undefined) pola[4] = tonacja;
+  const link = 'irealb://' + procenty(pola.join('='));
+  return { link, html: strona(link, pola[0], pola[1]) };
+}
+
+// --- takty --------------------------------------------------------------------
+
+const AKORD = String.raw`(?:[A-G][b#]?|W)(?:sus|add|alt|[0-9^+\-ohb#])*(?:\*[^*]*\*(?:sus|add|alt|[0-9^+\-ohb#])*)?(?:/[A-G][b#]?)?`;
+// Grupy: komentarz, alternatywny akord, metrum, oznaczenie, kreska, kratka
+const TOKEN = new RegExp(
+  String.raw`(<[^>]*>)|(\([^)]*\))|(T\d\d)|(\*[A-Za-z]|N\d|[SQfslYU,])|([|\[\]{}Z])|(${AKORD}|[xrnp ])`, 'y');
+
+const poza = (tekst, fn) => tekst.split(/(<[^>]*>)/).map((c, i) => (i % 2 ? c : fn(c))).join('');
+const rozwin = (m) => poza(m, (c) => SKROTY.reduce((s, [skrot, pelny]) => s.replaceAll(skrot, pelny), c));
+const zwin = (m) => poza(m, (c) => SKROTY.reduce((s, [skrot, pelny]) => s.replaceAll(pelny, skrot), c));
+
+const nowyTakt = () => ({ lewa: '', prawa: '', metrum: null, kratki: [], dodatki: [], wypelniacz: false });
+const PODWOJNE = ['[', ']', '}', 'Z'];
+
+function rozbierz(muzyka) {
+  const tekst = rozwin(muzyka);
+  const takty = [];
+  let t = nowyTakt();
+
+  const zamknij = (prawa) => {
+    t.prawa = prawa;
+    const poprzednia = takty.at(-1)?.prawa;
+    t.wypelniacz = PODWOJNE.includes(poprzednia) && t.metrum === null && t.kratki.length > 0
+      && t.kratki.every((k) => k === ' ') && t.dodatki.every((d) => d.tekst === 'Y')
+      && (prawa === '' || prawa === '[');
+    takty.push(t);
+    t = nowyTakt();
+  };
+  // Puste kratki po podwójnej kresce, przed otwierającą „[” albo „{”.
+  const samWypelniacz = () => PODWOJNE.includes(takty.at(-1)?.prawa) && t.lewa === '' && t.metrum === null
+    && t.kratki.length > 0 && t.kratki.every((k) => k === ' ');
+
+  TOKEN.lastIndex = 0;
+  while (TOKEN.lastIndex < tekst.length) {
+    const od = TOKEN.lastIndex;
+    const m = TOKEN.exec(tekst);
+    if (!m) throw new Error(`Nie rozumiem zapisu w charcie przy „${tekst.slice(od, od + 12)}”.`);
+    const [, komentarz, alternatywny, metrum, znak, kreska, kratka] = m;
+    if (kratka !== undefined) {
+      t.kratki.push(kratka);
+    } else if (metrum) {
+      if (t.metrum !== null || t.kratki.length) throw new Error(`Metrum ${metrum} w środku taktu – nie obsługuję.`);
+      t.metrum = metrum;
+      // ile oznaczeń stało przed metrum (np. „*A” w „[*AT44”)
+      const przed = t.dodatki.filter((d) => d.przed === 0).length;
+      if (przed) t.dodatkiPrzedMetrum = przed;
+    } else if (kreska) {
+      const otwiera = kreska === '{' || kreska === '[';
+      if (t.kratki.length && otwiera && samWypelniacz()) zamknij('');
+      if (!t.kratki.length && !t.lewa) {
+        if (t.metrum !== null) t.metrumPrzedKreska = true;
+        t.dodatki.forEach((d) => { d.przed = -1; });
+        t.lewa = kreska;
+      } else if (kreska === '{') {
+        zamknij('');
+        t.lewa = kreska;
+      } else {
+        zamknij(kreska);
+      }
+    } else {
+      t.dodatki.push({ przed: t.kratki.length, tekst: komentarz ?? alternatywny ?? znak });
+    }
+  }
+  if (t.lewa || t.kratki.length || t.dodatki.length || t.metrum !== null) zamknij('');
+  return takty;
+}
+
+function zloz(takty) {
+  let wynik = '';
+  for (const t of takty) {
+    const na = (i) => t.dodatki.filter((d) => d.przed === i).map((d) => d.tekst);
+    const zMetrum = (lista) => {
+      if (t.metrum) lista.splice(t.dodatkiPrzedMetrum ?? 0, 0, t.metrum);
+      return lista;
+    };
+    wynik += (t.metrumPrzedKreska ? zMetrum(na(-1)) : na(-1)).join('') + t.lewa;
+    for (let i = 0; i <= t.kratki.length; i++) {
+      const tu = i === 0 && !t.metrumPrzedKreska ? zMetrum(na(i)) : na(i);
+      wynik += tu.join('') + (t.kratki[i] ?? '');
+    }
+    wynik += t.prawa;
+  }
+  return zwin(wynik);
+}
+
+return { wczytaj, opis, zapisz, rozbierz, zloz };
+})();
+const M_transpozycja = (() => {
+// Transpozycja frazy i pisownia akordów (zadanie B2; Kontrakt: tablica, zasady: plan §3).
+// Czytane i zmieniane są tylko pryma i bas po ukośniku; dopisek akordu przechodzi bez zmian.
+
+const LITERY = 'CDEFGAB';
+const NATURALNE = [0, 2, 4, 5, 7, 9, 11];
+const Z_BEMOLAMI = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const Z_KRZYZYKAMI = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const DOZWOLONE = new Set([...Z_BEMOLAMI, ...Z_KRZYZYKAMI]);
+const ZNAKI = { '': 0, b: -1, '♭': -1, '#': 1, '♯': 1 };
+
+const mod = (a, n) => ((a % n) + n) % n;
+
+function pc(nazwa) {
+  const m = /^([A-G])([b#♭♯]?)$/.exec(nazwa);
+  if (!m) throw new Error(`Nieznany dźwięk: „${nazwa}”`);
+  return mod(NATURALNE[LITERY.indexOf(m[1])] + ZNAKI[m[2]], 12);
+}
+
+// Przechodzi po wszystkich prymach i basach w kratce; zamien(nazwa) zwraca nową nazwę.
+function mapujKratke(kratka, zamien) {
+  // Nawias z wielką literą na początku to akord alternatywny; inny nawias, np. (b9), to dopisek.
+  const [, glowny, alternatywny] = /^(.*?)(?:\(([A-GW][^()]*)\))?$/s.exec(kratka);
+  let wynik = glowny
+    .replace(/^[A-G][b#]?/, zamien)
+    .replace(/^([A-GW].*\/)([A-G][b#]?)(\s*)$/s, (_, przed, bas, po) => przed + zamien(bas) + po);
+  if (alternatywny !== undefined) {
+    wynik += `(${alternatywny.split(' ').map((a) => mapujKratke(a, zamien)).join(' ')})`;
+  }
+  return wynik;
+}
+
+// Zapis frazy przesuniętej o `stopnie` liter i `polTony` półtonów.
+function zapisInterwalem(nazwy, polTony, stopnie) {
+  let zastepcze = 0; // ile dźwięków wymagałoby C♭, F♭, E♯, B♯ albo podwójnego znaku
+  const nowe = nazwy.map((nazwa) => {
+    const litera = mod(LITERY.indexOf(nazwa[0]) + stopnie, 7);
+    const dzwiek = mod(pc(nazwa) + polTony, 12);
+    const znak = mod(dzwiek - NATURALNE[litera] + 6, 12) - 6;
+    const zapis = LITERY[litera] + (znak === 0 ? '' : znak === 1 ? '#' : znak === -1 ? 'b' : '?');
+    if (DOZWOLONE.has(zapis)) return zapis;
+    zastepcze += 1;
+    return (znak < 0 ? Z_BEMOLAMI : Z_KRZYZYKAMI)[dzwiek];
+  });
+  return { nowe, zastepcze, znaki: nowe.filter((n) => n.length > 1).length };
+}
+
+function wybierzZapis(nazwy, polTony, remis) {
+  const kandydaci = [];
+  for (let stopnie = 0; stopnie < 7; stopnie += 1) {
+    // odchylenie od interwału wielkiego/czystego; ujemne = strona bemolowa
+    const odchylenie = mod(polTony - NATURALNE[stopnie] + 6, 12) - 6;
+    if (Math.abs(odchylenie) <= 1) {
+      kandydaci.push({ odchylenie, ...zapisInterwalem(nazwy, polTony, stopnie) });
+    }
+  }
+  const strona = remis === '#' ? -1 : 1;
+  kandydaci.sort((a, b) =>
+    a.zastepcze - b.zastepcze || a.znaki - b.znaki || strona * (a.odchylenie - b.odchylenie));
+  return kandydaci[0].nowe;
+}
+
+function transponujFraze(kratki, polTony, opcje = {}) {
+  const { remis = 'b', wymus = null } = opcje;
+  const przesuniecie = mod(polTony, 12);
+  if (przesuniecie === 0) return [...kratki];
+
+  const nazwy = [];
+  for (const k of kratki) mapujKratke(k, (n) => { nazwy.push(n); return n; });
+
+  let nowe;
+  if (wymus) {
+    const tabela = wymus === '#' ? Z_KRZYZYKAMI : Z_BEMOLAMI;
+    nowe = nazwy.map((n) => tabela[mod(pc(n) + przesuniecie, 12)]);
+  } else {
+    nowe = wybierzZapis(nazwy, przesuniecie, remis);
+  }
+  let i = 0;
+  return kratki.map((k) => mapujKratke(k, () => nowe[i++]));
+}
+
+// Etykieta: pryma pierwszego akordu podanej frazy (już przetransponowanej), w zapisie 'b' / '#'.
+function nazwaTonacji(kratki) {
+  for (const k of kratki) {
+    const m = /^[A-G][b#]?/.exec(k);
+    if (m) return m[0];
+  }
+  return '';
+}
+
+return { pc, transponujFraze, nazwaTonacji };
+})();
+const M_ksztalty = (() => {
+// Kształty na kole kwintowym: kolejności 12 tonacji.
+// Dźwięk = liczba: C = 0, D♭ = 1 … B = 11. Zero zależności.
+
+const MALE_TERCJE = [1, 2, 4, 5, 7, 8, 10, 11];   // bez 0, małej tercji (3, 9) i trytonu (6)
+const WIELKIE_I_CALE_TONY = [1, 3, 5, 7, 9, 11];  // tylko nieparzyste
+const TRYTONY = [1, 5, 7, 11];                    // pół tonu, kwarta, kwinta
+
+const KSZTALTY = [
+  { id: 'A1', nazwa: 'Kwinty w prawo', krok: 7, wGrupie: 12, grup: 1, dodatkowy: false },
+  { id: 'A2', nazwa: 'Kwinty w lewo', krok: 5, wGrupie: 12, grup: 1, dodatkowy: false },
+  { id: 'B↑', nazwa: 'Małe tercje w górę', krok: 3, wGrupie: 4, grup: 3, dodatkowy: false },
+  { id: 'B↓', nazwa: 'Małe tercje w dół', krok: 9, wGrupie: 4, grup: 3, dodatkowy: false },
+  { id: 'C↑', nazwa: 'Wielkie tercje w górę', krok: 4, wGrupie: 3, grup: 4, dodatkowy: false },
+  { id: 'C↓', nazwa: 'Wielkie tercje w dół', krok: 8, wGrupie: 3, grup: 4, dodatkowy: false },
+  { id: 'D1', nazwa: 'Chromatycznie w górę', krok: 1, wGrupie: 12, grup: 1, dodatkowy: true },
+  { id: 'D2', nazwa: 'Chromatycznie w dół', krok: 11, wGrupie: 12, grup: 1, dodatkowy: true },
+  { id: 'E↑', nazwa: 'Całe tony w górę', krok: 2, wGrupie: 6, grup: 2, dodatkowy: true },
+  { id: 'E↓', nazwa: 'Całe tony w dół', krok: 10, wGrupie: 6, grup: 2, dodatkowy: true },
+  { id: 'F', nazwa: 'Trytony', krok: 6, wGrupie: 2, grup: 6, dodatkowy: true },
+];
+
+const mod12 = (n) => ((n % 12) + 12) % 12;
+
+function opisKroku(krok) {
+  const k = KSZTALTY.find((s) => s.krok === mod12(krok));
+  if (!k) throw new Error(`Nieznany krok kształtu: ${krok}`);
+  return k;
+}
+
+function przejscia(krok) {
+  const k = mod12(krok);
+  if (MALE_TERCJE_KROKI.includes(k)) return [...MALE_TERCJE];
+  if (WIELKIE_KROKI.includes(k)) return [...WIELKIE_I_CALE_TONY];
+  if (k === 6) return [...TRYTONY];
+  if ([1, 5, 7, 11].includes(k)) return []; // jedna grupa, brak przejścia
+  throw new Error(`Nieznany krok kształtu: ${krok}`);
+}
+
+const MALE_TERCJE_KROKI = [3, 9];
+const WIELKIE_KROKI = [2, 4, 8, 10];
+
+function kolejnosc({ krok, przejscie = 0, start = 0 }) {
+  const k = opisKroku(krok);
+  const p = mod12(przejscie);
+  if (k.grup > 1 && !przejscia(k.krok).includes(p)) {
+    throw new Error(`Niedozwolone przejście ${przejscie} dla kroku ${k.krok}`);
+  }
+  const wynik = [];
+  for (let g = 0; g < k.grup; g++) {
+    const poczatek = mod12(start + g * p);
+    for (let j = 0; j < k.wGrupie; j++) {
+      wynik.push(mod12(poczatek + j * k.krok));
+    }
+  }
+  if (new Set(wynik).size !== 12) {
+    throw new Error('Kolejność nie zawiera 12 różnych tonacji');
+  }
+  return wynik;
+}
+
+// C na górze, kwinty w prawo (clockwise): pozycja = dźwięk × 7 mod 12.
+function pozycjaNaKole(dzwiek) {
+  return (mod12(dzwiek) * 7) % 12;
+}
+
+// Pozycje na kole wierzchołków każdej grupy kształtu (wierzchołki kształtu do rysowania).
+// Trzeci argument (przejście) to rozszerzenie kontraktu: bez niego grupy nie mają
+// określonych startów; domyślnie 1 (pół tonu wyżej), dla grup 1-grupowych bez znaczenia.
+function wierzcholki(idKsztaltu, start = 0, przejscie = 1) {
+  const k = KSZTALTY.find((s) => s.id === idKsztaltu);
+  if (!k) throw new Error(`Nieznany kształt: ${idKsztaltu}`);
+  const lista = kolejnosc({
+    krok: k.krok,
+    przejscie: k.grup > 1 ? przejscie : 0,
+    start,
+  });
+  const grupy = [];
+  for (let g = 0; g < k.grup; g++) {
+    grupy.push(lista.slice(g * k.wGrupie, (g + 1) * k.wGrupie).map(pozycjaNaKole));
+  }
+  return grupy;
+}
+
+/** Losowa kolejność (autor 30.12): przesunięcia od tonacji startowej – 0 na początku, potem 1–11 potasowane. */
+function losowaKolejnosc(los = Math.random) {
+  const reszta = Array.from({ length: 11 }, (_, i) => i + 1);
+  for (let i = reszta.length - 1; i > 0; i--) {
+    const j = Math.floor(los() * (i + 1));
+    [reszta[i], reszta[j]] = [reszta[j], reszta[i]];
+  }
+  return [0, ...reszta];
+}
+
+return { KSZTALTY, przejscia, kolejnosc, pozycjaNaKole, wierzcholki, losowaKolejnosc };
+})();
+const M_takty = (() => {
+// Takty frazy: wybór z charta, x½ / x2, układanie kratek w takcie (zadanie S; plan §4).
+// „Takt logiczny” = { metrum, powt, zd: [{ poz, t }], alt: [{ poz, tekst }], zrodlo, znaki }
+// poz = miejsce w takcie (0 = „1”, 0.5 = „3” w 4/4); zrodlo = oryginalne kratki (kopiowane znak w znak).
+
+const { rozbierz } = M_format;
+
+class Blad extends Error {}
+
+/** Takty charta bez wypełniaczy. Po tej liście liczy się `zaznaczenie` (od 0, włącznie). */
+function taktyChartu(muzyka) {
+  return rozbierz(muzyka).filter((t) => !t.wypelniacz && t.kratki.length);
+}
+
+const POZA_FRAZA = [
+  [/^N\d$/, 'wolta (1., 2.)'], [/^Q$/, 'koda'], [/^S$/, 'segno'],
+  [/^<.*(D\.\s?C\.|D\.\s?S\.|Fine).*>$/i, 'D.C. / D.S. / Fine'],
+];
+
+function przeszkody(t) {
+  const lista = [];
+  if (t.lewa === '{' || t.prawa === '}') lista.push('powtórka { }');
+  for (const d of t.dodatki) {
+    const p = POZA_FRAZA.find(([re]) => re.test(d.tekst));
+    if (p) lista.push(p[1]);
+  }
+  return lista;
+}
+
+const jestPowtorzeniem = (kratki) => kratki.includes('x') && kratki.every((k) => k === 'x' || k === ' ');
+
+/** Zaznaczone takty jako takty logiczne; błąd, gdy czegoś nie da się przenieść. */
+function fraza(muzyka, [od, doo], uwagi = []) {
+  const wszystkie = taktyChartu(muzyka);
+  if (!Number.isInteger(od) || !Number.isInteger(doo) || od < 0 || doo < od || doo >= wszystkie.length) {
+    throw new Blad(`Złe zaznaczenie – chart ma ${wszystkie.length} taktów.`);
+  }
+  let metrum = 'T44';
+  const wynik = [];
+  const pominiete = new Set();
+  wszystkie.forEach((t, i) => {
+    metrum = t.metrum ?? metrum;
+    const zle = przeszkody(t);
+    if (i < od || i > doo) {
+      zle.forEach((z) => pominiete.add(z));
+      return;
+    }
+    if (zle.length) throw new Blad(`Takt ${i + 1}: ${zle.join(', ')} – odznacz ten takt.`);
+    const n = t.kratki.length;
+    const powt = jestPowtorzeniem(t.kratki);
+    wynik.push({
+      metrum,
+      powt,
+      zrodlo: [...t.kratki],
+      zd: powt ? [] : t.kratki.flatMap((k, j) => (k === ' ' || k === '' ? [] : [{ poz: j / n, t: k }])),
+      alt: t.dodatki.filter((d) => d.tekst.startsWith('('))
+        .map((d) => ({ poz: Math.max(d.przed, 0) / n, przed: d.przed, tekst: d.tekst })),
+      // oznaczenia części i tekst (tylko przy pierwszej tonacji) oraz rozmiar akordów s / l
+      znaki: t.dodatki.filter((d) => /^(\*|<|f$|s$|l$)/.test(d.tekst)),
+    });
+  });
+  if (pominiete.size) uwagi.push(`Poza zaznaczeniem pominięte: ${[...pominiete].join(', ')}.`);
+  if (wynik[0].powt || wynik[0].zrodlo.includes('r')) {
+    throw new Blad('Zaznaczenie zaczyna się znakiem powtórzenia – zaznacz też takt z akordami.');
+  }
+  return wynik;
+}
+
+/** Takt ze znakiem powtórzenia. */
+const powtorzenie = (metrum) => ({ metrum, powt: true, zd: [], alt: [], zrodlo: null, znaki: [] });
+
+/** „r” (powtórz dwa takty) → dwa wypisane takty; potrzebne przed x½ / x2. */
+function rozpiszR(takty) {
+  const w = [...takty];
+  for (let i = 0; i < w.length; i++) {
+    if (!w[i].zrodlo?.includes('r')) continue;
+    if (i < 2 || i + 1 >= w.length) throw new Blad('Znak powtórzenia dwóch taktów sięga poza zaznaczenie – zaznacz cały fragment.');
+    w.splice(i, 2, { ...w[i - 2], znaki: [] }, { ...w[i - 1], znaki: [] });
+    i += 1;
+  }
+  return w;
+}
+
+const cwiartki = (poz, metrum) => (metrum === 'T44' ? Math.min(Math.round(poz * 4), 3) / 4 : poz);
+const jedenNaRaz = (t) => t.zd.length === 0 || (t.zd.length === 1 && t.zd[0].poz === 0);
+
+/** x2: jeden akord → takt + znak powtórzenia; kilka → rozsunięcie (D-7 G7 → D-7 | G7). */
+function razy2(takty) {
+  const wynik = [];
+  let ostatni = null;
+  for (const t of takty) {
+    const tresc = t.powt ? ostatni : t;
+    if (jedenNaRaz(tresc)) {
+      wynik.push(t.powt ? powtorzenie(t.metrum) : t, powtorzenie(t.metrum));
+    } else {
+      const polowa = () => ({ metrum: t.metrum, powt: false, zd: [], alt: [], zrodlo: null, znaki: [] });
+      const dwa = [polowa(), polowa()];
+      for (const [pole, lista] of [['zd', tresc.zd], ['alt', tresc.alt]]) {
+        for (const e of lista) {
+          const p = cwiartki(e.poz, t.metrum) * 2;
+          const k = p < 1 ? 0 : 1;
+          dwa[k][pole].push({ ...e, poz: p - k });
+        }
+      }
+      // druga połowa bez akordu na „1” – trzyma ostatni akord pierwszej
+      if (dwa[1].zd[0]?.poz !== 0 && dwa[0].zd.length) dwa[1].zd.unshift({ poz: 0, t: dwa[0].zd.at(-1).t });
+      dwa[0].znaki = t.znaki;
+      wynik.push(...dwa);
+    }
+    if (!t.powt) ostatni = t;
+  }
+  return wynik;
+}
+
+const tenSam = (a, b) => a.zd.length === 1 && b.zd.length === 1 && a.zd[0].t === b.zd[0].t
+  && a.zd[0].poz === 0 && b.zd[0].poz === 0
+  && a.alt.map((x) => x.tekst).join() === b.alt.map((x) => x.tekst).join();
+
+/** x½: dwa takty w jeden (parzysta liczba taktów na wejściu). */
+function naPol(takty) {
+  if (takty.some((t) => t.metrum !== 'T44')) throw new Blad('x½ działa tylko w metrum 4/4.');
+  const wynik = [];
+  let ostatni = null;
+  let poprzedni = null; // treść poprzedniego taktu wyniku
+  for (let i = 0; i < takty.length; i += 2) {
+    const para = [takty[i], takty[i + 1]];
+    const tresc = para.map((t) => {
+      const r = t.powt ? ostatni : t;
+      if (!t.powt) ostatni = t;
+      return r;
+    });
+    const znaki = [...para[0].znaki, ...para[1].znaki];
+    let nowy;
+    if (tenSam(tresc[0], tresc[1])) {
+      nowy = para[0].powt && para[1].powt && poprzedni && tenSam(poprzedni, tresc[0])
+        ? powtorzenie('T44')
+        : { metrum: 'T44', powt: false, zd: tresc[0].zd, alt: tresc[0].alt, zrodlo: null };
+      nowy.znaki = znaki;
+    } else {
+      const zloz = (pole) => tresc.flatMap((t, k) => t[pole].map((e) => ({ ...e, poz: cwiartki(e.poz, 'T44') / 2 + k / 2 })));
+      nowy = { metrum: 'T44', powt: false, zd: zloz('zd'), alt: zloz('alt'), zrodlo: null, znaki };
+      if (nowy.zd.length > 4) throw new Blad('x½ niemożliwe: po złączeniu wychodzi więcej niż 4 akordy w takcie.');
+      if (nowy.zd.some((e) => e.poz !== 0 && e.poz !== 0.5)) {
+        throw new Blad('x½ niemożliwe: akord wypadłby na „2” lub „4” taktu.');
+      }
+    }
+    wynik.push(nowy);
+    if (!nowy.powt) poprzedni = nowy;
+  }
+  return wynik;
+}
+
+const X = { 4: [' ', 'x', ' ', ' '], 2: ['x', ' '], 1: ['x'] };
+
+/** Takt logiczny → { kratki, dodatki } o szerokości w kratek. */
+function uloz(t, w, pierwszaTonacja) {
+  const znaki = t.znaki.filter((d) => pierwszaTonacja || !/^[*<]/.test(d.tekst));
+  if (t.zrodlo && t.zrodlo.length === w) {
+    return {
+      kratki: [...t.zrodlo],
+      dodatki: [...znaki, ...t.alt.map((a) => ({ przed: a.przed, tekst: a.tekst }))].map((d) => ({ ...d })),
+    };
+  }
+  const kratki = t.powt ? [...X[w]] : Array(w).fill(' ');
+  if (t.zd.length > w) throw new Blad(`Takt z ${t.zd.length} akordami nie mieści się w ${w} ${w === 1 ? 'kratce' : 'kratkach'} – ustaw szersze takty.`);
+  let wolna = 0;
+  const miejsca = t.zd.map((e, i) => {
+    const m = Math.max(wolna, Math.min(Math.round(e.poz * w), w - (t.zd.length - i)));
+    wolna = m + 1;
+    kratki[m] = e.t;
+    return m;
+  });
+  const dodatki = znaki.filter((d) => /^[*<f]/.test(d.tekst))
+    .map((d) => ({ przed: d.tekst.startsWith('*') ? -1 : 0, tekst: d.tekst }));
+  for (const a of t.alt) {
+    const i = t.zd.findLastIndex((e) => e.poz <= a.poz + 1e-9);
+    dodatki.push({ przed: miejsca[i] ?? 0, tekst: a.tekst });
+  }
+  return { kratki, dodatki };
+}
+
+return { Blad, taktyChartu, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz };
+})();
+const M_silnik = (() => {
+// Silnik: piosenka + ustawienia → chart z 12 tonacjami (zadanie S; Kontrakt na tablicy).
+
+const { wczytaj, opis, zapisz, zloz } = M_format;
+const { pc, transponujFraze, nazwaTonacji } = M_transpozycja;
+const { KSZTALTY, kolejnosc } = M_ksztalty;
+const { Blad, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz } = M_takty;
+
+const KOMPOZYTOR = 'Kuzak Antoni';
+const LIMIT = 192;
+const W_LINII = 16;
+
+const DOMYSLNE = {
+  dlugosc: 2, mnoznik: 1, ksztalt: { krok: 5, przejscie: 0 }, remis: 'b', pisownia: {},
+  szerokosc: 'auto', wyzerujTranspozycje: false, przeniesMnoznik: false, obrot: 0,
+};
+
+// nazwy pola tonacji w iRealu
+const DUR = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const MOLL = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
+const PRYMA = /^[A-G][b#]?/;
+
+/** Wszystkie tonacje naraz o ten sam interwał: kratki i akordy alternatywne razem. */
+function transponuj(takty, polTony, opcje) {
+  // przed x½ / x2, więc o pisowni decydują tylko akordy zapisane we frazie
+  const napisy = takty.flatMap((t) => [...(t.zrodlo ?? []), ...t.alt.map((a) => a.tekst)]);
+  const nowe = transponujFraze(napisy, polTony, opcje);
+  let i = 0;
+  return takty.map((t) => {
+    const zrodlo = t.zrodlo && t.zrodlo.map(() => nowe[i++]);
+    const alt = t.alt.map((a) => ({ ...a, tekst: nowe[i++] }));
+    const zd = t.zd.map((e) => ({ ...e, t: zrodlo[Math.round(e.poz * zrodlo.length)] }));
+    return { ...t, zrodlo, alt, zd };
+  });
+}
+
+/** Akord „toniki” do podpisu: zgodny z polem tonacji pliku, inaczej pierwszy (plan §3.6). */
+function tonika(takty, tonacja) {
+  const akordy = takty.flatMap((t) => t.zd.map((e) => e.t)).filter((a) => PRYMA.test(a));
+  if (!akordy.length) throw new Blad('W zaznaczonych taktach nie ma akordów.');
+  const klucz = PRYMA.exec(tonacja ?? '')?.[0];
+  const nr = klucz ? akordy.findIndex((a) => pc(PRYMA.exec(a)[0]) === pc(klucz)) : -1;
+  return { nr: Math.max(nr, 0), dzwiek: pc(PRYMA.exec(akordy[Math.max(nr, 0)])[0]) };
+}
+
+const akordyTaktow = (takty) => takty.flatMap((t) => t.zd.map((e) => e.t)).filter((a) => PRYMA.test(a));
+
+function szerokoscTaktu(zadana, bloki) {
+  const takty = bloki.flatMap((b) => b.takty);
+  const ile = takty.length;
+  const akordow = Math.max(...takty.map((t) => t.zd.length));
+  if (zadana !== 'auto') {
+    if (![4, 2, 1].includes(zadana)) throw new Blad('Szerokość taktu to 4, 2, 1 albo auto.');
+    return zadana;
+  }
+  const w = ile <= 48 ? 4 : ile <= 96 ? 2 : 1;
+  if (ile > LIMIT || (w < 4 && akordow > w)) {
+    throw new Blad(`Nie zmieści się: ${ile} taktów (do ${akordow} akordów w takcie) przekracza limit ${LIMIT} kratek. Skróć frazę.`);
+  }
+  return w;
+}
+
+/**
+ * Linie po 16 kratek. Grupa kształtu zaczyna nową linię i kończy się podwójną kreską;
+ * niepełna linia: podwójna kreska, puste kratki, podwójna kreska (zasada autora).
+ */
+function ulozChart(bloki, w, tonacjiWGrupie, zmienneMetrum) {
+  const wLinii = W_LINII / w;
+  const takty = [];
+  let kolumna = 0;
+  let metrum = null;
+  let ostatni = null;
+  let poDlugim = false;
+  const nowaLinia = () => {
+    if (!kolumna) return;
+    ostatni.prawa = '[';
+    takty.push({
+      lewa: '', prawa: '', metrum: null, kratki: Array((wLinii - kolumna) * w).fill(' '), dodatki: [], wypelniacz: true,
+    });
+    kolumna = 0;
+  };
+  bloki.forEach((blok, i) => {
+    const nowaGrupa = i === 0 || blok.pierwsza % tonacjiWGrupie === 0;
+    const dlugi = blok.takty.length > wLinii;
+    if ((nowaGrupa && i > 0) || dlugi || poDlugim || kolumna + blok.takty.length > wLinii) nowaLinia();
+    if (nowaGrupa && i > 0 && ostatni.prawa === '|') ostatni.prawa = ']';
+    poDlugim = dlugi;
+    blok.takty.forEach((t, j) => {
+      const { kratki, dodatki } = uloz(t, w, blok.pierwsza === 0);
+      const poPodwojnej = !ostatni || ostatni.prawa !== '|';
+      ostatni = {
+        lewa: poPodwojnej || (j === 0 && nowaGrupa) ? '[' : '',
+        prawa: '|',
+        // metrum przy zmianie; we frazie o zmiennym metrum także na początku każdej tonacji
+        metrum: t.metrum !== metrum || (zmienneMetrum && j === 0) ? t.metrum : null,
+        kratki,
+        dodatki,
+        wypelniacz: false,
+      };
+      metrum = t.metrum;
+      takty.push(ostatni);
+      kolumna = (kolumna + 1) % wLinii;
+    });
+  });
+  ostatni.prawa = 'Z';
+  const kratek = takty.reduce((s, t) => s + t.kratki.length, 0);
+  // spacja po „Z”, jak w eksporcie iReala – nie liczy się do limitu
+  takty.push({ lewa: '', prawa: '', metrum: null, kratki: [' '], dodatki: [], wypelniacz: true });
+  return { takty, kratek };
+}
+
+function licz(piosenka, u, wynik) {
+  const { uwagi } = wynik;
+  const info = opis(piosenka);
+
+  let wzor = fraza(piosenka.muzyka, u.zaznaczenie ?? [0, 0], uwagi);
+  if (!Number.isInteger(u.dlugosc) || u.dlugosc < 1 || u.dlugosc > 8) throw new Blad('Długość frazy to 1–8 taktów.');
+  while (wzor.length < u.dlugosc) wzor.push(powtorzenie(wzor.at(-1).metrum));
+
+  if (![0.5, 1, 2].includes(u.mnoznik)) throw new Blad('Mnożnik to 0.5, 1 albo 2.');
+  let razem = u.mnoznik;
+  if (info.mnoznik !== 1) {
+    const dopisek = info.mnoznik === 2 ? '2x' : '.5x';
+    if (u.przeniesMnoznik) {
+      razem *= info.mnoznik;
+      uwagi.push(`Mnożnik „${dopisek}” z pliku przeniesiony do taktów.`);
+    } else {
+      uwagi.push(`W pliku jest mnożnik „${dopisek}” – iReal zastosuje go dodatkowo. Można go przenieść do taktów.`);
+    }
+  }
+  if (razem !== 1) wzor = rozpiszR(wzor);
+  let polowek = razem < 1 ? Math.round(-Math.log2(razem)) : 0;
+
+  // ksztalt.losowa = własna kolejność: 12 różnych przesunięć od tonacji startowej, pierwsze 0
+  const { krok, przejscie = 0, losowa } = u.ksztalt;
+  const toni = tonika(wzor, info.tonacja);
+  let dzwieki;
+  try {
+    if (losowa) {
+      const dobra = losowa.length === 12 && losowa[0] === 0 && new Set(losowa).size === 12
+        && losowa.every((p) => Number.isInteger(p) && p >= 0 && p < 12);
+      if (!dobra) throw new Error('Losowa kolejność musi zawierać 12 różnych tonacji.');
+      dzwieki = losowa.map((p) => (toni.dzwiek + p) % 12);
+    } else {
+      dzwieki = kolejnosc({ krok, przejscie, start: toni.dzwiek });
+    }
+  } catch (e) {
+    throw new Blad(e.message);
+  }
+  // obrót koła (autor 30.12): cały chart o tyle półtonów od tonacji z pliku
+  if (!Number.isInteger(u.obrot) || u.obrot < 0 || u.obrot > 11) throw new Blad('Obrót to 0–11 półtonów.');
+  dzwieki = dzwieki.map((d) => (d + u.obrot) % 12);
+  const tonacje = dzwieki.map((dzwiek, nr) => {
+    let takty = transponuj(wzor, dzwiek - toni.dzwiek, { remis: u.remis, wymus: u.pisownia?.[nr] ?? null });
+    wynik.tonacje.push({ dzwiek, nazwa: nazwaTonacji([akordyTaktow(takty)[toni.nr]]) });
+    for (let m = razem; m > 1; m /= 2) takty = razy2(takty);
+    return takty;
+  });
+
+  // blok = najmniejsza liczba tonacji kończąca się na kresce (przy x½ i nieparzystej frazie: 2)
+  let naBlok = 1;
+  let dlugosc = tonacje[0].length;
+  for (let p = 0; p < polowek; p++) {
+    if (dlugosc % 2) { naBlok *= 2; dlugosc *= 2; }
+    dlugosc /= 2;
+  }
+  if (naBlok > 1) uwagi.push('Tonacja zmienia się w połowie taktu (x½ przy nieparzystej liczbie taktów).');
+
+  const zmienneMetrum = new Set(wzor.map((t) => t.metrum)).size > 1;
+  const bloki = [];
+  for (let nr = 0; nr < 12; nr += naBlok) {
+    let takty = tonacje.slice(nr, nr + naBlok).flat();
+    for (let p = 0; p < polowek; p++) takty = naPol(takty);
+    bloki.push({ pierwsza: nr, takty });
+  }
+
+  const ksztalt = losowa ? null : KSZTALTY.find((k) => k.krok === ((krok % 12) + 12) % 12);
+  let wGrupie = 12;
+  if (ksztalt?.grup > 1) {
+    wGrupie = ksztalt.wGrupie;
+    while (wGrupie % naBlok) wGrupie += ksztalt.wGrupie;
+    if (wGrupie !== ksztalt.wGrupie) uwagi.push('Grupy zmieniają się w połowie taktu – podwójna kreska tylko tam, gdzie się da.');
+  }
+
+  const w = szerokoscTaktu(u.szerokosc, bloki);
+  const { takty, kratek } = ulozChart(bloki, w, wGrupie, zmienneMetrum);
+  wynik.kratek = kratek;
+  if (kratek > LIMIT) {
+    throw new Blad(`Chart ma ${kratek} kratek, limit iReala to ${LIMIT}. Ustaw węższe takty albo skróć frazę.`);
+  }
+
+  if (info.transpozycja !== null && !u.wyzerujTranspozycje) {
+    uwagi.push(`W pliku ustawiona transpozycja odtwarzacza (pole ${info.transpozycja}) – zostaje.`);
+  }
+  const muzyka = zloz(takty);
+  const zmiany = { muzyka, kompozytor: KOMPOZYTOR };
+  if (u.tytul) zmiany.tytul = u.tytul;
+  const klucz = PRYMA.exec(info.tonacja ?? '')?.[0];
+  if (u.obrot && klucz) {
+    const reszta = info.tonacja.slice(klucz.length);
+    zmiany.tonacja = (reszta.startsWith('-') ? MOLL : DUR)[(pc(klucz) + u.obrot) % 12] + reszta;
+  }
+  if (u.wyzerujTranspozycje) zmiany.transpozycja = null;
+  if (u.przeniesMnoznik && info.mnoznik !== 1) zmiany.stylGrania = info.stylGrania;
+  [wynik.piosenka] = wczytaj(zapisz(piosenka, zmiany).link);
+  wynik.muzyka = muzyka;
+  wynik.takty = takty;
+}
+
+/**
+ * → { piosenka, muzyka, takty, tonacje, kratek, uwagi, bledy }
+ * Przy błędzie: bledy niepuste, piosenka = null. Plik wyjściowy: zapisz(wynik.piosenka).
+ */
+function zrob(piosenka, ustawienia = {}) {
+  const u = { ...DOMYSLNE, ...ustawienia };
+  const wynik = { piosenka: null, muzyka: '', takty: [], tonacje: [], kratek: 0, uwagi: [], bledy: [] };
+  try {
+    licz(piosenka, u, wynik);
+  } catch (e) {
+    if (!(e instanceof Blad) && e.constructor !== Error) throw e;
+    wynik.bledy.push(e.message);
+  }
+  return wynik;
+}
+
+return { KOMPOZYTOR, LIMIT, zrob };
+})();
+const M_ekran = (() => {
+// Ekran narzędzia (zadanie U): wygląd z zatwierdzonej makiety, liczenie z silnika.
+
+const { wczytaj, opis, zapisz } = M_format;
+const { taktyChartu } = M_takty;
+const { zrob, LIMIT } = M_silnik;
+const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc } = M_ksztalty;
+
+const $ = (id) => document.getElementById(id);
+const mod = (n) => ((n % 12) + 12) % 12;
+const BEMOLE = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+// grupy kształtu odróżnia kreska (ciągła, przerywana, kropkowana), nie nowe kolory (autor 30.12)
+const KRESKI = [['#3faef6', ''], ['#f4f4f4', '8 6'], ['#b0b0b3', '2 5'], ['#3faef6', '8 6'], ['#f4f4f4', '2 5'], ['#b0b0b3', '8 6']];
+// jeden kafelek na kształt; para = dwa kierunki (kwinty: w lewo / w prawo, reszta: w górę / w dół)
+const KAFLE = [
+  { nazwa: 'Kwinty', para: ['A2', 'A1'], kier: ['w lewo ↺', 'w prawo ↻'], znak: ['↺', '↻'] },
+  { nazwa: 'Małe tercje', para: ['B↑', 'B↓'] },
+  { nazwa: 'Wielkie tercje', para: ['C↑', 'C↓'] },
+  { nazwa: 'Chromatycznie', para: ['D1', 'D2'] },
+  { nazwa: 'Całe tony', para: ['E↑', 'E↓'] },
+  { nazwa: 'Trytony', para: ['F'] },
+  { nazwa: 'Losowo', para: ['R'] },
+];
+const IKONA_LOS = '<svg width="52" height="52" viewBox="0 0 52 52"><rect x="8" y="8" width="36" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="17" cy="17" r="3.5"/><circle cx="35" cy="17" r="3.5"/><circle cx="26" cy="26" r="3.5"/><circle cx="17" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/></g></svg>';
+// tercje, kwarta i kwinta symbolami (autor 30.12): 3m, 3w, 4, 5
+const RUCH = [[1, '½ tonu ↑'], [11, '½ tonu ↓'], [2, 'cały ton ↑'], [10, 'cały ton ↓'], [3, '3m ↑'], [9, '3m ↓'],
+  [4, '3w ↑'], [8, '3w ↓'], [5, '4 ↑'], [7, '5 ↑'], [6, 'tryton']];
+const PAMIEC = 'irealTranspose.ustawienia';
+
+// pamiętane na urządzeniu
+const s = { dl: 2, mn: 1, szer: 'auto', ksz: 'A2', ruch: 1, remis: 'b', zwiniety: false, odwr: 0, los: null };
+// zależne od wczytanego charta
+let chart = null; // { piosenka, info, takty, ile }
+let zazn = [0, 0];
+let kotwica = null;
+let pis = {};
+let tytul = '';
+let zerujTransp = false;
+let przeniesMn = false;
+let obrot = 0; // o ile półtonów przekręcone koło (od tonacji z pliku)
+let wynik = null;
+let bladPliku = '';
+let zrodlo = ''; // tekst wczytanego pliku – żeby podgląd (artefakt) przetrwał aktualizację
+
+function przywroc() {
+  try {
+    const z = JSON.parse(localStorage.getItem(PAMIEC)) ?? {};
+    if ([1, 2, 3, 4, 5, 6, 7, 8].includes(z.dl)) s.dl = z.dl;
+    if ([0.5, 1, 2].includes(z.mn)) s.mn = z.mn;
+    if (['auto', 4, 2, 1].includes(z.szer)) s.szer = z.szer;
+    if (z.ksz === 'R' || KSZTALTY.some((k) => k.id === z.ksz)) s.ksz = z.ksz;
+    if (z.odwr === 0 || z.odwr === 1) s.odwr = z.odwr;
+    else s.odwr = Math.max(0, KAFLE.find((k) => k.para.includes(s.ksz)).para.indexOf(s.ksz));
+    if (Array.isArray(z.los) && z.los.length === 12 && new Set(z.los).size === 12) s.los = z.los;
+    if (RUCH.some(([v]) => v === z.ruch)) s.ruch = z.ruch;
+    if (typeof z.zwiniety === 'boolean') s.zwiniety = z.zwiniety;
+    if (z.remis === 'b' || z.remis === '#') s.remis = z.remis;
+  } catch { /* brak pamięci – zostają domyślne */ }
+}
+function zapamietaj() {
+  try { localStorage.setItem(PAMIEC, JSON.stringify(s)); } catch { /* jw. */ }
+}
+
+// „R” (losowo) udaje jeden ciąg: jedna grupa, 12 tonacji
+const LOSOWY = { id: 'R', grup: 1, wGrupie: 12 };
+const ksz = () => (s.ksz === 'R' ? LOSOWY : KSZTALTY.find((k) => k.id === s.ksz));
+const kafel = () => KAFLE.find((k) => k.para.includes(s.ksz));
+const nazwaKsztaltu = () => {
+  const k = kafel();
+  return k.para.length < 2 ? k.nazwa : `${k.nazwa} ${(k.znak ?? ['↑', '↓'])[k.para.indexOf(s.ksz)]}`;
+};
+function tasuj() {
+  s.los = losowaKolejnosc();
+  pis = {};
+}
+const ruchDla = (k) => (k.grup === 1 ? 0 : przejscia(k.krok).includes(s.ruch) ? s.ruch : 1);
+const start = () => wynik?.tonacje[0]?.dzwiek ?? 0;
+/** Ile różnych tonacji da dane przejście (podpis pod przyciskiem zablokowanego ruchu). */
+const ileRoznych = (k, r) => {
+  const zbior = new Set();
+  for (let g = 0; g < k.grup; g++) for (let j = 0; j < k.wGrupie; j++) zbior.add(mod(g * r + j * k.krok));
+  return zbior.size;
+};
+
+function ustawienia(inne = {}) {
+  const k = ksz();
+  return {
+    zaznaczenie: zazn, dlugosc: s.dl, mnoznik: s.mn,
+    ksztalt: k === LOSOWY ? { losowa: s.los ??= losowaKolejnosc() } : { krok: k.krok, przejscie: ruchDla(k) },
+    remis: s.remis, pisownia: pis, obrot, szerokosc: s.szer, tytul: tytul || undefined,
+    wyzerujTranspozycje: zerujTransp, przeniesMnoznik: przeniesMn, ...inne,
+  };
+}
+function licz(inne) {
+  try {
+    return zrob(chart.piosenka, ustawienia(inne));
+  } catch (e) {
+    return { piosenka: null, takty: [], tonacje: [], kratek: 0, uwagi: [], bledy: ['Błąd narzędzia: ' + e.message] };
+  }
+}
+
+// --- wczytanie -----------------------------------------------------------------
+
+function wczytajTekst(tekst) {
+  try {
+    const piosenki = wczytaj(tekst);
+    const piosenka = piosenki[0];
+    const takty = taktyChartu(piosenka.muzyka);
+    if (!takty.length) throw new Error('Chart jest pusty.');
+    chart = { piosenka, info: opis(piosenka), takty, ile: piosenki.length };
+    zazn = [0, takty.length <= 8 ? takty.length - 1 : 0];
+    kotwica = null;
+    pis = {};
+    s.ksz = 'A2'; // po otwarciu pliku zawsze po kole kwintowym w lewo (autor 30.12)
+    s.odwr = 0;
+    zerujTransp = false;
+    przeniesMn = false;
+    obrot = 0;
+    tytul = chart.info.tytul;
+    bladPliku = '';
+    zrodlo = tekst;
+    // cały krótki chart się nie nadaje (np. powtórka) → zacznij od pierwszego taktu
+    if (zazn[1] > 0 && licz({ dlugosc: zazn[1] + 1, szerokosc: 'auto', mnoznik: 1 }).bledy.length) zazn = [0, 0];
+    $('tytul').value = tytul;
+    $('panel').classList.remove('widoczny');
+    rys();
+    return true;
+  } catch (e) {
+    bladPliku = e.message;
+    rys();
+    $('panel').classList.add('widoczny');
+    return false;
+  }
+}
+
+function zeSkrotu() {
+  if (!location.hash.startsWith('#b64=')) return;
+  let tekst;
+  try {
+    const bajty = Uint8Array.from(atob(decodeURIComponent(location.hash.slice(5)).replace(/\s/g, '')), (c) => c.charCodeAt(0));
+    tekst = new TextDecoder().decode(bajty);
+  } catch {
+    bladPliku = 'Nie udało się odczytać charta ze Skrótu.';
+    rys();
+    return;
+  }
+  wczytajTekst(tekst);
+}
+
+/** Po wczytaniu inną drogą stary „#b64=” nie może wrócić przy odświeżeniu. */
+function zapomnijSkrot() {
+  if (!location.hash) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* podgląd w ramce */ }
+}
+
+async function wczytajPlik(plik) {
+  if (!plik) return;
+  zapomnijSkrot();
+  try {
+    wczytajTekst(await plik.text());
+  } catch {
+    bladPliku = 'Nie udało się otworzyć pliku.';
+    rys();
+  }
+}
+
+// --- rysowanie -----------------------------------------------------------------
+
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ileTaktow = (n) => n + (n === 1 ? ' takt' : n % 1 || (n > 1 && n < 5) ? ' takty' : ' taktów');
+
+function htmlAkordu(a) {
+  return a.replace(/\*/g, '').split('/').map((cz) => {
+    const m = cz.match(/^([A-GW])([b#]?)(.*)$/s);
+    if (!m) return esc(cz);
+    const zn = { b: '♭', '#': '♯' }[m[2]] || '';
+    const q = m[3].replace(/\^/g, 'Δ').replace(/-/g, '–').replace(/b(?=\d)/g, '♭').replace(/#(?=\d)/g, '♯');
+    return m[1] + (zn ? '<sup>' + zn + '</sup>' : '') + (q ? '<sub>' + esc(q) + '</sub>' : '');
+  }).join('/');
+}
+const POWT = '<svg class="powt" viewBox="0 0 30 30"><path d="M7 25 23 5" stroke="currentColor" stroke-width="3.5"/><circle cx="8" cy="10" r="3" fill="currentColor"/><circle cx="22" cy="20" r="3" fill="currentColor"/></svg>';
+const AKORD = /^[A-GW]/;
+const napis = (k) => (k === 'n' ? 'N.C.' : k === 'p' ? '/' : htmlAkordu(k));
+const pole = (k) => '<div class="pol"><span class="ch">' + napis(k) + '</span></div>';
+
+function trescTaktu(kratki) {
+  if (kratki.includes('x') || kratki.includes('r')) return '<div class="pol sr">' + POWT + '</div>';
+  const zapis = kratki.map((k, i) => [k, i]).filter(([k]) => AKORD.test(k) || k === 'n' || k === 'p');
+  if (!zapis.length) return '';
+  const przed = zapis.length === 1 && zapis[0][1] > 0 ? '<div class="pol"></div>' : '';
+  return przed + zapis.map(([k]) => pole(k)).join('');
+}
+
+/** Takty wyniku → linie po 16 kratek; wypełniacze to puste miejsce do końca linii. */
+function linie(takty) {
+  const w = [[]];
+  let kolumna = 0;
+  takty.slice(0, -1).forEach((t) => { // ostatni = spacja iReala po „Z”
+    if (kolumna >= 16) { w.push([]); kolumna = 0; }
+    if (!t.wypelniacz) w.at(-1).push(t);
+    kolumna += t.kratki.length;
+  });
+  return w.filter((l) => l.length);
+}
+
+function rysKartke() {
+  if (!chart) {
+    $('kartka').innerHTML = `<div class="naglowek"><span></span><b>iReal Transpose</b><span></span></div>
+      <div class="kom${bladPliku ? ' zle' : ''}">${esc(bladPliku || 'Wczytaj chart: „Wybierz plik”, „Wklej” albo przeciągnij tu plik z iReal Pro.')}</div>`;
+    return;
+  }
+  let h = `<div class="naglowek"><span>(${esc(chart.info.stylChartu)})</span><b>${esc(tytul)}</b><span>Antoni Kuzak</span></div>`;
+  h += wynik.bledy.map((b) => `<div class="kom zle" style="margin-bottom:12px">${esc(b)}</div>`).join('');
+  for (const l of linie(wynik.takty)) {
+    h += '<div class="wiersz">';
+    l.forEach((t, i) => {
+      const dl = t.lewa === '[' || t.lewa === '{';
+      const dp = [']', '[', '}'].includes(t.prawa);
+      const final = t.prawa === 'Z';
+      const kilka = t.kratki.filter((k) => AKORD.test(k)).length > 1;
+      const kl = ['takt', kilka && 't2', dl && 'dl', dp && 'dp', final && 'final', i === l.length - 1 && !dp && !final && 'kon'];
+      h += `<div class="${kl.filter(Boolean).join(' ')}" style="grid-column:span ${t.kratki.length}">${trescTaktu(t.kratki)}</div>`;
+    });
+    h += '</div>';
+  }
+  $('kartka').innerHTML = h;
+}
+
+/** Rysunek koła: maly = ikona kafelka (pierwsza grupa), duży = wszystkie grupy z dotykiem. */
+function koloSvg(k, maly) {
+  const R = maly ? 22 : 105;
+  const S = maly ? 26 : 140;
+  const xy = (p) => {
+    const a = (p * Math.PI) / 6 - Math.PI / 2;
+    return [S + R * Math.cos(a), S + R * Math.sin(a)];
+  };
+  const pierwszy = maly ? 0 : start();
+  const ruch = maly ? (k.grup > 1 ? 1 : 0) : ruchDla(k);
+  const grupy = k === LOSOWY
+    ? [(s.los ??= losowaKolejnosc()).map((p) => pozycjaNaKole(pierwszy + p))]
+    : wierzcholki(k.id, pierwszy, ruch);
+  const skret = maly ? 0 : mod(5 * obrot); // ile miejsc na kole przekręcone; kształt stoi, obracają się nuty
+  let h = `<svg ${maly ? 'width="52" height="52"' : 'class="kolo"'} viewBox="0 0 ${2 * S} ${2 * S}">`;
+  if (!maly) h += `<circle cx="${S}" cy="${S}" r="${R}" fill="none" stroke="#2e495a"/>`;
+  grupy.slice(0, maly ? 1 : undefined).forEach((gr, g) => {
+    const tag = k.wGrupie === 12 ? 'polyline' : 'polygon';
+    h += `<${tag} points="${gr.map((p) => xy(p + skret).join(',')).join(' ')}" fill="none" stroke="${maly ? 'currentColor' : KRESKI[g % 6][0]}" stroke-width="${maly ? 2 : g === 0 ? 3.5 : 2}" stroke-dasharray="${maly ? '' : KRESKI[g % 6][1]}" opacity="${g === 0 ? 1 : 0.75}"/>`;
+  });
+  if (maly) {
+    for (let p = 0; p < 12; p++) {
+      const [x, y] = xy(p);
+      h += `<circle cx="${x}" cy="${y}" r="2" fill="currentColor" opacity=".5"/>`;
+    }
+    const [x, y] = xy(0);
+    return h + `<circle cx="${x}" cy="${y}" r="3.8" fill="currentColor"/></svg>`;
+  }
+  for (let d = 0; d < 12; d++) {
+    const p = pozycjaNaKole(d);
+    const [x, y] = xy(p + skret);
+    const g = grupy.findIndex((gr) => gr.includes(p));
+    const pocz = d === pierwszy;
+    const drugi = k.grup > 1 && d === mod(pierwszy + ruch);
+    h += `<g data-d="${d}" data-p="${mod(p + skret)}"><circle cx="${x}" cy="${y}" r="21" fill="${pocz ? '#3fabeb' : drugi ? '#f4f4f4' : '#132836'}" stroke="${KRESKI[Math.max(g, 0) % 6][0]}" stroke-width="2.5" stroke-dasharray="${KRESKI[Math.max(g, 0) % 6][1]}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${pocz || drugi ? '#0e2230' : '#fff'}">${BEMOLE[d]}</text></g>`;
+  }
+  return h + '</svg>';
+}
+
+function segment(el, opcje, wartosc, ustaw) {
+  el.innerHTML = '';
+  for (const [v, podpis, off] of opcje) {
+    const b = document.createElement('button');
+    b.textContent = podpis;
+    b.disabled = !!off;
+    if (v === wartosc) b.className = 'on';
+    b.onclick = () => { ustaw(v); rys(); };
+    el.appendChild(b);
+  }
+}
+function kom(tekst, zle, przycisk, akcja) {
+  const d = document.createElement('div');
+  d.className = 'kom' + (zle ? ' zle' : '');
+  const t = document.createElement('span');
+  t.textContent = tekst;
+  d.appendChild(t);
+  if (przycisk) {
+    const b = document.createElement('button');
+    b.textContent = przycisk;
+    b.onclick = () => { akcja(); rys(); };
+    d.appendChild(b);
+  }
+  return d;
+}
+
+function rysKsztalt() {
+  const k = ksz();
+  const kafle = $('kafle');
+  kafle.innerHTML = '';
+  for (const x of KAFLE) {
+    const id = x.para[Math.min(s.odwr, x.para.length - 1)];
+    const b = document.createElement('button');
+    b.innerHTML = (id === 'R' ? IKONA_LOS : koloSvg(KSZTALTY.find((z) => z.id === id), true)) + '<span>' + x.nazwa + '</span>';
+    b.className = x.para.includes(s.ksz) ? 'on' : '';
+    b.onclick = () => {
+      s.ksz = id;
+      pis = {};
+      if (id === 'R') tasuj();
+      else s.ruch = ruchDla(ksz()) || s.ruch;
+      rys();
+    };
+    kafle.appendChild(b);
+  }
+
+  const wybrany = kafel();
+  const kier = $('kier');
+  if (s.ksz === 'R') {
+    segment(kier, [[1, 'Losuj jeszcze raz']], 0, tasuj);
+  } else {
+    const podpisy = wybrany.kier ?? ['w górę ↑', 'w dół ↓'];
+    const jeden = wybrany.para.length < 2; // trytony są takie same w obie strony
+    segment(kier, podpisy.map((t, n) => [n, t, jeden]), jeden ? null : s.odwr, (n) => { s.odwr = n; s.ksz = wybrany.para[n]; pis = {}; });
+  }
+
+  // przyciski przesunięć są zawsze widoczne; przy jednym ciągu wygaszone (uwaga autora 30.12)
+  const pr = $('przejscie');
+  const jeden = k.grup === 1;
+  const opisRuchow = !jeden ? `Po ${k.wGrupie} tonacjach następna grupa zaczyna się… (dotknij tu albo na kole)`
+    : `${k === LOSOWY ? 'Losowa kolejność' : 'Ten kształt idzie jednym ciągiem'} – bez przesunięcia.`;
+  pr.innerHTML = `<div class="male">${opisRuchow}</div><div class="ruchy"></div>`;
+  for (const [v, podpis] of RUCH) {
+    const wolny = !jeden && przejscia(k.krok).includes(v);
+    const b = document.createElement('button');
+    b.innerHTML = podpis + (wolny || jeden ? '' : `<br><small>tylko ${ileRoznych(k, v)}/12</small>`);
+    b.disabled = !wolny;
+    b.className = !jeden && v === ruchDla(k) ? 'ruch on' : 'ruch';
+    b.onclick = () => { s.ruch = v; pis = {}; rys(); };
+    pr.lastChild.appendChild(b);
+  }
+  $('kolo').innerHTML = koloSvg(k, false);
+  for (const g of $('kolo').querySelectorAll('g[data-d]')) {
+    g.onclick = () => {
+      const v = mod(+g.dataset.d - start());
+      if (k.grup > 1 && przejscia(k.krok).includes(v)) { s.ruch = v; pis = {}; rys(); }
+    };
+  }
+
+  const tonacje = wynik?.tonacje ?? [];
+  $('wroc').hidden = !obrot || !tonacje.length;
+  $('ok12').hidden = !tonacje.length;
+  $('ok12').textContent = '✓ ' + new Set(tonacje.map((t) => t.dzwiek)).size + ' z 12 tonacji';
+  const t = $('tonacje');
+  t.innerHTML = '';
+  // każda grupa w swojej ramce; zawsze dwa rzędy, więc karta nie rośnie
+  const uklad = { 12: [1, 6], 6: [2, 3], 4: [3, 2], 3: [2, 3], 2: [3, 2] }[k.wGrupie];
+  t.style.gridTemplateColumns = `repeat(${uklad[0]},1fr)`;
+  let ramka;
+  tonacje.forEach(({ nazwa }, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = '<small>' + (i + 1) + '</small>' + esc(nazwa.replace('b', '♭').replace('#', '♯'));
+    if (i === 0) { b.className = 'start'; b.title = obrot ? 'pierwsza tonacja' : 'tonacja z pliku – bez zmian'; }
+    else b.onclick = () => { pis = { ...pis, [i]: (pis[i] || s.remis) === 'b' ? '#' : 'b' }; rys(); };
+    if (i % k.wGrupie === 0) {
+      ramka = document.createElement('div');
+      ramka.className = k.grup > 1 ? 'grupa ramka' : 'grupa';
+      ramka.style.gridTemplateColumns = `repeat(${uklad[1]},1fr)`;
+      t.appendChild(ramka);
+    }
+    ramka.appendChild(b);
+  });
+  segment($('remis'), [['b', 'przy remisie ♭'], ['#', 'przy remisie ♯']], s.remis, (v) => { s.remis = v; pis = {}; });
+}
+
+// koło kręci się pod palcem jak tarcza telefonu; każde miejsce = transpozycja całości
+function kreceniem() {
+  const el = $('kolo');
+  let pocz = null; // { kat, k, x, y }
+  let ciagnie = false;
+  let bylo = false;
+  const kat = (e, p) => (Math.atan2(e.clientY - p.y, e.clientX - p.x) * 180) / Math.PI;
+  el.addEventListener('pointerdown', (e) => {
+    const svg = el.querySelector('svg');
+    bylo = false;
+    if (!chart || !svg) return;
+    const r = svg.getBoundingClientRect();
+    pocz = { x: r.left + r.width / 2, y: r.top + r.height / 2, k: mod(5 * obrot) };
+    pocz.kat = kat(e, pocz);
+    ciagnie = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!pocz) return;
+    const d = ((kat(e, pocz) - pocz.kat + 540) % 360) - 180;
+    if (!ciagnie && Math.abs(d) < 8) return;
+    if (!ciagnie) {
+      ciagnie = true;
+      try { el.setPointerCapture(e.pointerId); } catch { /* jw. */ }
+    }
+    const miejsca = Math.round(d / 30);
+    const nowy = mod(5 * (pocz.k + miejsca));
+    if (nowy !== obrot) { obrot = nowy; pis = {}; rys(); }
+    przesunNuty(d - miejsca * 30);
+  });
+  const koniec = () => {
+    if (ciagnie) { przesunNuty(0); bylo = true; }
+    pocz = null;
+    ciagnie = false;
+  };
+  el.addEventListener('pointerup', koniec);
+  el.addEventListener('pointercancel', koniec);
+  el.addEventListener('click', (e) => { if (bylo) e.stopPropagation(); bylo = false; }, true);
+  $('wroc').onclick = () => { obrot = 0; pis = {}; rys(); };
+}
+/** Reszta kąta między miejscami: nuty jadą po okręgu, litery zostają pionowo. */
+function przesunNuty(stopnie) {
+  const xy = (p) => {
+    const a = (p * Math.PI) / 6 - Math.PI / 2;
+    return [140 + 105 * Math.cos(a), 140 + 105 * Math.sin(a)];
+  };
+  for (const g of $('kolo').querySelectorAll('g[data-p]')) {
+    const [x0, y0] = xy(+g.dataset.p);
+    const [x1, y1] = xy(+g.dataset.p + stopnie / 30);
+    if (stopnie) g.setAttribute('transform', `translate(${x1 - x0} ${y1 - y0})`);
+    else g.removeAttribute('transform');
+  }
+}
+
+function zaznacz(i) {
+  if (kotwica === null || kotwica === i) {
+    zazn = [i, i];
+    kotwica = i;
+  } else {
+    let [od, doo] = [Math.min(i, kotwica), Math.max(i, kotwica)];
+    if (doo - od > 7) {
+      if (i > kotwica) doo = od + 7;
+      else od = doo - 7;
+      toast('Fraza ma najwyżej 8 taktów.');
+    }
+    zazn = [od, doo];
+    kotwica = null;
+  }
+  s.dl = zazn[1] - zazn[0] + 1;
+  pis = {};
+  rys();
+}
+
+/** Uwagi i błędy silnika (jego słowami) + stan przełączników, które zależą od próbnego liczenia. */
+function rysFraze() {
+  const sg = $('siatka');
+  sg.innerHTML = '';
+  (chart?.takty ?? []).forEach((t, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = t.kratki.some((k) => k === 'x' || k === 'r') ? POWT
+      : t.kratki.filter((k) => AKORD.test(k) || k === 'n').map(napis).join(' &nbsp;') || '&nbsp;';
+    b.className = i >= zazn[0] && i <= zazn[1] ? 'on' : '';
+    b.onclick = () => zaznacz(i);
+    sg.appendChild(b);
+  });
+  $('suwak').value = s.dl;
+  $('suwak').style.setProperty('--p', ((s.dl - 1) * 100) / 7 + '%');
+  $('dlOpis').textContent = 'Jedna tonacja: ' + ileTaktow(s.dl);
+
+  let blokadaPol = '';
+  let auto = null;
+  let bezJedynki = false;
+  if (chart) {
+    blokadaPol = licz({ mnoznik: 0.5 }).bledy.find((b) => b.startsWith('x½')) ?? '';
+    const a = licz({ szerokosc: 'auto' });
+    auto = a.takty.find((t) => !t.wypelniacz)?.kratki.length ?? null;
+    bezJedynki = licz({ szerokosc: 1 }).bledy.some((b) => b.startsWith('Takt z'));
+  }
+  segment($('mnoz'), [[0.5, 'x½', blokadaPol && s.mn !== 0.5], [1, 'x1'], [2, 'x2']], s.mn, (v) => { s.mn = v; });
+  segment($('szer'), [['auto', auto ? `auto (${auto})` : 'auto'], [4, '4'], [2, '2'], [1, '1', bezJedynki && s.szer !== 1]], s.szer, (v) => { s.szer = v; });
+
+  const lic = $('licznik');
+  const kf = $('komFraza');
+  const kp = $('komPlik');
+  lic.innerHTML = '';
+  kf.innerHTML = '';
+  kp.innerHTML = '';
+  if (bladPliku) kp.appendChild(kom(bladPliku, true));
+  if (!chart) return;
+
+  const kolor = wynik.kratek > LIMIT ? '#ff8a80' : 'inherit';
+  const n = wynik.takty.filter((t) => !t.wypelniacz).length;
+  if (wynik.kratek) {
+    const razem = n ? `12 tonacji × ${String(n / 12).replace('.', ',')} = ${n} taktów · ` : '';
+    lic.innerHTML = `${razem}<span style="color:${kolor}">${wynik.kratek} / ${LIMIT} kratek</span>`;
+  }
+  for (const b of wynik.bledy) {
+    const limit = s.szer !== 'auto' && b.startsWith('Chart ma');
+    kf.appendChild(kom(b, true, limit && 'dobierz sam', () => { s.szer = 'auto'; }));
+  }
+  if (blokadaPol && !wynik.bledy.includes(blokadaPol)) kf.appendChild(kom(blokadaPol));
+
+  if (chart.ile > 1) kp.appendChild(kom(`W pliku jest ${chart.ile} chartów – wczytany pierwszy.`));
+  for (const u of wynik.uwagi) {
+    if (u.includes('transpozycja odtwarzacza')) kp.appendChild(kom(u, false, 'wyzeruj', () => { zerujTransp = true; }));
+    else if (u.includes('Można go przenieść')) kp.appendChild(kom(u, false, 'przenieś', () => { przeniesMn = true; }));
+    else if (u.includes('przeniesiony')) kp.appendChild(kom(u, false, 'cofnij', () => { przeniesMn = false; }));
+    else kf.appendChild(kom(u));
+  }
+  if (zerujTransp && chart.info.transpozycja !== null) {
+    kp.appendChild(kom('Transpozycja wyzerowana.', false, 'cofnij', () => { zerujTransp = false; }));
+  }
+}
+
+function rys() {
+  document.querySelector('.app').classList.toggle('zwiniety', s.zwiniety);
+  if (chart) {
+    const zaznaczonych = zazn[1] - zazn[0] + 1;
+    if (s.dl < zaznaczonych) s.dl = zaznaczonych;
+    wynik = licz();
+  }
+  zapamietaj();
+  rysFraze();
+  rysKsztalt();
+  rysKartke();
+
+  const i = chart?.info;
+  const styl = i ? i.stylGrania || i.stylChartu : '';
+  $('opis').innerHTML = i ? `<b>${esc(i.tytul)}</b> · ${esc(styl)}${i.tempo ? ` · ${i.tempo} bpm` : ''}` : '';
+  $('dStyl').textContent = i ? styl + (i.tempo ? ` · ${i.tempo} bpm` : '') : '';
+  $('dKsz').textContent = nazwaKsztaltu();
+  $('dIle').innerHTML = chart
+    ? `${ileTaktow(s.dl)} · x${s.mn === 0.5 ? '½' : s.mn} · <span style="color:${wynik.kratek > LIMIT ? '#ff8a80' : 'inherit'}">${wynik.kratek || '–'}/${LIMIT}</span>`
+    : '';
+  $('bUdost').disabled = $('bOtworz').disabled = !wynik?.piosenka;
+}
+
+// --- wynik ---------------------------------------------------------------------
+
+function toast(t) {
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.textContent = t;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
+
+function otworz() {
+  if (!wynik?.piosenka) return;
+  const a = document.createElement('a');
+  a.href = zapisz(wynik.piosenka).link;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function pobierz(plik) {
+  // w artefakcie zwykłe pobieranie jest zablokowane – zapisuje Claude; na stronie tej drogi nie ma
+  const zapis = await window.claude?.use?.('downloads');
+  if (zapis) {
+    try {
+      await zapis.save({ filename: plik.name, data: plik });
+    } catch (e) {
+      if (e.code !== 'declined') toast('Nie udało się zapisać pliku.');
+    }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(plik);
+  a.download = plik.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  toast('Pobieranie: ' + plik.name);
+}
+
+async function udostepnij() {
+  if (!wynik?.piosenka) return;
+  const nazwa = (tytul.replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim() || 'chart') + ' - 12.html';
+  const plik = new File([zapisz(wynik.piosenka).html], nazwa, { type: 'text/html' });
+  if (navigator.canShare?.({ files: [plik] })) {
+    try {
+      await navigator.share({ files: [plik] });
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  pobierz(plik);
+}
+
+// --- zdarzenia -----------------------------------------------------------------
+
+// suwak: własna obsługa palca (na iPhonie przeciąganie natywnego suwaka w przewijanym okienku zawodzi)
+function ustawDlugosc(v) {
+  const min = chart ? zazn[1] - zazn[0] + 1 : 1;
+  if (v < min && !document.querySelector('.toast')) toast(`Zaznaczone: ${ileTaktow(min)} – suwak nie zejdzie niżej. Zaznacz mniej taktów.`);
+  const nowa = Math.max(v, min);
+  if (nowa === s.dl) { $('suwak').value = s.dl; return; }
+  s.dl = nowa;
+  rys();
+}
+const zPalca = (e) => {
+  const r = $('suwak').getBoundingClientRect();
+  const czesc = (e.clientX - r.left - 17) / (r.width - 34); // 34 px = szerokość uchwytu
+  ustawDlugosc(1 + Math.round(Math.min(Math.max(czesc, 0), 1) * 7));
+};
+$('suwak').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  try { $('suwak').setPointerCapture(e.pointerId); } catch { /* bez przechwycenia też działa */ }
+  zPalca(e);
+});
+$('suwak').addEventListener('pointermove', (e) => { if (e.buttons) zPalca(e); });
+$('suwak').oninput = (e) => ustawDlugosc(+e.target.value); // klawiatura
+
+// okienka „Fraza” i „Kształt”: przesunięcie palcem w dół (gdy są przewinięte na górę) chowa je
+for (const pop of document.querySelectorAll('.pop')) {
+  let od = null;
+  let dy = 0;
+  pop.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    const lista = e.target.closest('.siatka'); // długa siatka taktów przewija się sama
+    od = e.touches.length === 1 && pop.scrollTop <= 0 && !(lista && lista.scrollTop > 0) && e.target.id !== 'suwak' && !e.target.closest('#kolo') ? [t.clientX, t.clientY] : null;
+    dy = 0;
+  }, { passive: true });
+  pop.addEventListener('touchmove', (e) => {
+    if (!od) return;
+    const x = e.touches[0].clientX - od[0];
+    const y = e.touches[0].clientY - od[1];
+    if (!dy && (y <= 0 || Math.abs(x) > y)) { if (Math.abs(x) > 8 || y < -8) od = null; return; }
+    e.preventDefault();
+    dy = Math.max(y, 0);
+    pop.style.transform = `translateY(${dy}px)`;
+  }, { passive: false });
+  const koniec = () => {
+    od = null;
+    pop.style.transform = '';
+    if (dy > 70) document.querySelector(`.narz button[data-p="${pop.id}"]`).click();
+    dy = 0;
+  };
+  pop.addEventListener('touchend', koniec);
+  pop.addEventListener('touchcancel', koniec);
+}
+$('tytul').oninput = (e) => { tytul = e.target.value; if (chart) rys(); };
+$('bPlik').onclick = () => $('plik').click();
+$('plik').onchange = (e) => { wczytajPlik(e.target.files[0]); e.target.value = ''; };
+$('bWklej').onclick = () => {
+  $('pole').hidden = !$('pole').hidden;
+  if (!$('pole').hidden) $('pole').focus();
+};
+function wklejone(tekst) {
+  if (!tekst.trim()) return;
+  zapomnijSkrot();
+  $('pole').value = '';
+  if (wczytajTekst(tekst)) $('pole').hidden = true;
+}
+$('pole').addEventListener('paste', (e) => {
+  // w schowku z iReala link bywa tylko w wersji HTML
+  const zwykly = e.clipboardData?.getData('text/plain') ?? '';
+  const bogaty = e.clipboardData?.getData('text/html') ?? '';
+  const tekst = [zwykly, bogaty].find((t) => t.includes('irealb://')) ?? zwykly;
+  if (!tekst) return;
+  e.preventDefault();
+  wklejone(tekst);
+});
+$('pole').oninput = () => wklejone($('pole').value);
+document.addEventListener('dragover', (e) => e.preventDefault());
+document.addEventListener('drop', (e) => {
+  e.preventDefault();
+  const d = e.dataTransfer;
+  if (d.files?.[0]) wczytajPlik(d.files[0]);
+  else wklejone([d.getData('text/uri-list'), d.getData('text/html'), d.getData('text/plain')].find((t) => t.includes('irealb://')) ?? d.getData('text/plain'));
+});
+for (const b of document.querySelectorAll('.narz button')) {
+  b.onclick = () => {
+    const otw = b.className !== 'on';
+    for (const x of document.querySelectorAll('.narz button')) { x.className = ''; $(x.dataset.p).hidden = true; }
+    if (otw) { b.className = 'on'; $(b.dataset.p).hidden = false; }
+    $('scena').classList.toggle('otwarte', otw);
+  };
+}
+// szeroki ekran: panel zwijany (zapamiętane); wąski: wysuwany nad kartkę
+const waski = () => matchMedia('(max-width:900px)').matches;
+function pokazPanel(tak) {
+  if (waski()) $('panel').classList.toggle('widoczny', tak);
+  else { s.zwiniety = !tak; rys(); }
+}
+$('bPanel').onclick = () => pokazPanel(true);
+$('bZamknij').onclick = () => pokazPanel(false);
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('#panel,#bPanel')) $('panel').classList.remove('widoczny');
+});
+$('bOtworz').onclick = otworz;
+$('bUdost').onclick = udostepnij;
+addEventListener('hashchange', zeSkrotu);
+
+function uruchom(stan) {
+  przywroc();
+  rys();
+  if (stan?.zrodlo && wczytajTekst(stan.zrodlo)) {
+    ({ zazn, pis, tytul, zerujTransp, przeniesMn } = stan);
+    obrot = stan.obrot ?? 0;
+    $('tytul').value = tytul;
+    rys();
+  } else {
+    zeSkrotu();
+  }
+  if (!chart) $('panel').classList.add('widoczny');
+}
+kreceniem();
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ zrodlo, zazn, pis, tytul, zerujTransp, przeniesMn, obrot }));
+if (hot?.ready) hot.ready(uruchom);
+else uruchom(hot?.data);
+
+return {  };
+})();
+})();
+// praca bez internetu; w podglądzie (bez https) rejestracja po prostu się nie udaje
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

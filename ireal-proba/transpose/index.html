@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="iReal Transpose">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>iReal Transpose</title>
+<meta name="claude:search" content="Makieta narzędzia, które z krótkiej frazy akordowej robi chart w 12 tonacjach. Wybiera się takty, długość i kształt na kole kwintowym, a czarna kartka z akordami zmienia się od razu. Ciemny, studyjny wygląd. Przykładowe dane na sztywno.">
+<style>
+/* tokeny: Studio Pro Dark (paczka autora) */
+:root{color-scheme:dark;--stage:#000;--shell:#1a1a1c;--pusty:#1c1c1e;--pole:#1e1e1e;--karta:#282828;--brzeg:#353537;--podzial:#38383a;
+--hud:rgba(19,40,54,.93);--hud-sek:#1b374c;--hud-g:#182f42;--hud-d:#192d3e;--pigula:#204a68;--tor:#2a3a47;--tor-on:#646f7b;--suw:#566471;--hud-brzeg:#2e495a;--hud-podzial:#233d4f;
+--akcent:#3faef6;--akt:#3fabeb;--na-akt:#0e2230;--link:#4da8e8;--t1:#f4f4f4;--t2:#b0b0b3;--t3:#a5a5a6;--t4:#8e8e93;
+--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--akord:"Arial Narrow","Roboto Condensed","SF Pro Display",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--stage);color:var(--t1);font:15px/1.4 var(--ui);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--pigula);color:var(--link);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:500}
+button:disabled{opacity:.35;cursor:default}
+.app{display:grid;grid-template-columns:auto 1fr;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.ik{width:22px;height:22px;flex:none}
+
+aside{grid-row:1/3;width:264px;margin:8px;background:var(--shell);border:1px solid var(--brzeg);border-radius:18px;overflow:auto;padding:0 12px 14px;min-height:0}
+.marka{display:flex;align-items:center;gap:10px;padding:14px 2px 6px;font-size:16px;font-weight:600}
+h2{font-size:13px;font-weight:600;color:var(--t3);margin:14px 4px 6px}
+.karta{background:var(--karta);border-radius:12px;padding:10px}
+.wiersz-l{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:var(--t1);min-height:44px;padding:0 4px;border-radius:0;text-align:left}
+.wiersz-l .ik{color:#42adf5}
+.wiersz-l+.wiersz-l{border-top:1px solid var(--podzial)}
+input[type=text],textarea{width:100%;background:var(--pole);border:1px solid #ffffff0d;border-radius:10px;padding:9px 10px}
+textarea{resize:none;margin-top:8px}
+.male{font-size:13px;color:var(--t4)}
+.rzad{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rowne>button{flex:1}
+.kom{border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;background:var(--hud-sek);border:1px solid var(--hud-brzeg);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.kom.zle{background:#3d1d1f;border-color:#7a3437;color:#ffb4ae}
+.kom button{min-height:32px;padding:4px 10px}
+aside .kom{background:#323234;border-color:var(--brzeg)}
+
+.seg{display:flex;flex-wrap:nowrap;gap:2px;background:var(--tor);border-radius:9999px;padding:3px}
+.seg>button{flex:1;background:transparent;color:var(--t1);border-radius:9999px;min-height:34px;padding:4px 8px;font-size:13px}
+.seg>button.on{background:var(--tor-on);color:#fff}
+
+.scena{position:relative;min-width:0;min-height:0;overflow:hidden}
+.podglad{position:absolute;inset:0;overflow:auto;padding:64px 18px 18px}
+.scena.otwarte .podglad{right:352px}
+.kapsula{position:absolute;top:10px;right:12px;z-index:3;display:flex;gap:4px;background:rgba(28,28,30,.92);border:1px solid var(--brzeg);border-radius:9999px;padding:4px}
+.kapsula button{background:transparent;color:var(--t1);border-radius:9999px;display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
+.kapsula button.glowny{background:var(--akt);color:var(--na-akt);font-weight:600}
+#bPanel{position:absolute;top:14px;left:10px;z-index:3;background:transparent;color:var(--t1);padding:8px;display:none}
+
+.pop{position:absolute;right:8px;bottom:8px;top:64px;width:344px;z-index:4;background:var(--hud);border:1px solid var(--hud-brzeg);border-radius:18px;box-shadow:0 18px 48px #000a;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);overflow:auto;padding:10px 18px 18px}
+.uchwyt{width:36px;height:4px;border-radius:99px;background:rgba(165,195,215,.42);margin:0 auto 8px}
+.pop h3{text-align:center;font-weight:400;font-size:22px;margin:0 0 12px}
+.pop .male{color:#9fb4c4}
+
+.dok{grid-column:2;background:linear-gradient(var(--hud-g),var(--hud-d));border-top:1px solid var(--hud-brzeg);padding-bottom:env(safe-area-inset-bottom)}
+.dane{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid var(--hud-podzial);font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.dane span{color:var(--link)}
+.pigulka{background:var(--pigula);border-radius:6px;padding:3px 10px}
+.narz{display:flex;justify-content:space-around;padding:6px}
+.narz button{background:transparent;color:var(--akcent);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;font-size:12px;padding:6px}
+.narz button.on{background:var(--akt);color:var(--na-akt)}
+
+.siatka{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px}
+.siatka button{font:500 17px var(--akord);padding:8px 2px;min-height:50px;background:#000;color:#fff;border:1px solid var(--hud-brzeg);border-radius:6px}
+.siatka button.on{background:var(--akt);color:var(--na-akt);border-color:var(--akt)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:2px 0 8px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--akcent) var(--p,25%),var(--suw) var(--p,25%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:18px;margin-top:-7px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0007}
+input[type=range]::-moz-range-track{height:4px;background:var(--suw)}
+input[type=range]::-moz-range-thumb{width:34px;height:18px;border:0;border-radius:99px;background:#fff}
+.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kafle button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;font-size:11.5px;line-height:1.2;gap:3px;background:var(--hud-sek);color:var(--t1)}
+.kafle button.on{background:var(--akt);color:var(--na-akt)}
+.kafle button svg{color:var(--akcent)}.kafle button.on svg{color:var(--na-akt)}
+.ruch{flex:1 0 30%;font-size:13px}.ruch.on{background:var(--akt);color:var(--na-akt)}
+.kolo{display:block;width:100%;max-width:280px;margin:8px auto;touch-action:manipulation}
+.kolo g[data-d]{cursor:pointer}
+.ok12{display:inline-block;background:var(--hud-sek);color:#7fe0a0;border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px}
+.tonacje{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}
+.tonacje button{font:600 18px var(--akord);padding:4px 0;position:relative}
+.tonacje button small{position:absolute;top:1px;left:4px;font:9px var(--ui);color:#9fb4c4}
+.tonacje button.start{background:var(--akt);color:var(--na-akt)}.tonacje button.start small{color:var(--na-akt)}
+.decyzja{margin-bottom:14px}.decyzja p{margin:0 0 5px;font-size:13px}
+
+.kartka{max-width:900px;margin:0 auto;font-family:var(--akord)}
+.naglowek{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:18px;font-family:var(--ui)}
+.naglowek b{font-size:19px;font-weight:600;text-align:center}
+.naglowek span{font-size:13px;color:var(--t2)}.naglowek span:last-child{text-align:right}
+.wiersz{display:grid;grid-template-columns:repeat(16,1fr);height:54px;margin-bottom:12px}
+.takt{position:relative;display:flex;border-left:1.5px solid #ffffffd9;min-width:0;container-type:inline-size}
+.takt.kon{border-right:1.5px solid #ffffffd9}
+.takt.dl{border-left:4px double #fff}
+.takt.dp{border-right:4px double #fff}
+.takt.final{border-right:5px solid #fff}
+.pol{flex:1;min-width:0;display:flex;align-items:center;padding-left:4px;white-space:nowrap}
+.pol.sr{justify-content:center;padding:0}
+.ch{font-weight:500;font-size:clamp(14px,23cqi,34px);letter-spacing:-.02em;line-height:1;color:#fff}
+.siatka .ch,.siatka sup,.siatka sub{color:inherit}
+.ch sup,.siatka sup{font-size:.55em;vertical-align:.55em;line-height:0}
+.ch sub,.siatka sub{font-size:.58em;vertical-align:-.05em;margin-left:.04em;line-height:0}
+.t2 .ch{font-size:clamp(13px,20cqi,28px)}
+.powt{width:28px;height:28px;color:#fff}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:rgba(24,24,26,.96);border:1px solid var(--brzeg);padding:10px 14px;border-radius:14px;max-width:90%;font-size:14px;z-index:9}
+
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;left:0;top:0;bottom:0;z-index:8;box-shadow:0 0 60px #000;display:none}
+ aside.widoczny{display:block}
+ #bPanel{display:block}
+ .dok{grid-column:1}
+ .pop{left:8px;right:8px;width:auto;top:auto;height:56%}
+ .scena.otwarte .podglad{right:0;bottom:calc(56% + 8px)}
+ .kapsula .nap{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="panel">
+ <div class="marka"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1B374C" stroke="#2E495A" stroke-width="2"/><path d="M14 20v24M32 20v24M50 20v24" stroke="#fff" stroke-width="2.5"/><path d="M18 27a16 13 0 0 1 27-1M46 37a16 13 0 0 1-27 1" fill="none" stroke="#3FAEF6" stroke-width="5" stroke-linecap="round"/><path d="M50 19 48 30 39 25zM14 45 16 34 25 39z" fill="#3FAEF6"/></svg>iReal Transpose</div>
+ <h2>Chart</h2>
+ <div class="karta">
+  <button class="wiersz-l" id="bPlik"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Wybierz plik</button>
+  <button class="wiersz-l" id="bWklej"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Wklej</button>
+  <textarea id="pole" rows="2" hidden placeholder="Przytrzymaj tutaj i wybierz „Wklej”"></textarea>
+ </div>
+ <h2>Przykład w makiecie</h2>
+ <div class="rzad seg" id="przyklady"></div>
+ <div class="male" id="opis" style="margin:8px 4px 0"></div>
+ <div id="komPlik"></div>
+ <h2>Tytuł</h2>
+ <input type="text" id="tytul" aria-label="Tytuł">
+ <div class="male" style="margin:8px 4px 0">Autor: <b style="color:var(--t1)">Antoni Kuzak</b></div>
+</aside>
+<div class="scena otwarte" id="scena">
+ <button id="bPanel" aria-label="Panel"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="9" y1="4" x2="9" y2="20" stroke="currentColor" stroke-width="1.8"/></svg></button>
+ <div class="kapsula">
+  <button id="bUdost"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v12m0-12l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="nap">Udostępnij plik</span></button>
+  <button id="bOtworz" class="glowny">Otwórz w iReal Pro</button>
+ </div>
+ <div class="podglad"><div class="kartka" id="kartka"></div></div>
+ <div class="pop" id="pFraza" hidden><div class="uchwyt"></div><h3>Fraza</h3>
+  <div class="male">Dotknij pierwszy i ostatni takt.</div>
+  <div class="siatka" id="siatka"></div>
+  <div class="rzad" style="justify-content:space-between"><b id="dlOpis"></b><span class="male">1 – 5</span></div>
+  <input type="range" id="suwak" min="1" max="5" step="1" aria-label="Ile taktów trwa jedna tonacja">
+  <div class="rzad seg" id="mnoz"></div>
+  <div class="male" style="margin:12px 0 4px">Szerokość taktu (kratki)</div>
+  <div class="rzad seg" id="szer"></div>
+  <div style="margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums" id="licznik"></div>
+  <div id="komFraza"></div>
+ </div>
+ <div class="pop" id="pKsztalt"><div class="uchwyt"></div><h3>Kształt</h3>
+  <div class="kafle" id="kafle"></div>
+  <button id="bWiecej" style="width:100%;margin-top:6px;background:transparent"></button>
+  <div id="przejscie"></div>
+  <div id="kolo"></div>
+  <div style="text-align:center"><span class="ok12" id="ok12"></span></div>
+  <div class="tonacje" id="tonacje"></div>
+  <div class="male" style="margin:6px 0">Dotknij tonację, żeby zmienić ♭ ↔ ♯.</div>
+  <div class="rzad seg" id="remis"></div>
+ </div>
+ <div class="pop" id="pDecyzje" hidden><div class="uchwyt"></div><h3>Do potwierdzenia</h3>
+  <div class="male" style="margin-bottom:12px">Tylko w makiecie.</div>
+  <div id="decyzje"></div>
+ </div>
+</div>
+<div class="dok">
+ <div class="dane"><span id="dStyl"></span><span class="pigulka" id="dKsz"></span><span id="dIle"></span></div>
+ <div class="narz">
+  <button data-p="pFraza"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>Fraza</button>
+  <button data-p="pKsztalt" class="on"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19V9M8 19V5M12 19v-7M16 19V7M20 19v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Kształt</button>
+  <button data-p="pDecyzje"><svg class="ik" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Do potwierdzenia</button>
+ </div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const BEMOLE=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+const KRZYZ=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const PC={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
+const mod=n=>((n%12)+12)%12;
+const PRZYKLADY=[
+ {nazwa:'D-7 G13b9 | C69',tytul:'II V I Workout',styl:'Medium Swing',tempo:140,transp:6,takty:[['G7sus'],['D-7','G13b9'],['C69']],zazn:[1,2]},
+ {nazwa:'C7',tytul:'Dominant 7 Lick',styl:'Even 8ths',tempo:120,transp:null,takty:[['C7']],zazn:[0,0]}
+];
+const KSZ=[
+ {id:'A1',n:'Kwinty w prawo ↻',k:7,w:12,g:1},{id:'A2',n:'Kwinty w lewo ↺',k:5,w:12,g:1},
+ {id:'B↑',n:'Małe tercje ↑',k:3,w:4,g:3},{id:'B↓',n:'Małe tercje ↓',k:9,w:4,g:3},
+ {id:'C↑',n:'Wielkie tercje ↑',k:4,w:3,g:4},{id:'C↓',n:'Wielkie tercje ↓',k:8,w:3,g:4},
+ {id:'D1',n:'Chromatycznie ↑',k:1,w:12,g:1,x:1},{id:'D2',n:'Chromatycznie ↓',k:11,w:12,g:1,x:1},
+ {id:'E↑',n:'Całe tony ↑',k:2,w:6,g:2,x:1},{id:'E↓',n:'Całe tony ↓',k:10,w:6,g:2,x:1},
+ {id:'F',n:'Trytony',k:6,w:2,g:6,x:1}
+];
+const RUCH=[[1,'½ tonu ↑'],[11,'½ tonu ↓'],[2,'cały ton ↑'],[10,'cały ton ↓'],[3,'mała tercja ↑'],[9,'mała tercja ↓'],[4,'wielka tercja ↑'],[8,'wielka tercja ↓'],[5,'kwarta ↑'],[7,'kwinta ↑'],[6,'tryton']];
+const KOLORY=['#3faef6','#ff9f43','#4cd17e','#c084fc','#ff6b6b','#2dd4bf'];
+
+const s={prz:0,zazn:[1,2],kotwica:null,dl:2,mn:1,szer:'auto',ksz:'A2',ruch:1,wiecej:false,remis:'b',pis:{},tytul:'',transp:6,
+ p2:'x',p5:'tak',p6:'pomin',p7:'zostaw',p8:'jak',udost:'skrot'};
+
+const ksz=()=>KSZ.find(k=>k.id===s.ksz);
+function kolejnosc(k,ruch){const w=[];for(let g=0;g<k.g;g++)for(let j=0;j<k.w;j++)w.push(mod(g*(k.g>1?ruch:0)+j*k.k));return w}
+const ile12=(k,r)=>new Set(kolejnosc(k,r)).size;
+const nazwa=(d,i)=>((s.pis[i]||s.remis)==='b'?BEMOLE:KRZYZ)[d];
+function transp(akord,d,i){ if(d===0&&!s.pis[i])return akord;
+ return akord.replace(/(^|\/)([A-G][b#]?)/g,(m,p,r)=>p+nazwa(mod(PC[r]+d),i).replace('♭','b').replace('♯','#'));}
+
+/* zdarzenia = [akord, ile ćwierćnut] dla jednej tonacji w tonacji z pliku */
+function fraza(mn){
+ const P=PRZYKLADY[s.prz];
+ const wzor=P.takty.slice(s.zazn[0],s.zazn[1]+1).slice(0,5);
+ const takty=[];
+ for(let i=0;i<s.dl;i++) takty.push(i<wzor.length?wzor[i]:(s.p2==='x'?['x']:wzor[i%wzor.length]));
+ let zd=[],ost=null;
+ takty.forEach(t=>{
+  if(t[0]==='x') zd.push([ost,4]);
+  else t.forEach(a=>{zd.push([a,4/t.length]);ost=a});
+ });
+ return zd.map(z=>[z[0],z[1]*mn]);
+}
+/* składa 12 tonacji w takty po 4 ćwierćnuty */
+function zloz(mn){
+ const k=ksz(), kol=kolejnosc(k,s.ruch), bazaZd=fraza(mn);
+ const takty=[];let akt=[],poz=0,rowno=true;
+ kol.forEach((d,i)=>{
+  bazaZd.forEach(([a,dl])=>{
+   let zostalo=dl,pierwszy=true;
+   while(zostalo>0){
+    const tu=Math.min(zostalo,4-poz);
+    if(poz!==0&&poz!==2)rowno=false;
+    akt.push({a:transp(a,d,i),od:poz,dl:tu,ton:i,nowy:pierwszy});
+    poz+=tu;zostalo-=tu;pierwszy=false;
+    if(poz>=4){takty.push(akt);akt=[];poz=0}
+   }
+  });
+ });
+ return {takty,rowno,kol,taktowNaTon:bazaZd.reduce((x,z)=>x+z[1],0)/4};
+}
+function uloz(){
+ const w=zloz(s.mn), k=ksz();
+ /* zapis taktu */
+ let poprz=null;
+ const zapis=w.takty.map((t,i)=>{
+  const scal=[];t.forEach(e=>{const o=scal[scal.length-1];if(o&&o.a===e.a&&o.ton===e.ton){o.dl+=e.dl}else scal.push({...e})});
+  const sam=scal.length===1&&poprz&&poprz.a===scal[0].a&&poprz.ton===scal[0].ton;
+  if(!sam)poprz=scal.length===1?scal[0]:null;
+  return {ak:sam?null:scal,ton:scal[0].ton,koniecTon:scal[scal.length-1].ton};
+ });
+ const maxAk=Math.max(1,...zapis.map(z=>z.ak?z.ak.length:1));
+ const n=zapis.length;
+ const auto=n<=48?4:(n<=96||maxAk>1)?2:1;
+ const kr=s.szer==='auto'?auto:+s.szer;
+ const wLinii=16/kr, tn=w.taktowNaTon;
+ const dopelniaj=Number.isInteger(tn)&&tn%wLinii!==0&&wLinii%tn!==0;
+ const linie=[[]];let kratek=0;
+ zapis.forEach((z,i)=>{
+  let lin=linie[linie.length-1];
+  const nowaTon=i===0||zapis[i-1].koniecTon!==z.ton;
+  if(lin.length>=wLinii){linie.push(lin=[])}
+  else if(dopelniaj&&nowaTon&&lin.length){kratek+=(wLinii-lin.length)*kr;linie.push(lin=[])}
+  const nast=zapis[i+1];
+  const zmiana=!nast||nast.ton!==z.koniecTon;
+  lin.push({...z,dl:nowaTon&&(dopelniaj||(k.g>1&&z.ton%k.w===0)),dp:zmiana&&(dopelniaj||(k.g>1&&(z.koniecTon+1)%k.w===0)),final:!nast});
+  kratek+=kr;
+ });
+ return {...w,linie,kratek,kr,auto,maxAk,n};
+}
+
+function htmlAkordu(a){
+ return a.split('/').map(cz=>{
+  const m=cz.match(/^([A-G])([b#♭♯]?)(.*)$/);if(!m)return cz;
+  const zn={b:'♭','#':'♯','♭':'♭','♯':'♯'}[m[2]]||'';
+  const q=m[3].replace(/\^/g,'Δ').replace(/-/g,'–').replace(/b(?=\d)/g,'♭').replace(/#(?=\d)/g,'♯');
+  return m[1]+(zn?'<sup>'+zn+'</sup>':'')+(q?'<sub>'+q+'</sub>':'');
+ }).join('/');
+}
+const POWT='<svg class="powt" viewBox="0 0 30 30"><path d="M7 25 23 5" stroke="currentColor" stroke-width="3.5"/><circle cx="8" cy="10" r="3" fill="currentColor"/><circle cx="22" cy="20" r="3" fill="currentColor"/></svg>';
+
+function rysKartke(w){
+ const P=PRZYKLADY[s.prz];
+ let h=`<div class="naglowek"><span>(${P.styl})</span><b>${esc(s.tytul)}</b><span>Antoni Kuzak</span></div>`;
+ let linie=w.linie;
+ if(s.p6==='raz'){
+  const reszta=P.takty.filter((t,i)=>i<s.zazn[0]||i>s.zazn[1]);
+  if(reszta.length){const wl=16/w.kr,wst=[];for(let i=0;i<reszta.length;i+=wl)wst.push(reszta.slice(i,i+wl).map((t,j)=>({ak:t.map((a,x)=>({a,od:x*4/t.length})),dl:j===0,dp:j===reszta.length-1})));linie=[...wst,...linie]}
+ }
+ linie.forEach((l,nr)=>{
+  h+='<div class="wiersz">';
+  l.forEach((t,i)=>{
+   const kl=['takt',t.ak&&t.ak.length>1?'t2':'',t.dl?'dl':'',t.dp?'dp':'',t.final?'final':'',(i===l.length-1)&&!t.dp&&!t.final?'kon':''].join(' ');
+   let w2='';
+   if(!t.ak)w2='<div class="pol sr">'+POWT+'</div>';
+   else if(t.ak.length===1&&t.ak[0].od===0)w2='<div class="pol"><span class="ch">'+htmlAkordu(t.ak[0].a)+'</span></div>';
+   else w2=t.ak.map(a=>'<div class="pol"><span class="ch">'+htmlAkordu(a.a)+'</span></div>').join('');
+   h+=`<div class="${kl}" style="grid-column:span ${w.kr}">${w2}</div>`;
+  });
+  h+='</div>';
+ });
+ $('kartka').innerHTML=h;
+}
+
+function koloSvg(k,ruch,maly){
+ const R=maly?22:105,S=maly?26:140,poz=d=>{const a=(d*7%12)*Math.PI/6-Math.PI/2;return [S+R*Math.cos(a),S+R*Math.sin(a)]};
+ const kol=kolejnosc(k,ruch);let h=`<svg ${maly?'width="52" height="52"':'class="kolo"'} viewBox="0 0 ${2*S} ${2*S}">`;
+ if(!maly)h+=`<circle cx="${S}" cy="${S}" r="${R}" fill="none" stroke="#2e495a"/>`;
+ for(let g=0;g<(maly?1:k.g);g++){
+  const gr=kol.slice(g*k.w,(g+1)*k.w);
+  const pkt=gr.map(d=>poz(d).join(',')).join(' ');
+  const tag=k.w===12?'polyline':'polygon';
+  h+=`<${tag} points="${pkt}" fill="none" stroke="${maly?'currentColor':KOLORY[g%6]}" stroke-width="${maly?2:g===0?3:1.8}" opacity="${g===0?1:.7}"/>`;
+ }
+ if(maly){for(let d=0;d<12;d++){const[x,y]=poz(d);h+=`<circle cx="${x}" cy="${y}" r="2" fill="currentColor" opacity=".5"/>`}
+  const[x,y]=poz(0);h+=`<circle cx="${x}" cy="${y}" r="3.8" fill="currentColor"/>`}
+ else for(let d=0;d<12;d++){
+  const[x,y]=poz(d),g=Math.floor(kol.indexOf(d)/k.w);
+  const wolny=k.g===1||d===0||ile12(k,d)===12;
+  const drugi=k.g>1&&d===ruch;
+  h+=`<g data-d="${d}" opacity="${wolny?1:.35}"><circle cx="${x}" cy="${y}" r="21" fill="${d===0?'#3fabeb':drugi?KOLORY[1]:'#132836'}" stroke="${KOLORY[g%6]}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${d===0||drugi?'#0e2230':'#fff'}">${BEMOLE[d]}</text></g>`;
+ }
+ return h+'</svg>';
+}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function segment(el,opcje,wartosc,ustaw){
+ el.innerHTML='';opcje.forEach(([v,opis,off])=>{const b=document.createElement('button');b.textContent=opis;b.disabled=!!off;if(v===wartosc)b.className='on';b.onclick=()=>{ustaw(v);rys()};el.appendChild(b)});
+}
+function kom(tekst,zle,przycisk,akcja){
+ const d=document.createElement('div');d.className='kom'+(zle?' zle':'');d.innerHTML='<span>'+tekst+'</span>';
+ if(przycisk){const b=document.createElement('button');b.textContent=przycisk;b.onclick=()=>{akcja();rys()};d.appendChild(b)}
+ return d;
+}
+function wybierzPrzyklad(i){
+ const P=PRZYKLADY[i];s.prz=i;s.zazn=[...P.zazn];s.kotwica=null;s.dl=2;s.mn=1;s.pis={};s.transp=P.transp;
+ s.tytul=P.tytul+(s.p8==='dopisek'?' – 12':'');rys();
+}
+
+function rys(){
+ const P=PRZYKLADY[s.prz],k=ksz();
+ const ileZazn=Math.min(5,s.zazn[1]-s.zazn[0]+1);
+ if(s.dl<ileZazn)s.dl=ileZazn;
+ /* czy x½ da się zapisać */
+ const polowa=zloz(.5);
+ let blokada='';
+ if(!polowa.rowno)blokada='x½ zablokowane: akord wypadłby na „2” lub „4”.';
+ else if(s.p5==='nie'&&!Number.isInteger(polowa.taktowNaTon))blokada='x½ zablokowane: tonacja zmieniałaby się w połowie taktu.';
+ if(blokada&&s.mn===.5)s.mn=1;
+ const w=uloz();
+
+ segment($('przyklady'),PRZYKLADY.map((p,i)=>[i,p.nazwa]),s.prz,i=>wybierzPrzyklad(i));
+ [...$('przyklady').children].forEach((b,i)=>b.onclick=()=>wybierzPrzyklad(i));
+ $('opis').innerHTML=`<b>${P.tytul}</b> · ${P.styl} · ${P.tempo} bpm`;
+ $('komPlik').innerHTML='';
+ if(P.transp!==null){
+  if(s.p7==='zero')$('komPlik').appendChild(kom('Transpozycja z pliku (F♯) wyzerowana.'));
+  else $('komPlik').appendChild(s.transp===null?kom('Transpozycja wyzerowana.',0,'cofnij',()=>s.transp=6):kom('W iRealu ustawiona transpozycja: F♯',0,'wyzeruj',()=>s.transp=null));
+ }
+ const sg=$('siatka');sg.innerHTML='';
+ P.takty.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=t.map(htmlAkordu).join(' &nbsp;');
+  b.className=i>=s.zazn[0]&&i<=s.zazn[1]?'on':'';
+  b.onclick=()=>{if(s.kotwica===null||s.kotwica===i){s.zazn=[i,i];s.kotwica=i}else{s.zazn=[Math.min(i,s.kotwica),Math.max(i,s.kotwica)];s.kotwica=null}s.dl=Math.max(1,Math.min(5,s.zazn[1]-s.zazn[0]+1));rys()};
+  sg.appendChild(b)});
+ $('suwak').value=s.dl;
+ $('dlOpis').textContent='Jedna tonacja: '+s.dl+(s.dl===1?' takt':s.dl<5?' takty':' taktów');
+ segment($('mnoz'),[[.5,'x½',blokada],[1,'x1'],[2,'x2']],s.mn,v=>s.mn=v);
+ segment($('szer'),[['auto','auto ('+w.auto+')'],['4','4'],['2','2'],['1','1',w.maxAk>1]],s.szer,v=>s.szer=v);
+ const tn=String(w.taktowNaTon).replace('.',',');
+ $('licznik').innerHTML=`12 tonacji × ${tn} = ${w.n} taktów · <span style="color:${w.kratek>192?'#ff8a80':'inherit'}">${w.kratek} / 192 kratek</span>`;
+ const kf=$('komFraza');kf.innerHTML='';
+ if(blokada)kf.appendChild(kom(blokada));
+ if(!Number.isInteger(w.taktowNaTon))kf.appendChild(kom('Tonacja zmienia się w połowie taktu.'));
+ if(w.kratek>192)kf.appendChild(kom('Przekroczony limit iReala o '+(w.kratek-192)+' kratek.',1,'dobierz sam',()=>s.szer='auto'));
+
+ const kafle=$('kafle');kafle.innerHTML='';
+ KSZ.filter(x=>s.wiecej||!x.x).forEach(x=>{const b=document.createElement('button');b.innerHTML=koloSvg(x,x.g>1?1:0,1)+'<span>'+x.n+'</span>';
+  b.className=x.id===s.ksz?'on':'';b.onclick=()=>{s.ksz=x.id;s.pis={};if(x.g>1&&ile12(x,s.ruch)!==12)s.ruch=1;rys()};kafle.appendChild(b)});
+ $('bWiecej').textContent=s.wiecej?'mniej':'więcej kształtów';
+ const pr=$('przejscie');pr.innerHTML='';
+ if(k.g>1){
+  pr.innerHTML=`<div class="male" style="margin-top:10px">Po ${k.w} tonacjach następna grupa zaczyna się… (dotknij tu albo na kole)</div><div class="rzad" id="ruchy" style="margin-top:4px"></div>`;
+  RUCH.forEach(([v,o])=>{const n=ile12(k,v),b=document.createElement('button');
+   b.innerHTML=o+(n<12?'<br><small>tylko '+n+'/12</small>':'');b.disabled=n<12;b.className=v===s.ruch?'ruch on':'ruch';
+   b.onclick=()=>{s.ruch=v;s.pis={};rys()};$('ruchy').appendChild(b)});
+ }
+ $('kolo').innerHTML=koloSvg(k,s.ruch);
+ $('kolo').querySelectorAll('g[data-d]').forEach(g=>g.onclick=()=>{const d=+g.dataset.d;if(k.g>1&&d&&ile12(k,d)===12){s.ruch=d;s.pis={};rys()}});
+ $('ok12').textContent='✓ '+new Set(w.kol).size+' z 12 tonacji';
+ const t=$('tonacje');t.innerHTML='';
+ w.kol.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML='<small>'+(i+1)+'</small>'+nazwa(d,i);
+  if(i===0){b.className='start';b.title='tonacja z pliku – bez zmian';b.disabled=false}
+  else b.onclick=()=>{s.pis[i]=(s.pis[i]||s.remis)==='b'?'#':'b';rys()};
+  if(k.g>1)b.style.borderBottom='3px solid '+KOLORY[Math.floor(i/k.w)%6];t.appendChild(b)});
+ segment($('remis'),[['b','przy remisie ♭'],['#','przy remisie ♯']],s.remis,v=>{s.remis=v;s.pis={}});
+ if(document.activeElement!==$('tytul'))$('tytul').value=s.tytul;
+
+ const dec=$('decyzje');dec.innerHTML='';
+ [['p2','Fraza krótsza niż suwak',[['x','znak powtórzenia'],['petla','zapętl frazę']]],
+  ['p5','x½ przy nieparzystej liczbie taktów',[['tak','pozwól z uwagą'],['nie','blokuj']]],
+  ['p6','Takty niezaznaczone',[['pomin','pomiń'],['raz','raz na początku']]],
+  ['p7','Transpozycja z pliku',[['zostaw','zostaw + „wyzeruj”'],['zero','zawsze zeruj']]],
+  ['p8','Tytuł wyniku',[['jak','jak w pliku'],['dopisek','z dopiskiem „– 12”']]],
+  ['udost','Wejście z iReala przez „Udostępnij”',[['skrot','Skrót, 0 zł'],['apka','aplikacja, ok. 99 USD/rok']]]
+ ].forEach(([klucz,opis,opcje])=>{const d=document.createElement('div');d.className='decyzja';d.innerHTML='<p>'+opis+'</p><div class="rzad"></div>';
+  segment(d.lastChild,opcje,s[klucz],v=>{s[klucz]=v;if(klucz==='p8')s.tytul=P.tytul+(v==='dopisek'?' – 12':'')});dec.appendChild(d)});
+ rysKartke(w);
+ $('suwak').style.setProperty('--p',(s.dl-1)*25+'%');
+ $('dStyl').textContent=P.styl+' · '+P.tempo+' bpm';
+ $('dKsz').textContent=k.n;
+ $('dIle').innerHTML=s.dl+' takt'+(s.dl===1?'':s.dl<5?'y':'ów')+' · x'+(s.mn===.5?'½':s.mn)+' · <span style="color:'+(w.kratek>192?'#ff8a80':'inherit')+'">'+w.kratek+'/192</span>';
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+$('suwak').oninput=e=>{s.dl=+e.target.value;rys()};
+$('tytul').oninput=e=>{s.tytul=e.target.value;rysKartke(uloz())};
+$('bWiecej').onclick=()=>{s.wiecej=!s.wiecej;rys()};
+const wczytaj=()=>{wybierzPrzyklad((s.prz+1)%2);toast('Makieta: wczytałem drugi przykład.')};
+$('bPlik').onclick=wczytaj;
+$('bWklej').onclick=()=>{$('pole').hidden=!$('pole').hidden;if(!$('pole').hidden)$('pole').focus()};
+$('pole').oninput=()=>{$('pole').value='';$('pole').hidden=true;wczytaj()};
+document.querySelectorAll('.narz button').forEach(b=>b.onclick=()=>{
+ const otw=b.className!=='on';
+ document.querySelectorAll('.narz button').forEach(x=>{x.className='';$(x.dataset.p).hidden=true});
+ if(otw){b.className='on';$(b.dataset.p).hidden=false}
+ $('scena').classList.toggle('otwarte',otw);
+});
+$('bPanel').onclick=e=>{e.stopPropagation();$('panel').classList.toggle('widoczny')};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#panel,#bPanel'))$('panel').classList.remove('widoczny')});
+$('bOtworz').onclick=()=>toast(uloz().kratek>192?'Najpierw zmieść chart w 192 kratkach.':'Makieta: tu otworzy się iReal Pro z gotowym chartem.');
+$('bUdost').onclick=()=>toast('Makieta: tu pojawi się okno udostępniania z plikiem.');
+function start(d){if(d&&d.s){Object.assign(s,d.s);rys()}else wybierzPrzyklad(0)}
+window.claude?.hot?.snapshot(()=>({s}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

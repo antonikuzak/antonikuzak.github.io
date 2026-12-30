@@ -746,7 +746,7 @@ function tytulZDopiskiem(tytul, ksztalt) {
   return `${String(tytul).replace(STARY_DOPISEK, '')} ${dopisek(ksztalt)}`.trim();
 }
 
-return { KSZTALTY, przejscia, kolejnosc, pozycjaNaKole, wierzcholki, losowaKolejnosc, dopisek, tytulZDopiskiem };
+return { KSZTALTY, przejscia, kolejnosc, pozycjaNaKole, wierzcholki, losowaKolejnosc, SYMBOLE, dopisek, tytulZDopiskiem };
 })();
 const M_takty = (() => {
 // Takty frazy: wybór z charta, x½ / x2, układanie kratek w takcie (zadanie S; plan §4).
@@ -1165,7 +1165,7 @@ const M_ekran = (() => {
 const { wczytaj, opis, zapisz, zeSchowka } = M_format;
 const { taktyChartu } = M_takty;
 const { zrob, LIMIT } = M_silnik;
-const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc } = M_ksztalty;
+const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc, SYMBOLE } = M_ksztalty;
 
 const $ = (id) => document.getElementById(id);
 const mod = (n) => ((n % 12) + 12) % 12;
@@ -1183,9 +1183,8 @@ const KAFLE = [
   { nazwa: 'Losowo', para: ['R'] },
 ];
 const IKONA_LOS = '<svg width="52" height="52" viewBox="0 0 52 52"><rect x="8" y="8" width="36" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="17" cy="17" r="3.5"/><circle cx="35" cy="17" r="3.5"/><circle cx="26" cy="26" r="3.5"/><circle cx="17" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/></g></svg>';
-// tercje, kwarta i kwinta symbolami (autor 30.12): 3m, 3w, 4, 5
-const RUCH = [[1, '½ tonu ↑'], [11, '½ tonu ↓'], [2, 'cały ton ↑'], [10, 'cały ton ↓'], [3, '3m ↑'], [9, '3m ↓'],
-  [4, '3w ↑'], [8, '3w ↓'], [5, '4 ↑'], [7, '5 ↑'], [6, 'tryton']];
+// przyciski mają te same symbole co dopisek w nazwie chartu (autor 30.12)
+const RUCH = [1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6].map((v) => [v, SYMBOLE[v]]);
 const PAMIEC = 'irealTranspose.ustawienia';
 
 // pamiętane na urządzeniu

@@ -747,15 +747,15 @@
   // (kraje.json 6.12: PL, BR, US, JP, IT → Europa). Linki Stripe (konto acct_1UicCkIvZaW4n0DM, metadane
   // source: strona_reed, tile, currency; „wlasna” = kwota wpisywana, min. = cena Reed, na start 2× Saxophone) wracają po udanej płatności na #thanks-<kafelek>-<waluta>.
   const WALUTY = {
-    usd: { wlasna: "https://buy.stripe.com/7sY5kE3cT7S2g3ua5LfAc0B", cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    usd: { wlasna: "https://buy.stripe.com/14AbJ27t9dcm18Ab9PfAc0U", cena: n => `$${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [1, "https://buy.stripe.com/7sY4gA9Bh7S24kMcdTfAc0c"], [3, "https://buy.stripe.com/8x24gA8xd5JU3gI0vbfAc0d"], [5, "https://buy.stripe.com/dRmaEY8xd1tE18Aa5LfAc0e"]] },
-    pln: { wlasna: "https://buy.stripe.com/6oU4gA7t92xI6sUfq5fAc0A", cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
+    pln: { wlasna: "https://buy.stripe.com/5kQ00k4gXgoy6sUb9PfAc0X", cena: n => `${n} zł`, jak: "BLIK · karta", linki: [
       [3, "https://buy.stripe.com/3cIaEYfZF1tE5oQdhXfAc06"], [5, "https://buy.stripe.com/8x29AU14Lgoy7wY91HfAc07"], [10, "https://buy.stripe.com/14AcN600H1tE3gIem1fAc08"]] },
-    brl: { wlasna: "https://buy.stripe.com/aFa3cw5l16NYeZq4LrfAc0D", cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
+    brl: { wlasna: "https://buy.stripe.com/bJe14o8xd0pA6sU2DjfAc0Y", cena: n => `R$ ${n}`, jak: "Pix · cartão", linki: [
       [5, "https://buy.stripe.com/14AaEY4gXa0a2cE2DjfAc09"], [15, "https://buy.stripe.com/6oU3cw5l11tEeZqem1fAc0a"], [25, "https://buy.stripe.com/dRmbJ200Hc8i7wY2DjfAc0b"]] },
-    eur: { wlasna: "https://buy.stripe.com/cNiaEY14Lb4e3gIem1fAc0C", cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    eur: { wlasna: "https://buy.stripe.com/cNi5kE4gX8W68B2fq5fAc0V", cena: n => `€${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [1, "https://buy.stripe.com/7sY5kEdRxb4eg3u91HfAc0f"], [3, "https://buy.stripe.com/7sY8wQcNtc8i9F6fq5fAc0g"], [5, "https://buy.stripe.com/4gMaEYfZF7S25oQ6TzfAc0h"]] },
-    jpy: { wlasna: "https://buy.stripe.com/dRmfZi14L2xI5oQem1fAc0E", cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
+    jpy: { wlasna: "https://buy.stripe.com/4gM6oIcNtegq9F6dhXfAc0W", cena: n => `¥${n}`, jak: "Card · Apple Pay · Google Pay", linki: [
       [150, "https://buy.stripe.com/aFadRa4gX4FQeZq5PvfAc0i"], [450, "https://buy.stripe.com/5kQ7sMaFl8W68B25PvfAc0j"], [750, "https://buy.stripe.com/aFa6oIcNt4FQ6sU91HfAc0k"]] },
   };
   // waluta: pierwszy pasujący język z listy przeglądarki; region (pl-PL, pt-BR, it-IT, en-IE…) ma pierwszeństwo,

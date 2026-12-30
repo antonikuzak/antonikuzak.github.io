@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Próba iReal">
+<title>Próba iReal</title>
+<style>
+body{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 60px;font:17px/1.4 -apple-system,Helvetica,Arial,sans-serif;background:#f4f1ea;color:#111}
+main{max-width:720px;margin:auto}
+h1{font-size:24px;margin:0 0 8px}
+section{background:#fff;border:1px solid #ccc;border-radius:12px;padding:14px;margin:14px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{margin:6px 0}
+button,.btn{display:inline-block;font:inherit;font-weight:600;padding:12px 16px;margin:4px 8px 4px 0;border:0;border-radius:10px;background:#111;color:#fff;text-decoration:none}
+input[type=file]{font:inherit;width:100%;padding:8px 0}
+textarea,input[type=text]{box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #999;border-radius:8px}
+#strefa{border:3px dashed #888;border-radius:12px;padding:34px 10px;text-align:center}
+#strefa.nad{background:#dfeedd}
+.auto{font:14px/1.4 ui-monospace,Menlo,monospace;background:#eee;border-radius:8px;padding:8px;white-space:pre-wrap;word-break:break-all;min-height:1.4em}
+.ocena{margin-top:10px;border-top:1px solid #ddd;padding-top:8px}
+.ocena button{background:#ddd;color:#111}
+.ocena button.wyb.tak{background:#1a7f37;color:#fff}
+.ocena button.wyb.nie{background:#b3261e;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>Próba iPada – iReal</h1>
+<section>
+<p><b>Uruchomiona z:</b> <span id="skad"></span></p>
+<p><b>System wg przeglądarki:</b> <span id="system"></span></p>
+<p class="auto" id="ua"></p>
+<p>Wersja iPadOS (Ustawienia → Ogólne → To urządzenie):<br><input type="text" id="wersja" inputmode="decimal"></p>
+</section>
+
+<section data-nr="1"><h2>1. Wybór pliku HTML z Plików</h2>
+<input type="file" id="plik">
+<p class="auto"></p></section>
+
+<section data-nr="2"><h2>2. Wklejenie ze schowka</h2>
+<p>Pomocniczo: <button id="kopLink">Skopiuj link próbny</button><button id="kopHtml">Skopiuj cały HTML</button></p>
+<button id="wklej">Wklej przyciskiem</button>
+<p>albo przytrzymaj pole i wybierz „Wklej”:</p>
+<textarea id="pole" rows="3"></textarea>
+<p class="auto"></p></section>
+
+<section data-nr="3"><h2>3. Przeciągnięcie pliku</h2>
+<div id="strefa">Upuść tu plik HTML z aplikacji Pliki (dwie aplikacje obok siebie)</div>
+<p class="auto"></p></section>
+
+<section data-nr="4"><h2>4. Link irealb:// do gotowego chartu</h2>
+<a class="btn" id="link4a">4a. Otwórz w iReal Pro</a>
+<a class="btn" id="link4b" target="_blank" rel="noopener">4b. To samo w nowym oknie</a>
+<p class="auto"></p></section>
+
+<section data-nr="5"><h2>5. Udostępnienie pliku HTML</h2>
+<button id="udostepnij">Udostępnij plik</button>
+<p class="auto"></p></section>
+
+<section data-nr="6"><h2>6. Pobranie pliku</h2>
+<a class="btn" id="pobierz">Pobierz plik</a>
+<p class="auto"></p></section>
+
+<section>
+<button id="kopWyniki">Kopiuj wszystkie wyniki</button>
+<p class="auto" id="raport"></p>
+</section>
+</main>
+<script>
+const HTML = "\u003c!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n\u003chtml xmlns=\"http://www.w3.org/1999/xhtml\">\n   \u003chead>\n      \u003cmeta name=\"viewport\" content=\"width=device-width, minimum-scale=1, maximum-scale=1\" />\n      \u003cmeta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n      \u003ctitle>iReal Pro\u003c/title>\n      \u003cstyle type=\"text/css\">\n         .help {\n         font-size: small;\n         color: #999999;\n         }\n         .metadata {\n         font-size: x-small;\n         color: #666666;\n         }\n      \u003c/style>\n   \u003c/head>\n   \u003cbody style=\"color: rgb(230, 227, 218); background-color: rgb(27, 39, 48); font-family: Helvetica,Arial,sans-serif;\" alink=\"#b2e0ff\" link=\"#94d5ff\" vlink=\"#b2e0ff\">\n      \u003cbr/>\u003cbr/>\n      \u003ch3>\u003ca href=\"irealb://Dominant%207%20Practice=Composer%20Unknown==Medium%20Swing=C=10=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Jazz%2DMedium%20Up%20Swing=180=3\">Dominant 7 Practice\u003c/a> - Unknown Composer\u003cbr/>\u003c/h3>\u003cbr/>\n      \u003cp>\u003c/p>\u003cbr/>\n      \u003cbr/>Made with iReal Pro\n      \u003ca href=\"https://www.irealpro.com\">\u003cimg src=\"https://forums.irealpro.com/ireal-pro-logo-50.png\" width=\"25\" height=\"25\" hspace=\"10\" alt=\"\"/>\u003c/a>\n      \u003cbr/>\u003cbr/>\u003cspan class=\"help\">- iOS: tap Share/Export and choose iReal Pro.\u003cbr />- Mac: drag the .html file on the iReal Pro App icon in the dock.\u003c/span>\u003cbr/>\n      \u003cbr/>\u003cspan class=\"metadata\">6 Dec 2026 \u2014 iReal Pro 2026.8 \u2014 iOS 26.7\u003c/span>\n   \u003c/body>\n\u003c/html>";
+const LINK = "irealb://Dominant%207%20Practice=Composer%20Unknown==Medium%20Swing=C=10=1r34LbKcu7ZL%20lc7XyQKbEZL%20lcKQyX7bBLZ%20lcKQyX7FZL%20lc7XyQKC44T%5B7EZL%20yQKclX7BZL%20lcKQyX7bZGL%20lcKQyX7bDZL%20yQKclX7bA%7CXyQKcl%20LZA7XyQKcl%20LZD7XyQKcl%20LZG7XyQKcl%20%20%5D%20=Jazz%2DMedium%20Up%20Swing=180=3";
+const NAZWA = "dominant-7-pattern-1-ireal-pro.html";
+const $ = id => document.getElementById(id);
+const zIkony = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const TRYB = zIkony ? "ikona" : "karta przeglądarki";
+const KLUCZ = "ireal-proba-" + (zIkony ? "ikona" : "karta");
+let stan = {};
+try { stan = JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) {}
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch (e) {} };
+
+$("skad").textContent = zIkony ? "IKONY na ekranie początkowym" : "zwykłej karty (Safari)";
+const ua = navigator.userAgent;
+const os = ua.match(/OS (\d+[_\d]*) like Mac/), saf = ua.match(/Version\/([\d.]+)/);
+$("system").textContent = (os ? "iOS/iPadOS " + os[1].replace(/_/g, ".") : ua.includes("Macintosh") && navigator.maxTouchPoints > 1 ? "iPad (przedstawia się jak Mac)" : navigator.platform) + (saf ? ", Safari " + saf[1] : "");
+$("ua").textContent = ua;
+$("wersja").value = stan.wersja || "";
+$("wersja").oninput = e => { stan.wersja = e.target.value; zapisz(); };
+
+const sekcja = nr => document.querySelector('section[data-nr="' + nr + '"]');
+function wynik(nr, tekst) {
+  stan["auto" + nr] = tekst; zapisz();
+  sekcja(nr).querySelector(".auto").textContent = tekst;
+}
+function opisz(t) {
+  const m = t.match(/irealb(?:ook)?:\/\/[^"'<\s]+/);
+  let tytul = "";
+  if (m) { try { tytul = decodeURIComponent(m[0].replace(/^irealb(ook)?:\/\//, "")).split("=")[0]; } catch (e) { tytul = "(nie da się odkodować)"; } }
+  return t.length + " znaków, " + (m ? "link jest, tytuł: " + tytul : "BRAK linku irealb://");
+}
+const blad = e => "BŁĄD: " + (e && (e.name + " – " + e.message) || e);
+
+async function czytajPlik(nr, f) {
+  try { wynik(nr, "Plik: " + f.name + " (" + (f.type || "bez typu") + ")\n" + opisz(await f.text())); }
+  catch (e) { wynik(nr, blad(e)); }
+}
+$("plik").onchange = e => { if (e.target.files[0]) czytajPlik(1, e.target.files[0]); };
+
+async function kopiuj(t, nr) {
+  try { await navigator.clipboard.writeText(t); wynik(nr, "Skopiowane: " + t.length + " znaków. Teraz wklej."); }
+  catch (e) { wynik(nr, blad(e)); }
+}
+$("kopLink").onclick = () => kopiuj(LINK, 2);
+$("kopHtml").onclick = () => kopiuj(HTML, 2);
+$("wklej").onclick = async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    wynik(2, "Przycisk: " + (t ? opisz(t) : "schowek nie dał tekstu"));
+  } catch (e) { wynik(2, "Przycisk: " + blad(e)); }
+};
+$("pole").addEventListener("paste", e => {
+  const d = e.clipboardData, typy = [...d.types];
+  const t = d.getData("text/plain") || d.getData("text/uri-list") || d.getData("text/html");
+  wynik(2, "Pole: typy " + (typy.join(", ") || "brak") + "\n" + opisz(t || ""));
+});
+
+const strefa = $("strefa");
+for (const n of ["dragenter", "dragover"]) strefa.addEventListener(n, e => { e.preventDefault(); strefa.classList.add("nad"); });
+strefa.addEventListener("dragleave", () => strefa.classList.remove("nad"));
+strefa.addEventListener("drop", e => {
+  e.preventDefault(); strefa.classList.remove("nad");
+  const d = e.dataTransfer;
+  if (d.files.length) return czytajPlik(3, d.files[0]);
+  const t = d.getData("text/plain") || d.getData("text/uri-list") || d.getData("text/html");
+  wynik(3, "Bez pliku; typy: " + ([...d.types].join(", ") || "brak") + "\n" + opisz(t || ""));
+});
+// upuszczenie obok strefy nie może otworzyć pliku zamiast strony
+for (const n of ["dragover", "drop"]) window.addEventListener(n, e => e.preventDefault());
+
+for (const [id, n] of [["link4a", "4a"], ["link4b", "4b"]]) {
+  $(id).href = LINK;
+  $(id).addEventListener("click", () => wynik(4, "Dotknięto " + n + " – czy otworzył się iReal Pro?"));
+}
+
+$("udostepnij").onclick = async () => {
+  const f = new File([HTML], NAZWA, { type: "text/html" });
+  if (!navigator.share) return wynik(5, "Ta przeglądarka nie ma udostępniania.");
+  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return wynik(5, "Udostępnianie plików HTML niedostępne (canShare = nie).");
+  try { await navigator.share({ files: [f] }); wynik(5, "Okno udostępniania zakończone bez błędu."); }
+  catch (e) { wynik(5, e.name === "AbortError" ? "Okno zamknięte bez wyboru." : blad(e)); }
+};
+
+$("pobierz").href = URL.createObjectURL(new Blob([HTML], { type: "text/html" }));
+$("pobierz").download = NAZWA;
+$("pobierz").addEventListener("click", () => wynik(6, "Dotknięto – czy plik jest w Plikach → Pobrane?"));
+
+function raport() {
+  let t = "Tryb: " + TRYB + "\nSystem: " + $("system").textContent + ", wpisane: " + (stan.wersja || "–") + "\n";
+  for (let i = 1; i <= 6; i++) t += i + ": " + (stan["ocena" + i] || "–") + (stan["uwaga" + i] ? " | " + stan["uwaga" + i] : "") + " | " + (stan["auto" + i] || "").replace(/\n/g, " ") + "\n";
+  return t;
+}
+document.querySelectorAll("section[data-nr]").forEach(s => {
+  const nr = s.dataset.nr, o = document.createElement("div");
+  o.className = "ocena";
+  o.innerHTML = '<b>Wynik:</b> <button class="tak">działa</button><button class="nie">nie działa</button><input type="text" placeholder="uwaga (co się stało)">';
+  const [tak, nie] = o.querySelectorAll("button"), uw = o.querySelector("input");
+  const maluj = () => { tak.classList.toggle("wyb", stan["ocena" + nr] === "działa"); nie.classList.toggle("wyb", stan["ocena" + nr] === "nie działa"); };
+  tak.onclick = () => { stan["ocena" + nr] = "działa"; zapisz(); maluj(); };
+  nie.onclick = () => { stan["ocena" + nr] = "nie działa"; zapisz(); maluj(); };
+  uw.value = stan["uwaga" + nr] || "";
+  uw.oninput = () => { stan["uwaga" + nr] = uw.value; zapisz(); };
+  s.appendChild(o); maluj();
+  s.querySelector(".auto").textContent = stan["auto" + nr] || "";
+});
+$("kopWyniki").onclick = async () => {
+  const t = raport();
+  $("raport").textContent = t;
+  try { await navigator.clipboard.writeText(t); } catch (e) {}
+};
+</script>
+</body>
+</html>

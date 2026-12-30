@@ -1472,6 +1472,8 @@
   obserwuj();
 })();
 </script>
+<!-- Licznik ma widzieć ?z= (skąd wejście): bez tego count.js bierze adres z <link rel="canonical">, czyli zawsze „/”. -->
+<script>window.goatcounter = { path: () => location.pathname + location.search };</script>
 <script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -727,7 +727,26 @@ function losowaKolejnosc(los = Math.random) {
   return [0, ...reszta];
 }
 
-return { KSZTALTY, przejscia, kolejnosc, pozycjaNaKole, wierzcholki, losowaKolejnosc };
+// Dopisek w nazwie chartu (autor 30.12): ruch w grupie i – przy kilku grupach – przesunięcie między nimi.
+const SYMBOLE = { 1: '↑½', 11: '↓½', 2: '↑1', 10: '↓1', 3: '↑♭3', 9: '↓♭3', 4: '↑3', 8: '↓3', 5: '↑4', 7: '↑5', 6: '♯4' };
+const SYMBOL = '(?:[↑↓](?:½|1|♭3|3|4|5)|♯4)';
+const STARY_DOPISEK = new RegExp(`\\s*\\((?:\\?|${SYMBOL}(?: · ${SYMBOL})?)\\)\\s*$`, 'u');
+
+/** → „(↑½)”, „(↑♭3 · ↑½)”, „(?)” dla losowej kolejności. */
+function dopisek({ krok, przejscie = 0, losowa }) {
+  if (losowa) return '(?)';
+  const k = opisKroku(krok);
+  const czesci = [SYMBOLE[k.krok]];
+  if (k.grup > 1) czesci.push(SYMBOLE[mod12(przejscie)]);
+  return `(${czesci.join(' · ')})`;
+}
+
+/** Tytuł z aktualnym dopiskiem; dopisek dodany wcześniej przez narzędzie jest zastępowany. */
+function tytulZDopiskiem(tytul, ksztalt) {
+  return `${String(tytul).replace(STARY_DOPISEK, '')} ${dopisek(ksztalt)}`.trim();
+}
+
+return { KSZTALTY, przejscia, kolejnosc, pozycjaNaKole, wierzcholki, losowaKolejnosc, dopisek, tytulZDopiskiem };
 })();
 const M_takty = (() => {
 // Takty frazy: wybór z charta, x½ / x2, układanie kratek w takcie (zadanie S; plan §4).
@@ -917,7 +936,7 @@ const M_silnik = (() => {
 
 const { wczytaj, opis, zapisz, zloz } = M_format;
 const { pc, transponujFraze, nazwaTonacji } = M_transpozycja;
-const { KSZTALTY, kolejnosc } = M_ksztalty;
+const { KSZTALTY, kolejnosc, tytulZDopiskiem } = M_ksztalty;
 const { Blad, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz } = M_takty;
 
 const KOMPOZYTOR = 'Kuzak Antoni';
@@ -1109,7 +1128,7 @@ function licz(piosenka, u, wynik) {
   }
   const muzyka = zloz(takty);
   const zmiany = { muzyka, kompozytor: KOMPOZYTOR };
-  if (u.tytul) zmiany.tytul = u.tytul;
+  zmiany.tytul = tytulZDopiskiem(u.tytul || info.tytul, u.ksztalt);
   const klucz = PRYMA.exec(info.tonacja ?? '')?.[0];
   if (u.obrot && klucz) {
     const reszta = info.tonacja.slice(klucz.length);
@@ -1241,6 +1260,9 @@ function licz(inne) {
   }
 }
 
+/** Tytuł taki, jaki trafi do iReala (z dopiskiem kształtu). */
+const pelnyTytul = () => (wynik?.piosenka ? opis(wynik.piosenka).tytul : tytul);
+
 // --- wczytanie -----------------------------------------------------------------
 
 function wczytajTekst(tekst) {
@@ -1357,7 +1379,7 @@ function rysKartke() {
       <div class="kom${bladPliku ? ' zle' : ''}">${esc(bladPliku || 'Wczytaj chart: „Wybierz plik”, „Wklej” albo przeciągnij tu plik z iReal Pro.')}</div>`;
     return;
   }
-  let h = `<div class="naglowek"><span>(${esc(chart.info.stylChartu)})</span><b>${esc(tytul)}</b><span>Antoni Kuzak</span></div>`;
+  let h = `<div class="naglowek"><span>(${esc(chart.info.stylChartu)})</span><b>${esc(pelnyTytul())}</b><span>Antoni Kuzak</span></div>`;
   h += wynik.bledy.map((b) => `<div class="kom zle" style="margin-bottom:12px">${esc(b)}</div>`).join('');
   for (const l of linie(wynik.takty)) {
     h += '<div class="wiersz">';
@@ -1715,7 +1737,7 @@ async function pobierz(plik) {
 
 async function udostepnij() {
   if (!wynik?.piosenka) return;
-  const nazwa = (tytul.replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim() || 'chart') + ' - 12.html';
+  const nazwa = (pelnyTytul().replace('(?)', '(losowo)').replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim() || 'chart') + ' - 12.html';
   const plik = new File([zapisz(wynik.piosenka).html], nazwa, { type: 'text/html' });
   if (navigator.canShare?.({ files: [plik] })) {
     try {

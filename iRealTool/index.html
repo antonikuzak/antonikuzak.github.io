@@ -762,6 +762,18 @@ function taktyChartu(muzyka) {
   return rozbierz(muzyka).filter((t) => !t.wypelniacz && t.kratki.length);
 }
 
+/** Ile taktów (z listy `taktyChartu`) stoi w pierwszej linijce charta (16 kratek). */
+function pierwszaLinia(muzyka) {
+  let kolumna = 0;
+  let ile = 0;
+  for (const t of rozbierz(muzyka)) {
+    if (kolumna >= 16) break;
+    if (!t.wypelniacz && t.kratki.length) ile += 1;
+    kolumna += t.kratki.length;
+  }
+  return ile;
+}
+
 const POZA_FRAZA = [
   [/^N\d$/, 'wolta (1., 2.)'], [/^Q$/, 'koda'], [/^S$/, 'segno'],
   [/^<.*(D\.\s?C\.|D\.\s?S\.|Fine).*>$/i, 'D.C. / D.S. / Fine'],
@@ -929,7 +941,7 @@ function uloz(t, w, pierwszaTonacja) {
   return { kratki, dodatki };
 }
 
-return { Blad, taktyChartu, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz };
+return { Blad, taktyChartu, pierwszaLinia, fraza, powtorzenie, rozpiszR, razy2, naPol, uloz };
 })();
 const M_silnik = (() => {
 // Silnik: piosenka + ustawienia → chart z 12 tonacjami (zadanie S; Kontrakt na tablicy).
@@ -1163,7 +1175,7 @@ const M_ekran = (() => {
 // Ekran narzędzia (zadanie U): wygląd z zatwierdzonej makiety, liczenie z silnika.
 
 const { wczytaj, opis, zapisz, zeSchowka } = M_format;
-const { taktyChartu } = M_takty;
+const { taktyChartu, pierwszaLinia } = M_takty;
 const { zrob, LIMIT } = M_silnik;
 const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc, SYMBOLE } = M_ksztalty;
 
@@ -1271,7 +1283,7 @@ function wczytajTekst(tekst) {
     const takty = taktyChartu(piosenka.muzyka);
     if (!takty.length) throw new Error('Chart jest pusty.');
     chart = { piosenka, info: opis(piosenka), takty, ile: piosenki.length };
-    zazn = [0, takty.length <= 8 ? takty.length - 1 : 0];
+    zazn = [0, Math.max(pierwszaLinia(piosenka.muzyka), 1) - 1]; // domyślnie pierwsza linijka (autor 30.12)
     kotwica = null;
     pis = {};
     s.ksz = 'A2'; // po otwarciu pliku zawsze po kole kwintowym w lewo (autor 30.12)
@@ -1282,8 +1294,9 @@ function wczytajTekst(tekst) {
     tytul = chart.info.tytul;
     bladPliku = '';
     zrodlo = tekst;
-    // cały krótki chart się nie nadaje (np. powtórka) → zacznij od pierwszego taktu
-    if (zazn[1] > 0 && licz({ dlugosc: zazn[1] + 1, szerokosc: 'auto', mnoznik: 1 }).bledy.length) zazn = [0, 0];
+    // linijka się nie nadaje w całości (np. powtórka, wolta) → skracaj o takt
+    while (zazn[1] > 0 && licz({ dlugosc: zazn[1] + 1, szerokosc: 'auto', mnoznik: 1 }).bledy.length) zazn = [0, zazn[1] - 1];
+    s.dl = zazn[1] + 1; // jedna tonacja = dokładnie zaznaczone takty
     $('tytul').value = tytul;
     $('panel').classList.remove('widoczny');
     rys();

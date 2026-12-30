@@ -1265,6 +1265,12 @@ function wczytajTekst(tekst) {
 
 function zeSkrotu() {
   if (!location.hash.startsWith('#b64=')) return;
+  if (!location.hash.slice(5).trim()) {
+    bladPliku = 'Skrót przysłał pusty chart. W aplikacji Skróty, w kroku „URL”, wstaw po znaku = zmienną z kroku „Zakoduj Base64”.';
+    rys();
+    $('panel').classList.add('widoczny');
+    return;
+  }
   let tekst;
   try {
     const bajty = Uint8Array.from(atob(decodeURIComponent(location.hash.slice(5)).replace(/\s/g, '')), (c) => c.charCodeAt(0));

@@ -1,6 +1,6 @@
 // Praca bez internetu (zadanie W). Zasięg: tylko folder narzędzia.
 // Z siecią zawsze świeża wersja (i zapis w pamięci), bez sieci – ostatnia zapisana.
-const PAMIEC = 'ireal-transpose-b9eb4bb9';
+const PAMIEC = 'ireal-transpose-b4718bbe';
 const PLIKI = ['./', 'ikona-180.png'];
 
 self.addEventListener('install', (e) => {

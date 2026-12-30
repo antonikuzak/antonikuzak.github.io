@@ -527,7 +527,19 @@ function zloz(takty) {
   return zwin(wynik);
 }
 
-return { wczytaj, opis, zapisz, rozbierz, zloz };
+/** Tekst ze schowka: Skrót kopiuje chart zakodowany Base64 – odkoduj; każdy inny tekst oddaj bez zmian. */
+function zeSchowka(tekst) {
+  const t = String(tekst).trim().replace(/^.*#b64=/s, '').replace(/\s/g, '');
+  if (t.length < 16 || !/^[A-Za-z0-9+/]+={0,2}$/.test(t)) return tekst;
+  try {
+    const wynik = new TextDecoder().decode(Uint8Array.from(atob(t), (c) => c.charCodeAt(0)));
+    return wynik.includes('irealb://') ? wynik : tekst;
+  } catch {
+    return tekst;
+  }
+}
+
+return { wczytaj, opis, zapisz, rozbierz, zloz, zeSchowka };
 })();
 const M_transpozycja = (() => {
 // Transpozycja frazy i pisownia akordów (zadanie B2; Kontrakt: tablica, zasady: plan §3).
@@ -1131,7 +1143,7 @@ return { KOMPOZYTOR, LIMIT, zrob };
 const M_ekran = (() => {
 // Ekran narzędzia (zadanie U): wygląd z zatwierdzonej makiety, liczenie z silnika.
 
-const { wczytaj, opis, zapisz } = M_format;
+const { wczytaj, opis, zapisz, zeSchowka } = M_format;
 const { taktyChartu } = M_takty;
 const { zrob, LIMIT } = M_silnik;
 const { KSZTALTY, przejscia, pozycjaNaKole, wierzcholki, losowaKolejnosc } = M_ksztalty;
@@ -1772,14 +1784,15 @@ $('tytul').oninput = (e) => { tytul = e.target.value; if (chart) rys(); };
 $('bPlik').onclick = () => $('plik').click();
 $('plik').onchange = (e) => { wczytajPlik(e.target.files[0]); e.target.value = ''; };
 $('bWklej').onclick = () => {
-  $('pole').hidden = !$('pole').hidden;
-  if (!$('pole').hidden) $('pole').focus();
+  // pole zostaje jako zapas (przytrzymaj → „Wklej”), gdy schowka nie da się odczytać przyciskiem
+  $('pole').hidden = false;
+  navigator.clipboard?.readText().then(wklejone).catch(() => {});
 };
 function wklejone(tekst) {
   if (!tekst.trim()) return;
   zapomnijSkrot();
   $('pole').value = '';
-  if (wczytajTekst(tekst)) $('pole').hidden = true;
+  if (wczytajTekst(zeSchowka(tekst))) $('pole').hidden = true;
 }
 $('pole').addEventListener('paste', (e) => {
   // w schowku z iReala link bywa tylko w wersji HTML

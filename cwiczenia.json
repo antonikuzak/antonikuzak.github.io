@@ -584,6 +584,25 @@
    "ireal": "irealb://I%2DVI%2DII%2DV=Kuzak%20Antoni==Medium%20Swing=Eb=2=1r34LbKcu7bBZL7b6%20G%2DA%7CZL7E%207%2DBZL7%2DF%23%206AZL7F%207%2DCZL7b6%20F%2DB44T%5B%2DD%206F7LZG6%207%2DbAZL7%2DbE%206b%7CGZL7D%207%2DAZL7%2DE%20Db7LZbE%207%2DD%7CZL77%20C7LFZL7%2DC%206bEZL7B7%20%2D%23FZL7%2D%23C%206E%7CZ%2D7%20Bb%2DGZL77G%207%2DLZE%2D7A%206C%7CZL7bA%207%2DbZEL7%2DbB%206bDZL7A%20%2D7LZD7%2DB%206LZB6%20Ab%2D7LZDb%2D7%20Gb7%20Z%20=Salsa%2DCuba%3A%20Mambo=0=30",
    "ireal_file": "cwiczenia/major-6-workout-2/major-6-workout-2-ireal-pro.html",
    "skale": ["Major (Ionian)"]
+  },
+  {
+   "nr": 25,
+   "id": "half-whole-triton-sub",
+   "title": "Half-Whole / Tritone Sub",
+   "progression": "The half-whole diminished scale over a dominant chord, with the tritone sub hidden inside it, resolving to a major 6/9 chord.",
+   "details": "workout · alt sax · iReal 265 BPM",
+   "date": "2027-01-02",
+   "publish": "2027-01-02T23:00:00+01:00",
+   "poster": "cwiczenia/half-whole-triton-sub/poster.jpg",
+   "nuty": "cwiczenia/half-whole-triton-sub/nuty.png",
+   "pdf": {"Eb": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-sheet-music-eb.pdf", "Bb": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-sheet-music-bb.pdf", "Tpt": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-sheet-music-tpt.pdf", "C": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-sheet-music-c.pdf", "Bass": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-backing-track.m4a",
+   "ireal": "irealb://V7b9%2311%20%2D%20I6%5C9%20%284bar%29=Kuzak%20Antoni==Medium%20Swing=C=6=1r34LbKcu7bBZL%207b9%231X11%239b7FZL%20lcKyQX96FZL%20lcKQyX1yQKclC44T%5BX11%239Kcl%20LL%20lcKQyX96bEZLl%20cKQyX11%239b7bBZZEb7bQyX96%20lcKQ%20LZAbDZL%20lcKQyX11%2397bbA%7CZL%20lcKQyX96b69XylcKQyBZL%20lb9%231111%239b7%23FZL%20lcKyQX96bGZL%20lcKQyXXyQKc7bDZLKQyX1Kcl%20LEZL%20lcKQyX96EZ%20LlcKQyX11%239b7BZ7b9%231QyX96%239b7DA69XyKQyX96DZL%20lcKQXy11%239b7AZL%20lcKQcl%20LZZL%20lc11XyQKcl%20LZG69XyQKcl%20LZG7b9%2311XyQKcl%20LZC69XyQKcl%20%20%5D=Jazz%2DBossa%20Nova=265=30",
+   "ireal_file": "cwiczenia/half-whole-triton-sub/half-whole-triton-sub-ireal-pro.html",
+   "skale": [
+    "Dominant Diminished (H-W)",
+    "Major (Ionian)"
+   ]
   }
  ]
 }

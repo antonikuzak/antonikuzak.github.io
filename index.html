@@ -501,6 +501,17 @@
   .przecw { width: 100%; min-height: 44px; margin-top: 12px; background: transparent; color: var(--ink); border: 2px dashed var(--ink); font: 800 13px var(--txt); cursor: pointer; }
   .przecw[aria-pressed="true"] { background: var(--em); border: 2px solid var(--em); color: var(--czern); }
   .card[hidden] { display: none !important; }
+  /* „Zgłoś problem” w stopce */
+  footer .zglos { display: block; margin-top: 12px; min-height: 44px; padding: 0 16px; cursor: pointer; font: 700 14px var(--txt); color: var(--ink); background: transparent; border: 2px solid var(--gold); border-radius: 0; }
+  dialog.blad { width: min(420px, calc(100vw - 24px)); padding: 20px; background: var(--paper); color: var(--ink); border: 3px solid var(--gold); border-radius: 0; }
+  dialog.blad::backdrop { background: rgb(0 0 0 / .6); }
+  dialog.blad .hand { font-size: 24px; margin: 0 44px 14px 0; }
+  dialog.blad .zamknij { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; font-size: 24px; background: none; border: 0; color: var(--ink); cursor: pointer; }
+  dialog.blad label { display: block; font-weight: 600; margin-bottom: 6px; }
+  dialog.blad textarea { width: 100%; padding: 10px; font: 16px/1.4 var(--txt); background: #111; color: var(--ink); border: 2px solid var(--line); border-radius: 0; resize: vertical; }
+  dialog.blad .wyslij { width: 100%; min-height: 48px; margin-top: 12px; cursor: pointer; font: 700 16px var(--txt); background: var(--gold); color: #111; border: 0; }
+  dialog.blad .adres { font-size: 13px; color: var(--grey); margin: 12px 0 0; overflow-wrap: anywhere; }
+  dialog.blad .kopiuj { font: inherit; color: var(--ink); background: none; border: 1.5px solid var(--grey); padding: 4px 10px; cursor: pointer; }
 </style>
 </head>
 <body class="ad">
@@ -523,8 +534,9 @@
   <h2 class="lista-tytul" data-t="wszystkie">All exercises</h2>
   <div id="filtry"></div>
   <main id="lista"><p class="empty" data-t="loading">Loading exercises…</p><nav aria-label="All exercises"><ul><li><a href="/cwiczenia/major-6-workout-2/">Major 6 - Workout 2</a></li><li><a href="/cwiczenia/dominant-7-workout-2/">Dominant 7 - Workout 2</a></li><li><a href="/cwiczenia/v-i-pattern-1/">V-I - Pattern 1</a></li><li><a href="/cwiczenia/dominant-7-triad-pair-1/">Dominant 7 - Triad Pair 1</a></li><li><a href="/cwiczenia/major-ii-vsharp5-i-workout-1/">Major II-V♯5-I - Workout 1</a></li><li><a href="/cwiczenia/dominant-7-11/">Dominant 7#11 - Pattern 1</a></li><li><a href="/cwiczenia/minor-ii-v-i-workout-1/">Minor II-V-I - Workout 1</a></li><li><a href="/cwiczenia/pentatonic-pattern-1/">Pentatonic - Pattern 1</a></li><li><a href="/cwiczenia/blues-lick-2/">Blues - Lick 2</a></li><li><a href="/cwiczenia/dominant-13b9-pattern-1/">Dominant 13b9 - Pattern 1</a></li><li><a href="/cwiczenia/major-7-9-4-parker/">Major 7 - Parker 9/4</a></li><li><a href="/cwiczenia/blues-lick-1/">Blues - Lick 1</a></li><li><a href="/cwiczenia/diminished-half-whole-workout-1/">Diminished - Half Whole - Workout 1</a></li><li><a href="/cwiczenia/dominant-7-pattern-1/">Dominant 7 Pattern 1</a></li><li><a href="/cwiczenia/major-7-pattern-1/">Major 7 Pattern 1</a></li><li><a href="/cwiczenia/minor-7-pattern-1/">Minor 7 Pattern 1</a></li><li><a href="/cwiczenia/minor-11-triad-pairs/">Minor 11 (Triad Pairs)</a></li><li><a href="/cwiczenia/major-6-9-afro-pentatonic/">Major 6/9 Afro Pentatonic</a></li><li><a href="/cwiczenia/major-blues-lick-dominant-7/">Major Blues Lick (Dominant 7)</a></li><li><a href="/cwiczenia/dominant-7-cycle-1/">Dominant 7 (Cycle 1)</a></li><li><a href="/cwiczenia/altered-dominant7-workout-1/">Altered Dominant7 (workout 1)</a></li><li><a href="/cwiczenia/maj6/">Maj6 – Major Workout</a></li><li><a href="/cwiczenia/minor-ii-v-i/">Minor II-V-I</a></li><li><a href="/cwiczenia/pentatonic-shape-1/">Pentatonic Shape 1</a></li><li><a href="/cwiczenia/rocking-around-christmas-lick/">Rocking Around - Christmas Lick</a></li></ul></nav></main>
-  <footer data-th="foot">
-    Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.
+  <footer>
+    <span data-th="foot">Backing tracks created with <a href="https://www.irealpro.com/">iReal Pro</a>. Sheet music © Antoni Kuzak.</span>
+    <button class="zglos" type="button" data-t="zglos">Report a problem</button>
   </footer>
 </div>
 <dialog class="wsparcie" id="wsparcie" closedby="any" data-ta="support" aria-label="Support my work">
@@ -535,13 +547,21 @@
   <div class="ile" role="group" data-ta="howmany" aria-label="How many reeds"></div>
   <p class="jak"></p>
 </dialog>
+<dialog class="blad" id="blad" closedby="any" aria-labelledby="bladT">
+  <button class="zamknij" type="button" data-ta="close" aria-label="Close">×</button>
+  <p class="hand" id="bladT" data-t="zglos">Report a problem</p>
+  <label for="bladOpis" data-t="coNie">What isn't working?</label>
+  <textarea id="bladOpis" rows="4" maxlength="1000"></textarea>
+  <button class="wyslij" type="button" data-t="wyslij">Send by e-mail</button>
+  <p class="adres"><span data-t="albo">Or write to</span> <b>contact@antonikuzak.com</b> <button class="kopiuj" type="button" data-t="kopiuj">Copy</button></p>
+</dialog>
 <a class="na-gore" href="#" data-ta="gora" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></a>
 <script>
 {
   // Języki strony (7.12.2026): 7 krajów z góry listy obserwujących (kraje.json 7.12: PL, BR, US, JP, IT, ES, MX)
   // + FR (8. kraj) = 7 języków. Wybór: zapisany w przeglądarce → pierwszy pasujący język przeglądarki → angielski.
   const T = {
-    en: { nazwa: "English", gora: "Back to top", wszystkie: "All exercises", title: "Antoni Kuzak – free jazz improvisation exercises", h1: "Free jazz improvisation exercises",
+    en: { nazwa: "English", zglos: "Report a problem", coNie: "What isn't working?", wyslij: "Send by e-mail", albo: "Or write to", kopiuj: "Copy", skopiowano: "Copied", gora: "Back to top", wszystkie: "All exercises", title: "Antoni Kuzak – free jazz improvisation exercises", h1: "Free jazz improvisation exercises",
       lead: "Sheet music for sax, trumpet, clarinet, bass and C instruments, plus backing tracks for my jazz improvisation exercises. Every exercise goes through all 12 keys – download, press play and practice along.",
       reed: "Buy me a reed", find: "Find an exercise", ph: "Number or name, e.g. 1 or Maj6", loading: "Loading exercises…",
       foot: "Backing tracks created with {a}. Sheet music © Antoni Kuzak.", support: "Support my work", close: "Close",
@@ -564,7 +584,7 @@
       from: "from {p}", thanks: "Thank you! 🎷",
       thanksText: "Your reed is on its way to me – thank you! For the next 30 days every download opens right away.",
       dymekT: "Every reel takes me hours", dymek: "I play, record, edit, write. Your donation lets me keep going. Thank you 🎷" },
-    pl: { nazwa: "Polski", gora: "Na górę", wszystkie: "Wszystkie ćwiczenia", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
+    pl: { nazwa: "Polski", zglos: "Zgłoś problem", coNie: "Co nie działa?", wyslij: "Wyślij e-mailem", albo: "Albo napisz na", kopiuj: "Kopiuj", skopiowano: "Skopiowano", gora: "Na górę", wszystkie: "Wszystkie ćwiczenia", title: "Antoni Kuzak – darmowe ćwiczenia do nauki improwizacji jazzowej", h1: "Darmowe ćwiczenia do nauki improwizacji jazzowej",
       lead: "Nuty na saksofon, trąbkę, klarnet, bas i instrumenty w stroju C oraz podkłady do moich ćwiczeń z improwizacji jazzowej. Każde ćwiczenie przechodzi przez wszystkie 12 tonacji – pobierz, włącz podkład i ćwicz razem ze mną.",
       reed: "Kup mi stroik", find: "Znajdź ćwiczenie", ph: "Numer albo nazwa, np. 1 albo Maj6", loading: "Wczytuję ćwiczenia…",
       foot: "Podkłady przygotowane w {a}. Nuty © Antoni Kuzak.", support: "Wesprzyj moją pracę", close: "Zamknij",
@@ -587,7 +607,7 @@
       from: "od {p}", thanks: "Dziękuję! 🎷",
       thanksText: "Twój stroik już do mnie leci – dziękuję! Przez następne 30 dni każde pobieranie otwiera się od razu.",
       dymekT: "Każda rolka to godziny pracy", dymek: "Gram, nagrywam, montuję, piszę. Twoja dotacja pozwala mi kontynuować. Dziękuję 🎷" },
-    pt: { nazwa: "Português", gora: "Voltar ao topo", wszystkie: "Todos os exercícios", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
+    pt: { nazwa: "Português", zglos: "Informar um problema", coNie: "O que não está funcionando?", wyslij: "Enviar por e-mail", albo: "Ou escreva para", kopiuj: "Copiar", skopiowano: "Copiado", gora: "Voltar ao topo", wszystkie: "Todos os exercícios", title: "Antoni Kuzak – exercícios gratuitos para aprender improvisação no jazz", h1: "Exercícios gratuitos para aprender improvisação no jazz",
       lead: "Partituras para sax, trompete, clarinete, baixo e instrumentos em Dó, além de playbacks para os meus exercícios de improvisação no jazz. Cada exercício passa pelos 12 tons – baixe, aperte o play e toque junto.",
       reed: "Me dê uma palheta", find: "Encontre um exercício", ph: "Número ou nome, ex.: 1 ou Maj6", loading: "Carregando exercícios…",
       foot: "Playbacks criados com {a}. Partituras © Antoni Kuzak.", support: "Apoie o meu trabalho", close: "Fechar",
@@ -610,7 +630,7 @@
       from: "a partir de {p}", thanks: "Obrigado! 🎷",
       thanksText: "Sua palheta está a caminho – obrigado! Nos próximos 30 dias, todo download abre na hora.",
       dymekT: "Cada reel me leva horas", dymek: "Toco, gravo, edito, escrevo. Sua doação me permite continuar. Obrigado 🎷" },
-    es: { nazwa: "Español", gora: "Volver arriba", wszystkie: "Todos los ejercicios", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
+    es: { nazwa: "Español", zglos: "Informar de un problema", coNie: "¿Qué no funciona?", wyslij: "Enviar por correo", albo: "O escribe a", kopiuj: "Copiar", skopiowano: "Copiado", gora: "Volver arriba", wszystkie: "Todos los ejercicios", title: "Antoni Kuzak – ejercicios gratuitos para aprender improvisación de jazz", h1: "Ejercicios gratuitos para aprender improvisación de jazz",
       lead: "Partituras para saxo, trompeta, clarinete, bajo e instrumentos en Do, además de pistas de acompañamiento para mis ejercicios de improvisación de jazz. Cada ejercicio pasa por las 12 tonalidades: descarga, dale al play y toca conmigo.",
       reed: "Regálame una caña", find: "Busca un ejercicio", ph: "Número o nombre, p. ej. 1 o Maj6", loading: "Cargando ejercicios…",
       foot: "Pistas creadas con {a}. Partituras © Antoni Kuzak.", support: "Apoya mi trabajo", close: "Cerrar",
@@ -633,7 +653,7 @@
       from: "desde {p}", thanks: "¡Gracias! 🎷",
       thanksText: "Tu caña va en camino: ¡gracias! Durante los próximos 30 días, cada descarga se abre al instante.",
       dymekT: "Cada reel me lleva horas", dymek: "Toco, grabo, edito, escribo. Tu donación me permite seguir. Gracias 🎷" },
-    it: { nazwa: "Italiano", gora: "Torna su", wszystkie: "Tutti gli esercizi", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
+    it: { nazwa: "Italiano", zglos: "Segnala un problema", coNie: "Cosa non funziona?", wyslij: "Invia per e-mail", albo: "Oppure scrivi a", kopiuj: "Copia", skopiowano: "Copiato", gora: "Torna su", wszystkie: "Tutti gli esercizi", title: "Antoni Kuzak – esercizi gratuiti per imparare l'improvvisazione jazz", h1: "Esercizi gratuiti per imparare l'improvvisazione jazz",
       lead: "Spartiti per sax, tromba, clarinetto, basso e strumenti in Do, più le basi per i miei esercizi di improvvisazione jazz. Ogni esercizio passa per tutte le 12 tonalità: scarica, premi play e suona insieme a me.",
       reed: "Offrimi un'ancia", find: "Trova un esercizio", ph: "Numero o nome, es. 1 o Maj6", loading: "Carico gli esercizi…",
       foot: "Basi create con {a}. Spartiti © Antoni Kuzak.", support: "Sostieni il mio lavoro", close: "Chiudi",
@@ -656,7 +676,7 @@
       from: "da {p}", thanks: "Grazie! 🎷",
       thanksText: "La tua ancia è in arrivo: grazie! Per i prossimi 30 giorni ogni download si apre subito.",
       dymekT: "Ogni reel mi costa ore", dymek: "Suono, registro, monto, scrivo. La tua donazione mi permette di continuare. Grazie 🎷" },
-    ja: { nazwa: "日本語", gora: "ページの先頭へ", wszystkie: "すべてのエクササイズ", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
+    ja: { nazwa: "日本語", zglos: "問題を報告", coNie: "何がうまく動きませんか？", wyslij: "メールで送る", albo: "または直接メール：", kopiuj: "コピー", skopiowano: "コピーしました", gora: "ページの先頭へ", wszystkie: "すべてのエクササイズ", title: "Antoni Kuzak – ジャズ・アドリブを学ぶための無料エクササイズ", h1: "ジャズ・アドリブを学ぶための無料エクササイズ",
       lead: "サックス、トランペット、クラリネット、ベース、C調楽器のための楽譜と、ジャズ・アドリブ練習用のバッキングトラックです。すべてのエクササイズを12キーで練習できます。ダウンロードして、再生しながら一緒に吹いてみてください。",
       reed: "私にリード1枚分を寄付", find: "エクササイズを探す", ph: "番号または名称（例：1、Maj6など）", loading: "エクササイズを読み込み中…",
       foot: "バッキングトラックは{a}で作成。譜面 © Antoni Kuzak", support: "わたしの活動を応援", close: "閉じる",
@@ -679,7 +699,7 @@
       from: "{p}から", thanks: "ありがとうございます！🎷",
       thanksText: "リードをありがとうございます！今後30日間、ダウンロードはすぐに始まります。",
       dymekT: "1本のリールに何時間もかかります", dymek: "演奏、録音、編集、譜面づくり。あなたの寄付が、続ける力になります。ありがとう 🎷" },
-    fr: { nazwa: "Français", gora: "Haut de page", wszystkie: "Tous les exercices", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
+    fr: { nazwa: "Français", zglos: "Signaler un problème", coNie: "Qu'est-ce qui ne marche pas ?", wyslij: "Envoyer par e-mail", albo: "Ou écrivez à", kopiuj: "Copier", skopiowano: "Copié", gora: "Haut de page", wszystkie: "Tous les exercices", title: "Antoni Kuzak – exercices gratuits pour apprendre l'improvisation jazz", h1: "Exercices gratuits pour apprendre l'improvisation jazz",
       lead: "Partitions pour saxophone, trompette, clarinette, basse et instruments en ut, avec des playbacks pour mes exercices d'improvisation jazz. Chaque exercice passe par les 12 tonalités : télécharge, lance la lecture et joue avec moi.",
       reed: "Offre-moi une anche", find: "Trouver un exercice", ph: "Numéro ou nom, p. ex. 1 ou Maj6", loading: "Chargement des exercices…",
       foot: "Playbacks créés avec {a}. Partitions © Antoni Kuzak.", support: "Soutenir mon travail", close: "Fermer",
@@ -714,6 +734,7 @@
   const f = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
   const tlumacz = () => {
     document.documentElement.lang = LOCALE[jezyk] || jezyk; document.title = t.title;
+    document.querySelector(".kopiuj").dataset.ok = t.skopiowano;
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = (el.dataset.pre || "") + t[el.dataset.t];
     for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = t[el.dataset.tp];
     for (const el of document.querySelectorAll("[data-ta]")) el.setAttribute("aria-label", t[el.dataset.ta]);
@@ -894,7 +915,7 @@
       licznik(co === "ksiazka" ? "przewodnik-ksiazka" : `przewodnik-zamkniety-${krok + 1}`); zakoncz(); if (co === "ksiazka") sklep.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    if (krok < 0 || e.target.closest("dialog")) return;   // okienka strony (stroik, podgląd książki) działają normalnie
+    if (krok < 0 || e.target.closest("dialog, footer .zglos")) return;   // okienka strony (stroik, podgląd książki) działają normalnie
     if (!CELE[krok]()?.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
     else if (e.target.closest("a") || krok === CELE.length - 1) zakoncz();   // widz z czegoś korzysta – przewodnik znika
   }, true);
@@ -1473,6 +1494,22 @@
 })();
 </script>
 <!-- Licznik ma widzieć ?z= (skąd wejście): bez tego count.js bierze adres z <link rel="canonical">, czyli zawsze „/”. -->
+<script>
+{
+  const d = document.getElementById("blad"), pole = document.getElementById("bladOpis"), ADRES = "contact@antonikuzak.com";
+  const licz = co => { try { window.goatcounter?.count?.({ path: `strona/problem-${co}`, title: `Problem · ${co}`, event: true }); } catch (e) {} };
+  document.querySelector("footer .zglos").onclick = () => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); licz("otworz"); };
+  d.querySelector(".zamknij").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d && !("closedBy" in d)) d.close(); });
+  d.querySelector(".wyslij").onclick = () => {
+    const tresc = `${pole.value}\n\n---\n${location.href}\n${navigator.userAgent}\n${innerWidth}×${innerHeight}, ${document.documentElement.lang}`;
+    location.href = `mailto:${ADRES}?subject=${encodeURIComponent("antonikuzak.com – problem")}&body=${encodeURIComponent(tresc)}`;
+    licz("mail");
+  };
+  const kop = d.querySelector(".kopiuj");
+  kop.onclick = async () => { try { await navigator.clipboard.writeText(ADRES); kop.textContent = kop.dataset.ok; licz("kopiuj"); } catch (e) {} };
+}
+</script>
 <script>window.goatcounter = { path: () => location.pathname + location.search };</script>
 <script data-goatcounter="https://antonikuzak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -603,6 +603,24 @@
     "Dominant Diminished (H-W)",
     "Major (Ionian)"
    ]
+  },
+  {
+   "nr": 26,
+   "id": "ii-v-workout-1-challenge",
+   "title": "II-V Workout 1 - Challenge",
+   "progression": "A simple diatonic II-V moving down in half steps.",
+   "details": "workout · alt sax · iReal 250 BPM",
+   "date": "2027-01-04",
+   "publish": "2027-01-04T23:00:00+01:00",
+   "poster": "cwiczenia/ii-v-workout-1-challenge/poster.jpg",
+   "nuty": "cwiczenia/ii-v-workout-1-challenge/nuty.png",
+   "pdf": {"Eb": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-sheet-music-eb.pdf", "Bb": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-sheet-music-bb.pdf", "Tpt": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-sheet-music-tpt.pdf", "C": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-sheet-music-c.pdf", "Bass": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-backing-track.m4a",
+   "ireal": "irealb://II%2DV%20%28%E2%86%93%E2%99%AD2%29=Kuzak%20Antoni==Medium%20Swing=C=7=1r34LbKcu7yX7%2DB%2D7XyQF%7CQyX7%2DC%7CQyX7b%7CGQyX7%2DbD%7CQyX7G%7C7XyQ%7CD44T%5BQyX7byQ%7CBb7%2DbA%7CQyX7D%7CQyX%2D7A%7CQyX7bE%7CQyX7%2DXyQ%7CDX7E%7CQA%7CQyXyQ%7CC7yX7bB%7CQyX7%2DF%7CQXy7B%7CQyX7%2D%23F%7CQyXQ%7CE%2D7X7%2DG%7C7XyQ%7CEb%2D7XyQ%7CAb7XyQZ%7CsDb%5E9%2Cn%20C%5E9%5D%20=Brazilian%2DSamba%20Fast=0=1",
+   "ireal_file": "cwiczenia/ii-v-workout-1-challenge/ii-v-workout-1-challenge-ireal-pro.html",
+   "skale": [
+    "Mixolydian"
+   ]
   }
  ]
 }

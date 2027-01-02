@@ -621,6 +621,25 @@
    "skale": [
     "Mixolydian"
    ]
+  },
+  {
+   "nr": 27,
+   "id": "ii-v-workout-2",
+   "title": "II-V Workout 2",
+   "progression": "Approach notes and an enclosure in Dorian, then a half-whole line over the dominant.",
+   "details": "workout · tenor sax · iReal 110 BPM",
+   "date": "2027-01-06",
+   "publish": "2027-01-06T23:00:00+01:00",
+   "poster": "cwiczenia/ii-v-workout-2/poster.jpg",
+   "nuty": "cwiczenia/ii-v-workout-2/nuty.png",
+   "pdf": {"Eb": "cwiczenia/ii-v-workout-2/ii-v-workout-2-sheet-music-eb.pdf", "Bb": "cwiczenia/ii-v-workout-2/ii-v-workout-2-sheet-music-bb.pdf", "Tpt": "cwiczenia/ii-v-workout-2/ii-v-workout-2-sheet-music-tpt.pdf", "C": "cwiczenia/ii-v-workout-2/ii-v-workout-2-sheet-music-c.pdf", "Bass": "cwiczenia/ii-v-workout-2/ii-v-workout-2-sheet-music-bass.pdf"},
+   "audio": "cwiczenia/ii-v-workout-2/ii-v-workout-2-backing-track.m4a",
+   "ireal": "irealb://II%2DV%20%28%E2%86%93%E2%99%AD3%20%C2%B7%20%E2%86%93%E2%99%AD2%29=Kuzak%20Antoni==Medium%20Swing=G=5=1r34LbKcu7bA%5B%5D%20%2D7%20D77%2DCZL9b7bA%207%2DbZEL9b7B%207%2D%23FZL9b%20F7b9A44T%5B9b7C%207b9LZ%209b7E%207%2DBZL9b7%20G7%2DDZL9b7bB%207%2DF%5D%5BG%2D7bD%207%2DLZE%2D7%20A7b9LZDb%2D7%20Gb7b9LZBb%2D7%20Eb7b9%20Z%20=Jazz%2DMedium%20Swing=110=3",
+   "ireal_file": "cwiczenia/ii-v-workout-2/ii-v-workout-2-ireal-pro.html",
+   "skale": [
+    "Dorian",
+    "Dominant Diminished (H-W)"
+   ]
   }
  ]
 }
